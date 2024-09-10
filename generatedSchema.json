@@ -271,7 +271,7 @@
       "kind": "model",
       "name": {
         "kind": "name",
-        "value": "Types",
+        "value": "types",
         "location": {
           "start": {
             "offset": 408,
