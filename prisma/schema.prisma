@@ -13,7 +13,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Types{
+model types{
   id          String @id @default(uuid())
   name        String
   description String

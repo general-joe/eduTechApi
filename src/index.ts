@@ -2,6 +2,7 @@ import express, { Express, NextFunction, Request, Response } from "express";
 import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
+import mainRouter from "./routes";
 dotenv.config();
 
 const app: Express = express();
@@ -24,6 +25,8 @@ app.use((error: any, req: Request, res: Response, next: NextFunction) => {
     error: error.message,
   });
 });
+
+app.use("/api", mainRouter);
 
 app.listen(port, () => {
   console.log(`[server]: Server is running at http://localhost:${port}`);
