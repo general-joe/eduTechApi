@@ -18,6 +18,10 @@ app.use(
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
 });
+
+app.use("/api", mainRouter);
+
+
 app.use((error: any, req: Request, res: Response, next: NextFunction) => {
   console.log("error handler: ", error.status, next);
   res.status(error.status).json({
@@ -26,7 +30,6 @@ app.use((error: any, req: Request, res: Response, next: NextFunction) => {
   });
 });
 
-app.use("/api", mainRouter);
 
 app.listen(port, () => {
   console.log(`[server]: Server is running at http://localhost:${port}`);

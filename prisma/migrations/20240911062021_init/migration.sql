@@ -8,3 +8,6 @@ CREATE TABLE "types" (
 
     CONSTRAINT "types_pkey" PRIMARY KEY ("id")
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "types_name_key" ON "types"("name");

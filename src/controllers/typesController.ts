@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { QuestionType } from "../validators/typeSchema";
+import { Questiontype } from "../validators/typeSchema";
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import { ErrorResponse } from "../utils/types";
@@ -16,7 +16,7 @@ import {
 
 export const saveTypes = async (req: Request,res: Response,next: NextFunction) => {
     try {
-      const data = req.body satisfies QuestionType;
+      const data = req.body satisfies Questiontype;
       const types = await createTypes(data);
       res.status(HttpStatus.CREATED).json({ types });
     } catch (error) {
@@ -47,7 +47,7 @@ export const saveTypes = async (req: Request,res: Response,next: NextFunction) =
 
   export const editTypes = async(req: Request, res: Response, next: NextFunction) => {
     try{
-        const data = req.body satisfies(QuestionType)
+        const data = req.body satisfies(Questiontype)
         const {id} = req.params
         const types = await updateTypes(id, data)
         res.status(HttpStatus.OK).json({types})
@@ -71,7 +71,7 @@ export const saveTypes = async (req: Request,res: Response,next: NextFunction) =
         
     }catch(error){
         const err = error as ErrorResponse;
-        next(
+         next(
             new HttpException(
                 err.status || HttpStatus.INTERNAL_SERVER_ERROR,
                 err.message
@@ -85,7 +85,7 @@ export const saveTypes = async (req: Request,res: Response,next: NextFunction) =
     try{
         const {id} = req.params
         await deleteTypes(id)
-        res.status(HttpStatus.NO_CONTENT).json({message: "types deleted"})
+        res.status(HttpStatus.OK).json({message: "types deleted"})
 
     }catch(error){
         const err = error as ErrorResponse;
