@@ -25,5 +25,15 @@
       "createdAt",
       "updatedAt"
     ]
+  },
+  {
+    "modelName": "Classes",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt"
+    ]
   }
 ]
