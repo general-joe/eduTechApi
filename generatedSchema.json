@@ -293,12 +293,12 @@
             "value": "id",
             "location": {
               "start": {
-                "offset": 417,
+                "offset": 418,
                 "line": 17,
                 "column": 3
               },
               "end": {
-                "offset": 419,
+                "offset": 420,
                 "line": 17,
                 "column": 5
               }
@@ -311,12 +311,12 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 429,
+                  "offset": 430,
                   "line": 17,
                   "column": 15
                 },
                 "end": {
-                  "offset": 435,
+                  "offset": 436,
                   "line": 17,
                   "column": 21
                 }
@@ -333,28 +333,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 437,
-                    "line": 17,
-                    "column": 23
-                  },
-                  "end": {
                     "offset": 440,
                     "line": 17,
-                    "column": 26
+                    "column": 25
+                  },
+                  "end": {
+                    "offset": 443,
+                    "line": 17,
+                    "column": 28
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 436,
+                  "offset": 439,
                   "line": 17,
-                  "column": 22
+                  "column": 24
                 },
                 "end": {
-                  "offset": 440,
+                  "offset": 443,
                   "line": 17,
-                  "column": 26
+                  "column": 28
                 }
               }
             },
@@ -367,14 +367,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 441,
+                    "offset": 444,
                     "line": 17,
-                    "column": 27
+                    "column": 29
                   },
                   "end": {
-                    "offset": 448,
+                    "offset": 451,
                     "line": 17,
-                    "column": 34
+                    "column": 36
                   }
                 }
               },
@@ -388,14 +388,14 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 449,
+                        "offset": 452,
                         "line": 17,
-                        "column": 35
+                        "column": 37
                       },
                       "end": {
-                        "offset": 453,
+                        "offset": 456,
                         "line": 17,
-                        "column": 39
+                        "column": 41
                       }
                     }
                   },
@@ -404,14 +404,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 440,
+                  "offset": 443,
                   "line": 17,
-                  "column": 26
+                  "column": 28
                 },
                 "end": {
-                  "offset": 456,
+                  "offset": 459,
                   "line": 17,
-                  "column": 42
+                  "column": 44
                 }
               }
             }
@@ -419,14 +419,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 417,
+              "offset": 418,
               "line": 17,
               "column": 3
             },
             "end": {
-              "offset": 456,
+              "offset": 459,
               "line": 17,
-              "column": 42
+              "column": 44
             }
           }
         },
@@ -437,12 +437,12 @@
             "value": "name",
             "location": {
               "start": {
-                "offset": 459,
+                "offset": 462,
                 "line": 18,
                 "column": 3
               },
               "end": {
-                "offset": 463,
+                "offset": 466,
                 "line": 18,
                 "column": 7
               }
@@ -455,30 +455,65 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 471,
+                  "offset": 474,
                   "line": 18,
                   "column": 15
                 },
                 "end": {
-                  "offset": 477,
+                  "offset": 480,
                   "line": 18,
                   "column": 21
                 }
               }
             }
           },
-          "attributes": [],
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "unique"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 482,
+                    "line": 18,
+                    "column": 23
+                  },
+                  "end": {
+                    "offset": 488,
+                    "line": 18,
+                    "column": 29
+                  }
+                }
+              },
+              "args": [],
+              "location": {
+                "start": {
+                  "offset": 481,
+                  "line": 18,
+                  "column": 22
+                },
+                "end": {
+                  "offset": 488,
+                  "line": 18,
+                  "column": 29
+                }
+              }
+            }
+          ],
           "comment": null,
           "location": {
             "start": {
-              "offset": 459,
+              "offset": 462,
               "line": 18,
               "column": 3
             },
             "end": {
-              "offset": 477,
+              "offset": 488,
               "line": 18,
-              "column": 21
+              "column": 29
             }
           }
         },
@@ -489,12 +524,12 @@
             "value": "description",
             "location": {
               "start": {
-                "offset": 480,
+                "offset": 491,
                 "line": 19,
                 "column": 3
               },
               "end": {
-                "offset": 491,
+                "offset": 502,
                 "line": 19,
                 "column": 14
               }
@@ -507,12 +542,12 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 492,
+                  "offset": 503,
                   "line": 19,
                   "column": 15
                 },
                 "end": {
-                  "offset": 498,
+                  "offset": 509,
                   "line": 19,
                   "column": 21
                 }
@@ -523,12 +558,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 480,
+              "offset": 491,
               "line": 19,
               "column": 3
             },
             "end": {
-              "offset": 498,
+              "offset": 509,
               "line": 19,
               "column": 21
             }
@@ -541,12 +576,12 @@
             "value": "createdAt",
             "location": {
               "start": {
-                "offset": 501,
+                "offset": 512,
                 "line": 20,
                 "column": 3
               },
               "end": {
-                "offset": 510,
+                "offset": 521,
                 "line": 20,
                 "column": 12
               }
@@ -559,14 +594,14 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 514,
+                  "offset": 524,
                   "line": 20,
-                  "column": 16
+                  "column": 15
                 },
                 "end": {
-                  "offset": 522,
+                  "offset": 532,
                   "line": 20,
-                  "column": 24
+                  "column": 23
                 }
               }
             }
@@ -581,14 +616,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 524,
+                    "offset": 534,
                     "line": 20,
-                    "column": 26
+                    "column": 25
                   },
                   "end": {
-                    "offset": 531,
+                    "offset": 541,
                     "line": 20,
-                    "column": 33
+                    "column": 32
                   }
                 }
               },
@@ -602,14 +637,14 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 532,
+                        "offset": 542,
                         "line": 20,
-                        "column": 34
+                        "column": 33
                       },
                       "end": {
-                        "offset": 535,
+                        "offset": 545,
                         "line": 20,
-                        "column": 37
+                        "column": 36
                       }
                     }
                   },
@@ -618,14 +653,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 523,
+                  "offset": 533,
                   "line": 20,
-                  "column": 25
+                  "column": 24
                 },
                 "end": {
-                  "offset": 538,
+                  "offset": 548,
                   "line": 20,
-                  "column": 40
+                  "column": 39
                 }
               }
             }
@@ -633,14 +668,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 501,
+              "offset": 512,
               "line": 20,
               "column": 3
             },
             "end": {
-              "offset": 538,
+              "offset": 548,
               "line": 20,
-              "column": 40
+              "column": 39
             }
           }
         },
@@ -651,12 +686,12 @@
             "value": "updatedAt",
             "location": {
               "start": {
-                "offset": 541,
+                "offset": 551,
                 "line": 21,
                 "column": 3
               },
               "end": {
-                "offset": 550,
+                "offset": 560,
                 "line": 21,
                 "column": 12
               }
@@ -669,14 +704,14 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 554,
+                  "offset": 563,
                   "line": 21,
-                  "column": 16
+                  "column": 15
                 },
                 "end": {
-                  "offset": 562,
+                  "offset": 571,
                   "line": 21,
-                  "column": 24
+                  "column": 23
                 }
               }
             }
@@ -691,28 +726,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 564,
-                    "line": 21,
-                    "column": 26
-                  },
-                  "end": {
                     "offset": 573,
                     "line": 21,
-                    "column": 35
+                    "column": 25
+                  },
+                  "end": {
+                    "offset": 582,
+                    "line": 21,
+                    "column": 34
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 563,
+                  "offset": 572,
                   "line": 21,
-                  "column": 25
+                  "column": 24
                 },
                 "end": {
-                  "offset": 573,
+                  "offset": 582,
                   "line": 21,
-                  "column": 35
+                  "column": 34
                 }
               }
             }
@@ -720,14 +755,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 541,
+              "offset": 551,
               "line": 21,
               "column": 3
             },
             "end": {
-              "offset": 573,
+              "offset": 582,
               "line": 21,
-              "column": 35
+              "column": 34
             }
           }
         }
@@ -739,8 +774,486 @@
           "column": 1
         },
         "end": {
-          "offset": 575,
+          "offset": 584,
           "line": 22,
+          "column": 2
+        }
+      }
+    },
+    {
+      "kind": "model",
+      "name": {
+        "kind": "name",
+        "value": "Classes",
+        "location": {
+          "start": {
+            "offset": 592,
+            "line": 24,
+            "column": 7
+          },
+          "end": {
+            "offset": 599,
+            "line": 24,
+            "column": 14
+          }
+        }
+      },
+      "members": [
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "id",
+            "location": {
+              "start": {
+                "offset": 604,
+                "line": 25,
+                "column": 3
+              },
+              "end": {
+                "offset": 606,
+                "line": 25,
+                "column": 5
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 616,
+                  "line": 25,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 622,
+                  "line": 25,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "id"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 626,
+                    "line": 25,
+                    "column": 25
+                  },
+                  "end": {
+                    "offset": 629,
+                    "line": 25,
+                    "column": 28
+                  }
+                }
+              },
+              "args": [],
+              "location": {
+                "start": {
+                  "offset": 625,
+                  "line": 25,
+                  "column": 24
+                },
+                "end": {
+                  "offset": 629,
+                  "line": 25,
+                  "column": 28
+                }
+              }
+            },
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "default"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 630,
+                    "line": 25,
+                    "column": 29
+                  },
+                  "end": {
+                    "offset": 637,
+                    "line": 25,
+                    "column": 36
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "functionCall",
+                  "path": {
+                    "kind": "path",
+                    "value": [
+                      "uuid"
+                    ],
+                    "location": {
+                      "start": {
+                        "offset": 638,
+                        "line": 25,
+                        "column": 37
+                      },
+                      "end": {
+                        "offset": 642,
+                        "line": 25,
+                        "column": 41
+                      }
+                    }
+                  },
+                  "args": []
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 629,
+                  "line": 25,
+                  "column": 28
+                },
+                "end": {
+                  "offset": 645,
+                  "line": 25,
+                  "column": 44
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 604,
+              "line": 25,
+              "column": 3
+            },
+            "end": {
+              "offset": 645,
+              "line": 25,
+              "column": 44
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "name",
+            "location": {
+              "start": {
+                "offset": 648,
+                "line": 26,
+                "column": 3
+              },
+              "end": {
+                "offset": 652,
+                "line": 26,
+                "column": 7
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 660,
+                  "line": 26,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 666,
+                  "line": 26,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 648,
+              "line": 26,
+              "column": 3
+            },
+            "end": {
+              "offset": 666,
+              "line": 26,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "description",
+            "location": {
+              "start": {
+                "offset": 669,
+                "line": 27,
+                "column": 3
+              },
+              "end": {
+                "offset": 680,
+                "line": 27,
+                "column": 14
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 681,
+                  "line": 27,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 687,
+                  "line": 27,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 669,
+              "line": 27,
+              "column": 3
+            },
+            "end": {
+              "offset": 687,
+              "line": 27,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "createdAt",
+            "location": {
+              "start": {
+                "offset": 690,
+                "line": 28,
+                "column": 3
+              },
+              "end": {
+                "offset": 699,
+                "line": 28,
+                "column": 12
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "DateTime",
+              "location": {
+                "start": {
+                  "offset": 702,
+                  "line": 28,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 710,
+                  "line": 28,
+                  "column": 23
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "default"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 712,
+                    "line": 28,
+                    "column": 25
+                  },
+                  "end": {
+                    "offset": 719,
+                    "line": 28,
+                    "column": 32
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "functionCall",
+                  "path": {
+                    "kind": "path",
+                    "value": [
+                      "now"
+                    ],
+                    "location": {
+                      "start": {
+                        "offset": 720,
+                        "line": 28,
+                        "column": 33
+                      },
+                      "end": {
+                        "offset": 723,
+                        "line": 28,
+                        "column": 36
+                      }
+                    }
+                  },
+                  "args": []
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 711,
+                  "line": 28,
+                  "column": 24
+                },
+                "end": {
+                  "offset": 726,
+                  "line": 28,
+                  "column": 39
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 690,
+              "line": 28,
+              "column": 3
+            },
+            "end": {
+              "offset": 726,
+              "line": 28,
+              "column": 39
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "updatedAt",
+            "location": {
+              "start": {
+                "offset": 729,
+                "line": 29,
+                "column": 3
+              },
+              "end": {
+                "offset": 738,
+                "line": 29,
+                "column": 12
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "DateTime",
+              "location": {
+                "start": {
+                  "offset": 741,
+                  "line": 29,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 749,
+                  "line": 29,
+                  "column": 23
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "updatedAt"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 751,
+                    "line": 29,
+                    "column": 25
+                  },
+                  "end": {
+                    "offset": 760,
+                    "line": 29,
+                    "column": 34
+                  }
+                }
+              },
+              "args": [],
+              "location": {
+                "start": {
+                  "offset": 750,
+                  "line": 29,
+                  "column": 24
+                },
+                "end": {
+                  "offset": 760,
+                  "line": 29,
+                  "column": 34
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 729,
+              "line": 29,
+              "column": 3
+            },
+            "end": {
+              "offset": 760,
+              "line": 29,
+              "column": 34
+            }
+          }
+        }
+      ],
+      "location": {
+        "start": {
+          "offset": 586,
+          "line": 24,
+          "column": 1
+        },
+        "end": {
+          "offset": 762,
+          "line": 30,
           "column": 2
         }
       }
