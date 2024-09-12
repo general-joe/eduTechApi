@@ -7,7 +7,7 @@ export const typesSchema = z.object({
     .min(1, {message: "Question type can't be empty"}),
     description: z.string({required_error: "A description is needed"})
     .trim()
-    .min(1, {message: "Description can't be empty"})
+    .optional()
 })
 
 

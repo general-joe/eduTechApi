@@ -7,7 +7,7 @@ const typesRoute = Router();
 typesRoute.post('/save', validatePayload('types'),types.saveTypes)
 typesRoute.get('/', types.getTypes)
 typesRoute.get('/:id', types.getTypeById)
-typesRoute.patch('/:id', types.editTypes)
+typesRoute.patch('/:id', validatePayload('types'), types.editTypes)
 typesRoute.delete('/:id', types.removeTypes)
 
 
