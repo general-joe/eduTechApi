@@ -83,7 +83,7 @@ export const updateSubject = async (id: string, data: SubjectRequestDto) => {
       );
       throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     } else {
-      const check = await prisma.subject.findFirst({ where: { id } });
+      const check = await prisma.subject.findUnique({ where: { id } });
       if (!check) {
         throw new HttpException(
           HttpStatus.NOT_FOUND,
@@ -113,7 +113,7 @@ export const updateSubject = async (id: string, data: SubjectRequestDto) => {
 
 export const deleteSubject = async (id: string) => {
   try {
-    const checkForIdExist = await prisma.subject.findFirst({
+    const checkForIdExist = await prisma.subject.findUnique({
       where: {
         id,
       },
