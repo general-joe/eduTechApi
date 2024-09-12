@@ -40,32 +40,51 @@ export const getAllTypes = async()=>{
 };
 
 export const updateTypes = async(id: string, data: Questiontype)=>{
-    const validate = typesSchema.safeParse(data);
-    if(!validate.success){
-        const errors = validate.error.issues.map(
-            ({ message, path }) => `${path.join(".")}: ${message}`
-          );
-          throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
-    
-    }else{
-        
-        const types = await prisma.types.update({
-            where: {id},
-            data
-        });
-        return types;
-        
+
+        const check = await prisma.types.findFirst({where:{
+            id
+        }})
+        if(!check){
+            throw new HttpException(HttpStatus.NOT_FOUND, "Type not found");
+
+        }else{
+            const types = await prisma.types.update({
+                where: {id},
+                data
+            });
+            return types;
+
+        }
     }
-}
 
 export const deleteTypes = async(id: string)=>{
-    const types = await prisma.types.delete({where:{id}});
-    return types;
+    const check = await prisma.types.findFirst({where:{
+        id
+    }})
+    if(!check){
+        throw new HttpException(HttpStatus.NOT_FOUND, "Type not found");
+
+    }else{
+        const types = await prisma.types.delete({where:{id}});
+        return types;
+
+    }
+   
 }
 
 export const getTypesById = async(id: string)=>{
-    const types = await prisma.types.findUnique({where:{id}});
-    return types;
-}
+    const check = await prisma.types.findFirst({where:{
+        id
+    }})
+    if(!check){
+        throw new HttpException(HttpStatus.NOT_FOUND, "Type not found");
+
+    }else{
+        const types = await prisma.types.findUnique({where:{id}});
+        return types;
+    }
+        
+    }
+  
 
 
