@@ -1,7 +1,10 @@
 import prisma from "../utils/prisma";
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
-import { classesSchema, UpdateclassesSchema } from "../validators/classesSchema";
+import {
+  classesSchema,
+  UpdateclassesSchema,
+} from "../validators/classesSchema";
 import { Classes } from "@prisma/client";
 import { ErrorResponse } from "../utils/types";
 export const addClass = async (classData: Classes) => {
@@ -17,7 +20,10 @@ export const addClass = async (classData: Classes) => {
       where: { name: classData.name }, // Assuming name is unique
     });
     if (findClass) {
-      throw new HttpException(HttpStatus.FOUND, "Class Already Exists");
+      throw new HttpException(
+        HttpStatus.UNPROCESSABLE_ENTITY,
+        "Class Already Exists"
+      );
     }
 
     const newClass = await prisma.classes.create({ data: { ...classData } });
@@ -77,7 +83,7 @@ export const updateClass = async (
       );
       throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     }
-    
+
     const findClass = await prisma.classes.findUnique({
       where: { id: classId },
     });

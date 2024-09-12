@@ -8,7 +8,7 @@ export const classesSchema = z.object({
   description: z
     .string({ required_error: "A description is needed" })
     .trim()
-    .min(1, { message: "Description can't be empty" }),
+    .min(1, { message: "Description can't be empty" }).optional(),
 });
 
 export const UpdateclassesSchema = z.object({
