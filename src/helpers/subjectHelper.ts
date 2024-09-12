@@ -2,7 +2,7 @@ import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
 import { ErrorResponse } from "../utils/types";
-import { SubjectRequestDto, SubjectSchema } from "../validators/subjectSchema";
+import { SubjectRequestDto, SubjectSchema, UpdateSubjectRequestDto, UpdateSubjectSchema } from "../validators/subjectSchema";
 
 export const makeSubject = async (data: SubjectRequestDto) => {
   try {
@@ -20,7 +20,7 @@ export const makeSubject = async (data: SubjectRequestDto) => {
         },
       });
       if (check) {
-        throw new HttpException(HttpStatus.CONFLICT, "Subject already exist");
+        throw new HttpException(HttpStatus.UNPROCESSABLE_ENTITY, "Subject already exist");
       } else {
         const subject = await prisma.subject.create({
           data,
@@ -72,10 +72,10 @@ export const getSubjectById = async (id: string) => {
   }
 };
 
-export const updateSubject = async (id: string, data: SubjectRequestDto) => {
+export const updateSubject = async (id: string, data: UpdateSubjectRequestDto) => {
   // const validate = BankSchema.parse(data);
   try {
-    const validate = SubjectSchema.safeParse(data);
+    const validate = UpdateSubjectSchema.safeParse(data);
 
     if (!validate.success) {
       const errors = validate.error.issues.map(
