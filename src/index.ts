@@ -6,12 +6,12 @@ import mainRouter from "./routes";
 dotenv.config();
 
 const app: Express = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 2020;
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "http://localhost:2020",
     credentials: true,
   })
 );
@@ -28,8 +28,6 @@ app.use((error: any, req: Request, res: Response, next: NextFunction) => {
     error: error.message,
   });
 });
-
-
 
 app.listen(port, () => {
   console.log(`[server]: Server is running at http://localhost:${port}`);

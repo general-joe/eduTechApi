@@ -101,10 +101,10 @@ export const deleteSubjectById = async (
 ) => {
   try {
     const { id } = req.params;
-    const subject= await deleteSubject(id);
+     await deleteSubject(id);
     res
       .status(HttpStatus.CREATED)
-      .json({ message: "Subject deleted successfully", subject });
+      .json({ message: "Subject deleted successfully" });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
