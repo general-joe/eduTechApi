@@ -35,5 +35,16 @@
       "createdAt",
       "updatedAt"
     ]
+  },
+  {
+    "modelName": "Question",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "classId"
+    ]
   }
 ]
