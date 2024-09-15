@@ -37,13 +37,16 @@ model Question {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   classId     String
+  subjectId   String
   class       Classes  @relation(fields: [classId], references: [id])
+  subject     subject  @relation(fields: [subjectId], references: [id])
 }
 
 model subject {
-  id          String   @id @default(uuid())
+  id          String     @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  Question    Question[]
 }

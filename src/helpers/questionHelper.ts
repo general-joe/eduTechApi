@@ -16,15 +16,15 @@ export const createQuestion = async (questionData: Question) => {
       );
       throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     }
-    // const findQuestion = await prisma.question.findFirst({
-    //   where: { name: questionData.name }, 
-    // });
-    // if (findQuestion) {
-    //   throw new HttpException(
-    //     HttpStatus.UNPROCESSABLE_ENTITY,
-    //     "question already Exists"
-    //   );
-    // }
+    const findQuestion = await prisma.question.findFirst({
+      where: { name: questionData.name }, 
+    });
+    if (findQuestion) {
+      throw new HttpException(
+        HttpStatus.UNPROCESSABLE_ENTITY,
+        "question already Exists"
+      );
+    }
 
     const newquestion = await prisma.question.create({
       data: { ...questionData },
@@ -41,7 +41,7 @@ export const createQuestion = async (questionData: Question) => {
 
 export const getAllQuestion = async () => {
   try {
-    const Allquestion = await prisma.question.findMany();
+    const Allquestion = await prisma.question.findMany({include:{class:true,subject:true}});
     return Allquestion as Question[];
   } catch (error) {
     const err = error as ErrorResponse;
@@ -55,7 +55,7 @@ export const getAllQuestion = async () => {
 export const getQuestionById = async (questionId: string) => {
   try {
     const findquestion = await prisma.question.findUnique({
-      where: { id: questionId },
+      where: { id: questionId },include:{class:true,subject:true}
     });
     if (!findquestion) {
       throw new Error(`question with ID ${questionId} does not exist.`);

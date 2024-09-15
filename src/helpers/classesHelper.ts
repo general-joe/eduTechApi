@@ -39,7 +39,7 @@ export const addClass = async (classData: Classes) => {
 
 export const getAllClass = async () => {
   try {
-    const Allclass = await prisma.classes.findMany();
+    const Allclass = await prisma.classes.findMany({include:{Question:true}});
     return Allclass as Classes[];
   } catch (error) {
     const err = error as ErrorResponse;
@@ -59,7 +59,7 @@ export const getClassbyId = async (classId: string) => {
       throw new Error(`Class with ID ${classId} does not exist.`);
     }
     const singleClass = await prisma.classes.findUnique({
-      where: { id: classId },
+      where: { id: classId },include:{Question:true}
     });
     return singleClass as Classes;
   } catch (error) {
