@@ -2,11 +2,13 @@ import { Router } from "express";
 import typesRoute from "./typesRoute";
 import classesRouter from "./classesRouter";
 import subjectRoute from "./subjectRoute";
+import answerRoute from "./answerRoute";
 
 const mainRouter = Router();
 
 mainRouter.use("/types", typesRoute);
 mainRouter.use("/classes", classesRouter);
 mainRouter.use("/subjects", subjectRoute);
+mainRouter.use("/answers", answerRoute)
 
 export default mainRouter;

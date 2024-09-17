@@ -17,28 +17,54 @@
     ]
   },
   {
-    "modelName": "subject",
-<<<<<<< HEAD
+    "modelName": "types",
     "fields": [
       "id",
       "name",
       "description",
-      "del_flag",
       "createdAt",
       "updatedAt"
     ]
   },
   {
     "modelName": "Classes",
-=======
->>>>>>> 444e81b2b235b0366ccea0a9ef56cfa662cbf94a
     "fields": [
       "id",
       "name",
       "description",
-      "del_flag",
       "createdAt",
       "updatedAt"
+    ]
+  },
+  {
+    "modelName": "subject",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "answers",
+    "fields": [
+      "id",
+      "name",
+      "typeId",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "name",
+    "fields": [
+      "multiple_choice",
+      "true_false",
+      "fill_in_the_blank",
+      "short_answer",
+      "multiple_select_answer",
+      "essay"
     ]
   }
 ]
