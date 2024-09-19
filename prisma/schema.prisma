@@ -14,11 +14,11 @@ datasource db {
 }
 
 model types {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   answer      answers[]
 }
 
@@ -32,15 +32,16 @@ model Classes {
 }
 
 model Question {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   classId     String
   subjectId   String
-  class       Classes  @relation(fields: [classId], references: [id])
-  subject     subject  @relation(fields: [subjectId], references: [id])
+  class       Classes   @relation(fields: [classId], references: [id])
+  subject     subject   @relation(fields: [subjectId], references: [id])
+  rightAnswer answers[]
 }
 
 model subject {
@@ -53,12 +54,14 @@ model subject {
 }
 
 model answers {
-  id     String @id @default(uuid())
-  name   name
-  type   types  @relation(fields: [typeId], references: [id])
-  typeId String 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String    @id @default(uuid())
+  name       name
+  type       types     @relation(fields: [typeId], references: [id])
+  typeId     String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  Question   Question? @relation(fields: [questionId], references: [id])
+  questionId String?
 }
 
 enum name {
