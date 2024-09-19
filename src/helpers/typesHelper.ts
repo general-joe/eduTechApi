@@ -1,4 +1,3 @@
-import { validatePayload } from './../middleware/validate-payload';
 import prisma from "../utils/prisma";
 import HttpException from '../utils/http-error';
 import { HttpStatus } from '../utils/http-status';
@@ -52,7 +51,7 @@ export const updateTypes = async(id: string, data: Questiontype)=>{
                 id
             }})
             if(!check){
-                throw new HttpException(HttpStatus.NOT_FOUND, "Type not found");
+                throw new HttpException(HttpStatus.UNPROCESSABLE_ENTITY, "Type not found");
     
             }else{
                 const types = await prisma.types.update({

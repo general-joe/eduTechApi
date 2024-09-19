@@ -19,6 +19,7 @@ model types {
   description String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  answer      answers[]
 }
 
 model Classes {
@@ -49,4 +50,22 @@ model subject {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   Question    Question[]
+}
+
+model answers {
+  id     String @id @default(uuid())
+  name   name
+  type   types  @relation(fields: [typeId], references: [id])
+  typeId String 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum name {
+  multiple_choice
+  true_false
+  fill_in_the_blank
+  short_answer
+  multiple_select_answer
+  essay
 }
