@@ -5,7 +5,8 @@ import { ErrorResponse } from "../utils/types";
 
 import * as classesHelper from "../helpers/classesHelper";
 import { Classes } from "@prisma/client";
-import { ClassesRequestDto } from "../validators/classesSchema";
+import { ClassesRequestDto, UpdateClassesRequestDto } from "../validators/classesSchema";
+import { UpdateQuestionRequestDto } from "../validators/questionSchema";
 
 export const addClass = async (
   req: Request,
@@ -72,7 +73,7 @@ export const updateClass = async (
   next: NextFunction
 ) => {
   try {
-    const classData: Classes = req.body;
+    const classData: Classes = req.body satisfies UpdateClassesRequestDto
     const classId = req.params.id;
     const updateClass = await classesHelper.updateClass(classId, classData);
     res.status(HttpStatus.OK).json(updateClass);
