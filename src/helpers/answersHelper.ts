@@ -89,14 +89,20 @@ export const getAnswerById = async(id: string)=>{
  
 }
 
-export const getAnswerByQuestionId = async(questionId: string)=>{
-    // const answer = await prisma.questions.findUnique({
-    //     where:{
-    //         id
-    //     },
-    //     select:{
-    //         answer: true
-    //     }
+export const getAnswerByQuestionId = async(id: string)=>{
+    const answer = await prisma.question.findUnique({
+        where:{
+            id
+        },
+        select:{
+            answers: true
+        }
+    })
+    if(!answer){
+        throw new HttpException(HttpStatus.UNPROCESSABLE_ENTITY, "Answer not found for this Question")
+    }else{
+        return answer
+    }
 }
 
 
