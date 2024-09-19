@@ -81,8 +81,8 @@ export const getAnswersByTypeId = async(req: Request, res: Response, next: NextF
 
 export const getAnswersByQuestionId = async(req: Request, res: Response, next: NextFunction)=>{
     try{
-        const questionId = req.params.id;
-        const answer = await getAnswerByQuestionId(questionId);
+        const id = req.params.id;
+        const answer = await getAnswerByQuestionId(id);
         res.status(HttpStatus.OK).json({ answer });
         
     }catch(error){

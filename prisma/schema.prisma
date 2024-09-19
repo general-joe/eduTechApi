@@ -41,7 +41,7 @@ model Question {
   subjectId   String
   class       Classes   @relation(fields: [classId], references: [id])
   subject     subject   @relation(fields: [subjectId], references: [id])
-  rightAnswer answers[]
+  answers     answers[]
 }
 
 model subject {
@@ -54,14 +54,14 @@ model subject {
 }
 
 model answers {
-  id         String    @id @default(uuid())
+  id         String   @id @default(uuid())
   name       name
-  type       types     @relation(fields: [typeId], references: [id])
+  type       types    @relation(fields: [typeId], references: [id])
   typeId     String
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  Question   Question? @relation(fields: [questionId], references: [id])
-  questionId String?
+  question   Question @relation(fields: [questionId], references: [id])
+  questionId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 enum name {

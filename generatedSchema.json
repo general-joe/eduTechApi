@@ -2258,7 +2258,7 @@
           "kind": "field",
           "name": {
             "kind": "name",
-            "value": "rightAnswer",
+            "value": "answers",
             "location": {
               "start": {
                 "offset": 1184,
@@ -2266,9 +2266,9 @@
                 "column": 3
               },
               "end": {
-                "offset": 1195,
+                "offset": 1191,
                 "line": 44,
-                "column": 14
+                "column": 10
               }
             }
           },
@@ -2925,28 +2925,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 1459,
+                    "offset": 1458,
                     "line": 57,
-                    "column": 25
+                    "column": 24
                   },
                   "end": {
-                    "offset": 1462,
+                    "offset": 1461,
                     "line": 57,
-                    "column": 28
+                    "column": 27
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 1458,
+                  "offset": 1457,
                   "line": 57,
-                  "column": 24
+                  "column": 23
                 },
                 "end": {
-                  "offset": 1462,
+                  "offset": 1461,
                   "line": 57,
-                  "column": 28
+                  "column": 27
                 }
               }
             },
@@ -2959,14 +2959,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 1463,
+                    "offset": 1462,
                     "line": 57,
-                    "column": 29
+                    "column": 28
                   },
                   "end": {
-                    "offset": 1470,
+                    "offset": 1469,
                     "line": 57,
-                    "column": 36
+                    "column": 35
                   }
                 }
               },
@@ -2980,14 +2980,14 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 1471,
+                        "offset": 1470,
                         "line": 57,
-                        "column": 37
+                        "column": 36
                       },
                       "end": {
-                        "offset": 1475,
+                        "offset": 1474,
                         "line": 57,
-                        "column": 41
+                        "column": 40
                       }
                     }
                   },
@@ -2996,14 +2996,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 1462,
+                  "offset": 1461,
                   "line": 57,
-                  "column": 28
+                  "column": 27
                 },
                 "end": {
-                  "offset": 1478,
+                  "offset": 1477,
                   "line": 57,
-                  "column": 44
+                  "column": 43
                 }
               }
             }
@@ -3016,9 +3016,9 @@
               "column": 3
             },
             "end": {
-              "offset": 1478,
+              "offset": 1477,
               "line": 57,
-              "column": 44
+              "column": 43
             }
           }
         },
@@ -3029,12 +3029,12 @@
             "value": "name",
             "location": {
               "start": {
-                "offset": 1481,
+                "offset": 1480,
                 "line": 58,
                 "column": 3
               },
               "end": {
-                "offset": 1485,
+                "offset": 1484,
                 "line": 58,
                 "column": 7
               }
@@ -3047,12 +3047,12 @@
               "value": "name",
               "location": {
                 "start": {
-                  "offset": 1492,
+                  "offset": 1491,
                   "line": 58,
                   "column": 14
                 },
                 "end": {
-                  "offset": 1496,
+                  "offset": 1495,
                   "line": 58,
                   "column": 18
                 }
@@ -3063,12 +3063,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1481,
+              "offset": 1480,
               "line": 58,
               "column": 3
             },
             "end": {
-              "offset": 1496,
+              "offset": 1495,
               "line": 58,
               "column": 18
             }
@@ -3081,12 +3081,12 @@
             "value": "type",
             "location": {
               "start": {
-                "offset": 1499,
+                "offset": 1498,
                 "line": 59,
                 "column": 3
               },
               "end": {
-                "offset": 1503,
+                "offset": 1502,
                 "line": 59,
                 "column": 7
               }
@@ -3099,12 +3099,12 @@
               "value": "types",
               "location": {
                 "start": {
-                  "offset": 1510,
+                  "offset": 1509,
                   "line": 59,
                   "column": 14
                 },
                 "end": {
-                  "offset": 1515,
+                  "offset": 1514,
                   "line": 59,
                   "column": 19
                 }
@@ -3121,14 +3121,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 1521,
+                    "offset": 1519,
                     "line": 59,
-                    "column": 25
+                    "column": 24
                   },
                   "end": {
-                    "offset": 1529,
+                    "offset": 1527,
                     "line": 59,
-                    "column": 33
+                    "column": 32
                   }
                 }
               },
@@ -3140,14 +3140,14 @@
                     "value": "fields",
                     "location": {
                       "start": {
-                        "offset": 1530,
+                        "offset": 1528,
                         "line": 59,
-                        "column": 34
+                        "column": 33
                       },
                       "end": {
-                        "offset": 1536,
+                        "offset": 1534,
                         "line": 59,
-                        "column": 40
+                        "column": 39
                       }
                     }
                   },
@@ -3161,14 +3161,14 @@
                         ],
                         "location": {
                           "start": {
-                            "offset": 1539,
+                            "offset": 1537,
                             "line": 59,
-                            "column": 43
+                            "column": 42
                           },
                           "end": {
-                            "offset": 1545,
+                            "offset": 1543,
                             "line": 59,
-                            "column": 49
+                            "column": 48
                           }
                         }
                       }
@@ -3182,14 +3182,14 @@
                     "value": "references",
                     "location": {
                       "start": {
-                        "offset": 1548,
+                        "offset": 1546,
                         "line": 59,
-                        "column": 52
+                        "column": 51
                       },
                       "end": {
-                        "offset": 1558,
+                        "offset": 1556,
                         "line": 59,
-                        "column": 62
+                        "column": 61
                       }
                     }
                   },
@@ -3203,14 +3203,14 @@
                         ],
                         "location": {
                           "start": {
-                            "offset": 1561,
+                            "offset": 1559,
                             "line": 59,
-                            "column": 65
+                            "column": 64
                           },
                           "end": {
-                            "offset": 1563,
+                            "offset": 1561,
                             "line": 59,
-                            "column": 67
+                            "column": 66
                           }
                         }
                       }
@@ -3220,14 +3220,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 1520,
+                  "offset": 1518,
                   "line": 59,
-                  "column": 24
+                  "column": 23
                 },
                 "end": {
-                  "offset": 1565,
+                  "offset": 1563,
                   "line": 59,
-                  "column": 69
+                  "column": 68
                 }
               }
             }
@@ -3235,14 +3235,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1499,
+              "offset": 1498,
               "line": 59,
               "column": 3
             },
             "end": {
-              "offset": 1565,
+              "offset": 1563,
               "line": 59,
-              "column": 69
+              "column": 68
             }
           }
         },
@@ -3253,12 +3253,12 @@
             "value": "typeId",
             "location": {
               "start": {
-                "offset": 1568,
+                "offset": 1566,
                 "line": 60,
                 "column": 3
               },
               "end": {
-                "offset": 1574,
+                "offset": 1572,
                 "line": 60,
                 "column": 9
               }
@@ -3271,12 +3271,12 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 1579,
+                  "offset": 1577,
                   "line": 60,
                   "column": 14
                 },
                 "end": {
-                  "offset": 1585,
+                  "offset": 1583,
                   "line": 60,
                   "column": 20
                 }
@@ -3287,13 +3287,237 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1568,
+              "offset": 1566,
               "line": 60,
               "column": 3
             },
             "end": {
-              "offset": 1585,
+              "offset": 1583,
               "line": 60,
+              "column": 20
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "question",
+            "location": {
+              "start": {
+                "offset": 1586,
+                "line": 61,
+                "column": 3
+              },
+              "end": {
+                "offset": 1594,
+                "line": 61,
+                "column": 11
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "Question",
+              "location": {
+                "start": {
+                  "offset": 1597,
+                  "line": 61,
+                  "column": 14
+                },
+                "end": {
+                  "offset": 1605,
+                  "line": 61,
+                  "column": 22
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "relation"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 1607,
+                    "line": 61,
+                    "column": 24
+                  },
+                  "end": {
+                    "offset": 1615,
+                    "line": 61,
+                    "column": 32
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "namedArgument",
+                  "name": {
+                    "kind": "name",
+                    "value": "fields",
+                    "location": {
+                      "start": {
+                        "offset": 1616,
+                        "line": 61,
+                        "column": 33
+                      },
+                      "end": {
+                        "offset": 1622,
+                        "line": 61,
+                        "column": 39
+                      }
+                    }
+                  },
+                  "expression": {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "path",
+                        "value": [
+                          "questionId"
+                        ],
+                        "location": {
+                          "start": {
+                            "offset": 1625,
+                            "line": 61,
+                            "column": 42
+                          },
+                          "end": {
+                            "offset": 1635,
+                            "line": 61,
+                            "column": 52
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "namedArgument",
+                  "name": {
+                    "kind": "name",
+                    "value": "references",
+                    "location": {
+                      "start": {
+                        "offset": 1638,
+                        "line": 61,
+                        "column": 55
+                      },
+                      "end": {
+                        "offset": 1648,
+                        "line": 61,
+                        "column": 65
+                      }
+                    }
+                  },
+                  "expression": {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "path",
+                        "value": [
+                          "id"
+                        ],
+                        "location": {
+                          "start": {
+                            "offset": 1651,
+                            "line": 61,
+                            "column": 68
+                          },
+                          "end": {
+                            "offset": 1653,
+                            "line": 61,
+                            "column": 70
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 1606,
+                  "line": 61,
+                  "column": 23
+                },
+                "end": {
+                  "offset": 1655,
+                  "line": 61,
+                  "column": 72
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 1586,
+              "line": 61,
+              "column": 3
+            },
+            "end": {
+              "offset": 1655,
+              "line": 61,
+              "column": 72
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "questionId",
+            "location": {
+              "start": {
+                "offset": 1658,
+                "line": 62,
+                "column": 3
+              },
+              "end": {
+                "offset": 1668,
+                "line": 62,
+                "column": 13
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 1669,
+                  "line": 62,
+                  "column": 14
+                },
+                "end": {
+                  "offset": 1675,
+                  "line": 62,
+                  "column": 20
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 1658,
+              "line": 62,
+              "column": 3
+            },
+            "end": {
+              "offset": 1675,
+              "line": 62,
               "column": 20
             }
           }
@@ -3305,13 +3529,13 @@
             "value": "createdAt",
             "location": {
               "start": {
-                "offset": 1588,
-                "line": 61,
+                "offset": 1678,
+                "line": 63,
                 "column": 3
               },
               "end": {
-                "offset": 1597,
-                "line": 61,
+                "offset": 1687,
+                "line": 63,
                 "column": 12
               }
             }
@@ -3323,13 +3547,13 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 1599,
-                  "line": 61,
+                  "offset": 1689,
+                  "line": 63,
                   "column": 14
                 },
                 "end": {
-                  "offset": 1607,
-                  "line": 61,
+                  "offset": 1697,
+                  "line": 63,
                   "column": 22
                 }
               }
@@ -3345,14 +3569,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 1610,
-                    "line": 61,
-                    "column": 25
+                    "offset": 1699,
+                    "line": 63,
+                    "column": 24
                   },
                   "end": {
-                    "offset": 1617,
-                    "line": 61,
-                    "column": 32
+                    "offset": 1706,
+                    "line": 63,
+                    "column": 31
                   }
                 }
               },
@@ -3366,14 +3590,14 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 1618,
-                        "line": 61,
-                        "column": 33
+                        "offset": 1707,
+                        "line": 63,
+                        "column": 32
                       },
                       "end": {
-                        "offset": 1621,
-                        "line": 61,
-                        "column": 36
+                        "offset": 1710,
+                        "line": 63,
+                        "column": 35
                       }
                     }
                   },
@@ -3382,14 +3606,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 1609,
-                  "line": 61,
-                  "column": 24
+                  "offset": 1698,
+                  "line": 63,
+                  "column": 23
                 },
                 "end": {
-                  "offset": 1624,
-                  "line": 61,
-                  "column": 39
+                  "offset": 1713,
+                  "line": 63,
+                  "column": 38
                 }
               }
             }
@@ -3397,14 +3621,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1588,
-              "line": 61,
+              "offset": 1678,
+              "line": 63,
               "column": 3
             },
             "end": {
-              "offset": 1624,
-              "line": 61,
-              "column": 39
+              "offset": 1713,
+              "line": 63,
+              "column": 38
             }
           }
         },
@@ -3415,13 +3639,13 @@
             "value": "updatedAt",
             "location": {
               "start": {
-                "offset": 1627,
-                "line": 62,
+                "offset": 1716,
+                "line": 64,
                 "column": 3
               },
               "end": {
-                "offset": 1636,
-                "line": 62,
+                "offset": 1725,
+                "line": 64,
                 "column": 12
               }
             }
@@ -3433,13 +3657,13 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 1638,
-                  "line": 62,
+                  "offset": 1727,
+                  "line": 64,
                   "column": 14
                 },
                 "end": {
-                  "offset": 1646,
-                  "line": 62,
+                  "offset": 1735,
+                  "line": 64,
                   "column": 22
                 }
               }
@@ -3455,28 +3679,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 1649,
-                    "line": 62,
-                    "column": 25
+                    "offset": 1737,
+                    "line": 64,
+                    "column": 24
                   },
                   "end": {
-                    "offset": 1658,
-                    "line": 62,
-                    "column": 34
+                    "offset": 1746,
+                    "line": 64,
+                    "column": 33
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 1648,
-                  "line": 62,
-                  "column": 24
+                  "offset": 1736,
+                  "line": 64,
+                  "column": 23
                 },
                 "end": {
-                  "offset": 1658,
-                  "line": 62,
-                  "column": 34
+                  "offset": 1746,
+                  "line": 64,
+                  "column": 33
                 }
               }
             }
@@ -3484,244 +3708,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1627,
-              "line": 62,
-              "column": 3
-            },
-            "end": {
-              "offset": 1658,
-              "line": 62,
-              "column": 34
-            }
-          }
-        },
-        {
-          "kind": "field",
-          "name": {
-            "kind": "name",
-            "value": "Question",
-            "location": {
-              "start": {
-                "offset": 1661,
-                "line": 63,
-                "column": 3
-              },
-              "end": {
-                "offset": 1669,
-                "line": 63,
-                "column": 11
-              }
-            }
-          },
-          "type": {
-            "kind": "optional",
-            "type": {
-              "kind": "typeId",
-              "name": {
-                "kind": "name",
-                "value": "Question",
-                "location": {
-                  "start": {
-                    "offset": 1672,
-                    "line": 63,
-                    "column": 14
-                  },
-                  "end": {
-                    "offset": 1680,
-                    "line": 63,
-                    "column": 22
-                  }
-                }
-              }
-            }
-          },
-          "attributes": [
-            {
-              "kind": "fieldAttribute",
-              "path": {
-                "kind": "path",
-                "value": [
-                  "relation"
-                ],
-                "location": {
-                  "start": {
-                    "offset": 1683,
-                    "line": 63,
-                    "column": 25
-                  },
-                  "end": {
-                    "offset": 1691,
-                    "line": 63,
-                    "column": 33
-                  }
-                }
-              },
-              "args": [
-                {
-                  "kind": "namedArgument",
-                  "name": {
-                    "kind": "name",
-                    "value": "fields",
-                    "location": {
-                      "start": {
-                        "offset": 1692,
-                        "line": 63,
-                        "column": 34
-                      },
-                      "end": {
-                        "offset": 1698,
-                        "line": 63,
-                        "column": 40
-                      }
-                    }
-                  },
-                  "expression": {
-                    "kind": "array",
-                    "items": [
-                      {
-                        "kind": "path",
-                        "value": [
-                          "questionId"
-                        ],
-                        "location": {
-                          "start": {
-                            "offset": 1701,
-                            "line": 63,
-                            "column": 43
-                          },
-                          "end": {
-                            "offset": 1711,
-                            "line": 63,
-                            "column": 53
-                          }
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "kind": "namedArgument",
-                  "name": {
-                    "kind": "name",
-                    "value": "references",
-                    "location": {
-                      "start": {
-                        "offset": 1714,
-                        "line": 63,
-                        "column": 56
-                      },
-                      "end": {
-                        "offset": 1724,
-                        "line": 63,
-                        "column": 66
-                      }
-                    }
-                  },
-                  "expression": {
-                    "kind": "array",
-                    "items": [
-                      {
-                        "kind": "path",
-                        "value": [
-                          "id"
-                        ],
-                        "location": {
-                          "start": {
-                            "offset": 1727,
-                            "line": 63,
-                            "column": 69
-                          },
-                          "end": {
-                            "offset": 1729,
-                            "line": 63,
-                            "column": 71
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              ],
-              "location": {
-                "start": {
-                  "offset": 1682,
-                  "line": 63,
-                  "column": 24
-                },
-                "end": {
-                  "offset": 1731,
-                  "line": 63,
-                  "column": 73
-                }
-              }
-            }
-          ],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 1661,
-              "line": 63,
-              "column": 3
-            },
-            "end": {
-              "offset": 1731,
-              "line": 63,
-              "column": 73
-            }
-          }
-        },
-        {
-          "kind": "field",
-          "name": {
-            "kind": "name",
-            "value": "questionId",
-            "location": {
-              "start": {
-                "offset": 1734,
-                "line": 64,
-                "column": 3
-              },
-              "end": {
-                "offset": 1744,
-                "line": 64,
-                "column": 13
-              }
-            }
-          },
-          "type": {
-            "kind": "optional",
-            "type": {
-              "kind": "typeId",
-              "name": {
-                "kind": "name",
-                "value": "String",
-                "location": {
-                  "start": {
-                    "offset": 1745,
-                    "line": 64,
-                    "column": 14
-                  },
-                  "end": {
-                    "offset": 1751,
-                    "line": 64,
-                    "column": 20
-                  }
-                }
-              }
-            }
-          },
-          "attributes": [],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 1734,
+              "offset": 1716,
               "line": 64,
               "column": 3
             },
             "end": {
-              "offset": 1752,
+              "offset": 1746,
               "line": 64,
-              "column": 21
+              "column": 33
             }
           }
         }
@@ -3733,7 +3727,7 @@
           "column": 1
         },
         "end": {
-          "offset": 1754,
+          "offset": 1748,
           "line": 65,
           "column": 2
         }
@@ -3746,12 +3740,12 @@
         "value": "name",
         "location": {
           "start": {
-            "offset": 1761,
+            "offset": 1755,
             "line": 67,
             "column": 6
           },
           "end": {
-            "offset": 1765,
+            "offset": 1759,
             "line": 67,
             "column": 10
           }
@@ -3765,12 +3759,12 @@
             "value": "multiple_choice",
             "location": {
               "start": {
-                "offset": 1770,
+                "offset": 1764,
                 "line": 68,
                 "column": 3
               },
               "end": {
-                "offset": 1785,
+                "offset": 1779,
                 "line": 68,
                 "column": 18
               }
@@ -3780,12 +3774,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1770,
+              "offset": 1764,
               "line": 68,
               "column": 3
             },
             "end": {
-              "offset": 1785,
+              "offset": 1779,
               "line": 68,
               "column": 18
             }
@@ -3798,12 +3792,12 @@
             "value": "true_false",
             "location": {
               "start": {
-                "offset": 1788,
+                "offset": 1782,
                 "line": 69,
                 "column": 3
               },
               "end": {
-                "offset": 1798,
+                "offset": 1792,
                 "line": 69,
                 "column": 13
               }
@@ -3813,12 +3807,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1788,
+              "offset": 1782,
               "line": 69,
               "column": 3
             },
             "end": {
-              "offset": 1798,
+              "offset": 1792,
               "line": 69,
               "column": 13
             }
@@ -3831,12 +3825,12 @@
             "value": "fill_in_the_blank",
             "location": {
               "start": {
-                "offset": 1801,
+                "offset": 1795,
                 "line": 70,
                 "column": 3
               },
               "end": {
-                "offset": 1818,
+                "offset": 1812,
                 "line": 70,
                 "column": 20
               }
@@ -3846,12 +3840,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1801,
+              "offset": 1795,
               "line": 70,
               "column": 3
             },
             "end": {
-              "offset": 1818,
+              "offset": 1812,
               "line": 70,
               "column": 20
             }
@@ -3864,12 +3858,12 @@
             "value": "short_answer",
             "location": {
               "start": {
-                "offset": 1821,
+                "offset": 1815,
                 "line": 71,
                 "column": 3
               },
               "end": {
-                "offset": 1833,
+                "offset": 1827,
                 "line": 71,
                 "column": 15
               }
@@ -3879,12 +3873,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1821,
+              "offset": 1815,
               "line": 71,
               "column": 3
             },
             "end": {
-              "offset": 1833,
+              "offset": 1827,
               "line": 71,
               "column": 15
             }
@@ -3897,12 +3891,12 @@
             "value": "multiple_select_answer",
             "location": {
               "start": {
-                "offset": 1836,
+                "offset": 1830,
                 "line": 72,
                 "column": 3
               },
               "end": {
-                "offset": 1858,
+                "offset": 1852,
                 "line": 72,
                 "column": 25
               }
@@ -3912,12 +3906,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1836,
+              "offset": 1830,
               "line": 72,
               "column": 3
             },
             "end": {
-              "offset": 1858,
+              "offset": 1852,
               "line": 72,
               "column": 25
             }
@@ -3930,12 +3924,12 @@
             "value": "essay",
             "location": {
               "start": {
-                "offset": 1861,
+                "offset": 1855,
                 "line": 73,
                 "column": 3
               },
               "end": {
-                "offset": 1866,
+                "offset": 1860,
                 "line": 73,
                 "column": 8
               }
@@ -3945,12 +3939,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 1861,
+              "offset": 1855,
               "line": 73,
               "column": 3
             },
             "end": {
-              "offset": 1866,
+              "offset": 1860,
               "line": 73,
               "column": 8
             }
@@ -3959,12 +3953,12 @@
       ],
       "location": {
         "start": {
-          "offset": 1756,
+          "offset": 1750,
           "line": 67,
           "column": 1
         },
         "end": {
-          "offset": 1868,
+          "offset": 1862,
           "line": 74,
           "column": 2
         }
