@@ -17,26 +17,43 @@
     ]
   },
   {
-    "modelName": "subject",
-<<<<<<< HEAD
+    "modelName": "types",
     "fields": [
       "id",
       "name",
       "description",
-      "del_flag",
       "createdAt",
       "updatedAt"
     ]
   },
   {
     "modelName": "Classes",
-=======
->>>>>>> 444e81b2b235b0366ccea0a9ef56cfa662cbf94a
     "fields": [
       "id",
       "name",
       "description",
-      "del_flag",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "Question",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "classId",
+      "subjectId"
+    ]
+  },
+  {
+    "modelName": "subject",
+    "fields": [
+      "id",
+      "name",
+      "description",
       "createdAt",
       "updatedAt"
     ]
