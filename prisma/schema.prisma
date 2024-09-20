@@ -23,6 +23,7 @@ model Classes {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   Question    Question[]
+  student     student[]
 }
 
 model Question {
@@ -50,22 +51,41 @@ model subject {
 
 model answers {
   id         String   @id @default(uuid())
-  name       name
+  name       String
   type       types    @relation(fields: [typeId], references: [id])
   typeId     String
   question   Question @relation(fields: [questionId], references: [id])
   questionId String
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
-  rightAnswerFor Question? @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
+  student student[]
+   rightAnswerFor Question? @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
   rightAnswerForId String?
 }
 
-enum name {
-  multiple_choice
-  true_false
-  fill_in_the_blank
-  short_answer
-  multiple_select_answer
-  essay
+model student {
+  id          String    @id @default(uuid())
+  indexNumber String
+  firstName   String
+  lastName    String
+  otherName   String?
+  gender      gender
+  email       String
+  password    String
+  photoUrl    String
+  photokey    String
+  otp         String?   @unique
+  verified    Boolean   @default(false)
+  class       Classes   @relation(fields: [classId], references: [id])
+  classId     String
+  answer      answers[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  del_flag    Boolean   @default(false)
+}
+
+
+enum gender {
+  male
+  female
 }
