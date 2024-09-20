@@ -133,6 +133,9 @@ export const addRightAnswers = async (
   questionId: string
 ) => {
   try {
+    if (!Array.isArray(answerIds) || answerIds.length === 0) {
+      throw new Error("answerIds must be a non-empty array.");
+    }
     const findquestion = await prisma.question.findUnique({
       where: { id: questionId },
     });

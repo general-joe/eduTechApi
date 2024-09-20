@@ -1,9 +1,5 @@
 [
   {
-    "modelName": "",
-    "fields": []
-  },
-  {
     "modelName": "client",
     "fields": [
       "provider"
@@ -66,7 +62,8 @@
       "typeId",
       "questionId",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "rightAnswerForId"
     ]
   },
   {
