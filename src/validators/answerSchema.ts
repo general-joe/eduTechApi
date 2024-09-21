@@ -1,15 +1,6 @@
 import {z} from "zod"
-const name = z.enum([
-    "multiple_choice",
-    "true_false",
-    "fill_in_the_blank",
-    "short_answer",
-    "multiple_select_answer",
-    "essay"
-])
-
 export const answerSchema = z.object({
-    name: name,
+    name: z.string({required_error: "Name is needed"}).trim().min(1, "answer name can't be empty"),
     typeId: z.string({required_error: "Type id needed"})
     .trim()
     .min(1, {message: "Type id can't be empty"}),
