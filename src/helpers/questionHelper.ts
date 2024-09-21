@@ -214,3 +214,19 @@ export const deleteRightAnswers = async (
     );
   }
 };
+
+export const getRightAnswers = async (id: string) => {
+  try {
+    const question = await prisma.question.findUnique({
+      where: { id },
+      include: { rightAnswer: true },
+    });
+    return question;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error adding Right  answers"
+    );
+  }
+};

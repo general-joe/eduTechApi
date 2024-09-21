@@ -190,3 +190,25 @@ export const replaceRightAnswers = async (
     );
   }
 };
+
+export const getRightAnswers = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { id } = req.params;
+    const question = await questionHelper.getRightAnswers(id);
+    res
+      .status(HttpStatus.OK)
+      .json({ Question: question?.name, RightAnswers: question?.rightAnswer });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
