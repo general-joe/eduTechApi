@@ -13,7 +13,7 @@ import { ErrorResponse } from "../utils/types";
 import cloudinary from "../utils/cloudinary";
 export const createTutor = async (
   tutorData: Tutor,
-  picture: { photoUrl: string; photoKey: string }
+  picture?: { photoUrl: string; photoKey: string }
 ) => {
   try {
     const validateTutor = tutorSchema.safeParse(tutorData);
@@ -39,8 +39,8 @@ export const createTutor = async (
       data: {
         ...tutorData,
         password: hashedPassword,
-        photoUrl: picture.photoUrl,
-        photoKey: picture.photoKey,
+        photoUrl: picture?.photoUrl,
+        photoKey: picture?.photoKey,
       },
     });
     return newTutor as Tutor;
@@ -72,10 +72,16 @@ export const updateTutor = async (
     }
 
     if (picture) {
-      await cloudinary.uploader.destroy(findTutor.photoKey);
+      // Delete the existing photo from Cloudinary if it exists
+      if (findTutor.photoKey) {
+        await cloudinary.uploader.destroy(findTutor.photoKey);
+      }
+
+      // Update tutorData with new picture details
       tutorData.photoKey = picture.photoKey;
       tutorData.photoUrl = picture.photoUrl;
     }
+
     if (tutorData.password) {
       const hashedPassword = await hash(tutorData.password);
       if (!hashedPassword) {
@@ -161,15 +167,15 @@ export const deleteTutor = async (id: string) => {
   }
 };
 
-export const resetPassword = async (id: string, password: string) => {
+export const resetPassword = async (email: string, password: string) => {
   try {
-    const findTutor = await prisma.tutor.findUnique({ where: { id } });
+    const findTutor = await prisma.tutor.findUnique({ where: { email } });
     if (!findTutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
     const hashedPassword = await hash(password);
     await prisma.tutor.update({
-      where: { id },
+      where: { email },
       data: { password: hashedPassword },
     });
   } catch (error) {
