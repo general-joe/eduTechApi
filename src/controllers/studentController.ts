@@ -1,0 +1,244 @@
+import { NextFunction, Request, Response } from "express";
+import { jwtDecode } from "jwt-decode";
+
+
+import { HttpStatus } from "../utils/http-status";
+import HttpException from "../utils/http-error";
+import { ErrorResponse } from "../utils/types";
+import {generateOtp, sendOtpEmail } from "../utils/otpSender"
+import { studentData } from "../validators/studentSchema";
+import { 
+    createStudent, 
+    signIn, 
+    getstudentById, 
+    updateStudent,
+    getAllstudentByClassId,
+    getstudentByIndex,
+    deleteStudent, 
+    getstudentByEmail,
+    getAllStudent,
+    verifyOtp
+} from "../helpers/studentHelper";
+import { setInvalidToken, studentPayload } from "../utils/jsonwebtoken";
+
+
+export const signUp = async (req: Request,res: Response,next: NextFunction) => {
+    try {
+      const data  = req.body satisfies studentData;
+  
+      const student = await createStudent(data);
+      res.status(HttpStatus.CREATED).json({
+        student
+      });
+    } catch (error) {
+      const err = error as ErrorResponse; 
+      next(
+        new HttpException(
+          err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+          err.message
+        )
+      );
+    }
+  };
+  
+  export const logIn = async (req: Request,res: Response,next: NextFunction) => {
+    try{
+        const { email, password} = req.body;
+        const student = await signIn(email, password)
+        const otp = generateOtp();
+    
+        await updateStudent(student.id, {
+          otp,
+        });
+    
+        await sendOtpEmail(email, otp);
+    
+        res.status(HttpStatus.OK).json({
+          message: "OTP sent to your email. Please verify to complete login.",
+        });
+        res.status(HttpStatus.OK).json({message: "Logged In"})
+      } catch (error) {
+        const err = error as ErrorResponse;
+        next(
+          new HttpException(
+            err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+            err.message
+          )
+        );
+      }
+};
+
+export const getStudentProfile = async(req: Request, res: Response, next: NextFunction)=>{
+        const authHeader = req.header("Authorization");
+      
+        const token = authHeader?.split(" ")[1];
+        if (token) {
+          const decoded = jwtDecode(token) as studentPayload;
+          const student = await getstudentById(decoded?.id);
+      
+          if (student) {
+            res.status(HttpStatus.OK).json({ student });
+          } else {
+            res.status(HttpStatus.NOT_FOUND).json({ message: "Student not found" });
+          }
+        } else {
+          res.status(HttpStatus.FORBIDDEN).json({ message: "No token found" });
+        }
+};
+
+export const getStudents = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const students = await getAllStudent();
+      res.status(HttpStatus.OK).json({ students });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}
+
+export const getByClassId = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { id } = req.params;
+      const students = await getAllstudentByClassId(id);
+      res.status(HttpStatus.OK).json({ students });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}
+
+export const getByIndex = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { index } = req.params;
+      const student = await getstudentByIndex(index);
+      res.status(HttpStatus.OK).json({ student });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}
+
+export const editStudentData = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { id } = req.params;
+      const data = req.body;
+      await updateStudent(id, data);
+      res.status(HttpStatus.OK).json({ message: "Student updated successfully" });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}
+
+export const removeStudent = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { id } = req.params;
+      await deleteStudent(id);
+      res.status(HttpStatus.OK).json({ message: "Student deleted successfully" });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}
+
+
+export const logout = async(req: Request, res: Response, next:NextFunction)=>{
+    try {
+       setInvalidToken();
+       res.status(HttpStatus.OK).json({ message: "Logout successful" });
+    } catch (error) {
+      const err = error as ErrorResponse;
+      next(
+        new HttpException(
+          err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+          err.message
+        )
+      );
+    }
+  };
+     
+export const VerifyOtp = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) => {
+    try {
+      const { email, otp } = req.body;
+      const token = await verifyOtp(email, otp);
+      res.status(200).json({ message: "OTP verified successfully", token });
+    } catch (error) {
+      next(error);
+    }
+  };
+  
+
+
+
+export const forgotPassword = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { email } = req.body;
+      const student = await getstudentByEmail(email);
+      if(student){
+        const otp = generateOtp();
+        await updateStudent(student.id, {otp});
+        await sendOtpEmail(email, otp);
+        res.status(HttpStatus.OK).json({message: "OTP sent to your email. Please verify to reset your password."})
+      }else{
+        res.status(HttpStatus.NOT_FOUND).json({message: "No user found with this email."})
+      }
+  }catch(error){
+      const err = error as ErrorResponse;
+      next(
+        new HttpException(
+          err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+          err.message
+        )
+      );
+  }
+}
+
+export const resetPassword = async(req: Request, res: Response, next: NextFunction)=>{
+  try{
+      const { email, otp, newPassword } = req.body;
+      const student = await getstudentByEmail(email);
+      if(student && student.otp === otp){
+        await updateStudent(student.id, {password: newPassword});
+        res.status(HttpStatus.OK).json({message: "Password reset successful."})
+      }else{
+        res.status(HttpStatus.NOT_FOUND).json({message: "No user found with this email or incorrect OTP."})
+      }
+  }catch(error){
+      const err = error as ErrorResponse;
+      next(
+        new HttpException(
+          err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+          err.message
+        )
+      );
+  }
+}

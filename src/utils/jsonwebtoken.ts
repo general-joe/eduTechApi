@@ -1,22 +1,21 @@
 import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import jwt  from "jsonwebtoken";
 import HttpException from "./http-error";
 import { HttpStatus } from "./http-status";
 
-// Define a UserPayload interface to ensure strong typing
-export interface UserPayload {
+// Define a studentPayload interface to ensure strong typing
+export interface studentPayload {
   id: string;
 }
 
 declare global {
   namespace Express {
     interface Request {
-      user?: UserPayload;
+      student?: studentPayload;
     }
   }
 }
 
-// Middleware to authenticate JWT tokens
 export const authenticateJWT = (
   req: Request,
   res: Response,
@@ -29,10 +28,10 @@ export const authenticateJWT = (
     jwt.verify(token, process.env.JWT_SECRET as string, (err, decoded) => {
       if (err) {
         return next(
-          new HttpException(HttpStatus.FORBIDDEN, "Invalid token")
+          new HttpException(HttpStatus.FORBIDDEN, "Invalid index Number or token")
         );
       }
-      req.user = decoded as UserPayload; // Attach user data to the request
+      req.student = decoded as studentPayload; // Attach student data to the request
       next();
     });
   } else {
@@ -40,8 +39,8 @@ export const authenticateJWT = (
   }
 };
 
-// Function to sign a JWT token with the user payload
-export const signToken = (payload: UserPayload): string => {
+// Function to sign a JWT token with the student payload
+export const signToken = (payload: studentPayload): string => {
   if (!process.env.JWT_SECRET || !process.env.JWT_EXPIRES_IN) {
     throw new HttpException(
       HttpStatus.INTERNAL_SERVER_ERROR,
@@ -53,7 +52,7 @@ export const signToken = (payload: UserPayload): string => {
   });
 };
 
-// Function to create a short-lived invalidation token
+// Function to create a short-lived invalid token
 export const setInvalidToken = (): string => {
   if (!process.env.JWT_SECRET) {
     throw new HttpException(
