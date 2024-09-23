@@ -70,7 +70,7 @@ model student {
   lastName    String
   otherName   String?
   gender      gender
-  email       String
+  email       String  @unique
   password    String
   photoUrl    String
   photokey    String
@@ -83,6 +83,7 @@ model student {
   updatedAt   DateTime  @updatedAt
   del_flag    Boolean   @default(false)
 }
+
 
 
 enum gender {

@@ -12,9 +12,9 @@ export const hash = async (password: string) => {
   }
 };
 
-export const compare = async (inputPassword: string, dbPassword: string) => {
+export const compare = async (password: string, sysPassword: string) => {
   try {
-    const matchPassword = await bcrypt.compare(inputPassword, dbPassword);
+    const matchPassword = await bcrypt.compare(password, sysPassword);
     return matchPassword;
   } catch (error) {
     console.error("Error comparing password", error);
