@@ -7,6 +7,7 @@ import {
 } from "../validators/questionSchema";
 import { Question } from "@prisma/client";
 import { ErrorResponse } from "../utils/types";
+import { connect } from "http2";
 export const createQuestion = async (questionData: Question) => {
   try {
     const validatequestion = questionSchema.safeParse(questionData);
@@ -17,7 +18,7 @@ export const createQuestion = async (questionData: Question) => {
       throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     }
     const findQuestion = await prisma.question.findFirst({
-      where: { name: questionData.name }, 
+      where: { name: questionData.name },
     });
     if (findQuestion) {
       throw new HttpException(
@@ -41,7 +42,9 @@ export const createQuestion = async (questionData: Question) => {
 
 export const getAllQuestion = async () => {
   try {
-    const Allquestion = await prisma.question.findMany({include:{class:true,subject:true}});
+    const Allquestion = await prisma.question.findMany({
+      include: { class: true, subject: true },
+    });
     return Allquestion as Question[];
   } catch (error) {
     const err = error as ErrorResponse;
@@ -55,7 +58,8 @@ export const getAllQuestion = async () => {
 export const getQuestionById = async (questionId: string) => {
   try {
     const findquestion = await prisma.question.findUnique({
-      where: { id: questionId },include:{class:true,subject:true}
+      where: { id: questionId },
+      include: { class: true, subject: true },
     });
     if (!findquestion) {
       throw new Error(`question with ID ${questionId} does not exist.`);
@@ -120,6 +124,109 @@ export const deleteQuestion = async (questionId: string) => {
     throw new HttpException(
       err.status || HttpStatus.INTERNAL_SERVER_ERROR,
       err.message || "Error deleting  question"
+    );
+  }
+};
+
+export const addRightAnswers = async (
+  answerIds: string[],
+  questionId: string
+) => {
+  try {
+    if (!Array.isArray(answerIds) || answerIds.length === 0) {
+      throw new Error("answerIds must be a non-empty array.");
+    }
+    const findquestion = await prisma.question.findUnique({
+      where: { id: questionId },
+    });
+    if (!findquestion) {
+      throw new Error(`question with ID ${questionId} does not exist.`);
+    }
+    const updatedquestion = await prisma.question.update({
+      where: { id: questionId },
+      data: {
+        rightAnswer: {
+          connect: answerIds.map((id) => ({ id })),
+        },
+      },
+      include: { rightAnswer: true },
+    });
+    return updatedquestion;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error adding Right  answers"
+    );
+  }
+};
+
+export const replaceRightAnswers = async (
+  answerIds: string[],
+  questionId: string
+) => {
+  try {
+    const findquestion = await prisma.question.findUnique({
+      where: { id: questionId },
+    });
+    if (!findquestion) {
+      throw new Error(`question with ID ${questionId} does not exist.`);
+    }
+    const updatedQuestion = await prisma.question.update({
+      where: { id: questionId },
+      data: {
+        rightAnswer: {
+          set: answerIds.map((id) => ({ id })),
+        },
+      },
+      include: { rightAnswer: true },
+    });
+    return updatedQuestion;
+  } catch (error) {}
+};
+
+export const deleteRightAnswers = async (
+  answerIds: string[],
+  questionId: string
+) => {
+  try {
+    const findquestion = await prisma.question.findUnique({
+      where: { id: questionId },
+    });
+    if (!findquestion) {
+      throw new Error(`question with ID ${questionId} does not exist.`);
+    }
+    const updatedquestion = await prisma.question.update({
+      where: { id: questionId },
+      data: {
+        rightAnswer: {
+          disconnect: answerIds.map((id) => ({ id })),
+        },
+      },
+      include: { rightAnswer: true },
+    });
+    return updatedquestion;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error adding Right  answers"
+    );
+  }
+};
+
+export const getRightAnswers = async (id: string) => {
+  try {
+    const question = await prisma.question.findUnique({
+      where: { id },
+      include: { rightAnswer: true },
+    });
+    return question;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error adding Right  answers"
     );
   }
 };
