@@ -88,6 +88,24 @@
     ]
   },
   {
+    "modelName": "Tutor",
+    "fields": [
+      "id",
+      "firstName",
+      "lastName",
+      "otherName",
+      "gender",
+      "email",
+      "password",
+      "otp",
+      "photoUrl",
+      "photoKey",
+      "createdAt",
+      "updatedAt",
+      "del_flag"
+    ]
+  },
+  {
     "modelName": "gender",
     "fields": [
       "male",

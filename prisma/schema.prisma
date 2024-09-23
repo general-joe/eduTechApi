@@ -27,17 +27,17 @@ model Classes {
 }
 
 model Question {
-  id            String    @id @default(uuid())
-  name          String
-  description   String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  classId       String
-  subjectId     String
-  class         Classes   @relation(fields: [classId], references: [id])
-  subject       subject   @relation(fields: [subjectId], references: [id])
-  answers       answers[]
-  rightAnswer  answers[] @relation("RightAnswer")
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  classId     String
+  subjectId   String
+  class       Classes   @relation(fields: [classId], references: [id])
+  subject     subject   @relation(fields: [subjectId], references: [id])
+  answers     answers[]
+  rightAnswer answers[] @relation("RightAnswer")
 }
 
 model subject {
@@ -50,16 +50,16 @@ model subject {
 }
 
 model answers {
-  id         String   @id @default(uuid())
-  name       String
-  type       types    @relation(fields: [typeId], references: [id])
-  typeId     String
-  question   Question @relation(fields: [questionId], references: [id])
-  questionId String
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  student student[]
-   rightAnswerFor Question? @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
+  id               String    @id @default(uuid())
+  name             String
+  type             types     @relation(fields: [typeId], references: [id])
+  typeId           String
+  question         Question  @relation(fields: [questionId], references: [id])
+  questionId       String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  student          student[]
+  rightAnswerFor   Question? @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
   rightAnswerForId String?
 }
 
@@ -84,6 +84,21 @@ model student {
   del_flag    Boolean   @default(false)
 }
 
+model Tutor {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  otherName String?
+  gender    gender
+  email     String   @unique
+  password  String
+  otp       String?
+  photoUrl  String?
+  photoKey  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  del_flag  Boolean  @default(false)
+}
 
 enum gender {
   male
