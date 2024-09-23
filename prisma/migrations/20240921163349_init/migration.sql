@@ -110,9 +110,9 @@ ALTER TABLE "answers" ADD CONSTRAINT "answers_typeId_fkey" FOREIGN KEY ("typeId"
 ALTER TABLE "answers" ADD CONSTRAINT "answers_questionId_fkey" FOREIGN KEY ("questionId") REFERENCES "Question"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-<<<<<<<< HEAD:prisma/migrations/20240919180452_init/migration.sql
 ALTER TABLE "answers" ADD CONSTRAINT "answers_rightAnswerForId_fkey" FOREIGN KEY ("rightAnswerForId") REFERENCES "Question"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-========
+
+-- AddForeignKey
 ALTER TABLE "student" ADD CONSTRAINT "student_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -120,4 +120,3 @@ ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_A_fkey" FOREIG
 
 -- AddForeignKey
 ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_B_fkey" FOREIGN KEY ("B") REFERENCES "student"("id") ON DELETE CASCADE ON UPDATE CASCADE;
->>>>>>>> 6b83714f4ab7a8f876d2cd486b010f96628e4026:prisma/migrations/20240921010720_init/migration.sql
