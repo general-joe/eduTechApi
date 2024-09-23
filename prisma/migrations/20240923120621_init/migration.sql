@@ -88,6 +88,9 @@ CREATE TABLE "_answersTostudent" (
 );
 
 -- CreateIndex
+CREATE UNIQUE INDEX "student_email_key" ON "student"("email");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "student_otp_key" ON "student"("otp");
 
 -- CreateIndex
