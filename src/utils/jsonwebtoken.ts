@@ -3,18 +3,23 @@ import jwt  from "jsonwebtoken";
 import HttpException from "./http-error";
 import { HttpStatus } from "./http-status";
 
-// Define a studentPayload interface to ensure strong typing
-export interface studentPayload {
+
+// Define the payload to handle both students and tutors
+export interface UserPayload {
   id: string;
+  role: 'student' | 'tutor';
 }
 
 declare global {
   namespace Express {
     interface Request {
-      student?: studentPayload;
+      student?: UserPayload; // student payload with role
+      tutor?: UserPayload;   // tutor payload with role
     }
   }
 }
+
+
 
 export const authenticateJWT = (
   req: Request,
@@ -28,10 +33,15 @@ export const authenticateJWT = (
     jwt.verify(token, process.env.JWT_SECRET as string, (err, decoded) => {
       if (err) {
         return next(
-          new HttpException(HttpStatus.FORBIDDEN, "Invalid index Number or token")
+          new HttpException(HttpStatus.FORBIDDEN, "Invalid token")
         );
       }
-      req.student = decoded as studentPayload; // Attach student data to the request
+      // Attach the user to the request based on role
+      if (decoded && (decoded as UserPayload).role === "student") {
+        req.student = decoded as UserPayload;
+      } else if (decoded && (decoded as UserPayload).role === "tutor") {
+        req.tutor = decoded as UserPayload;
+      }
       next();
     });
   } else {
@@ -39,8 +49,9 @@ export const authenticateJWT = (
   }
 };
 
+
 // Function to sign a JWT token with the student payload
-export const signToken = (payload: studentPayload): string => {
+export const signToken = (payload: UserPayload): string => {
   if (!process.env.JWT_SECRET || !process.env.JWT_EXPIRES_IN) {
     throw new HttpException(
       HttpStatus.INTERNAL_SERVER_ERROR,
@@ -51,6 +62,10 @@ export const signToken = (payload: studentPayload): string => {
     expiresIn: process.env.JWT_EXPIRES_IN,
   });
 };
+
+
+
+
 
 // Function to create a short-lived invalid token
 export const setInvalidToken = (): string => {
@@ -66,3 +81,14 @@ export const setInvalidToken = (): string => {
 };
 
 
+export const authorizeRole = (allowedRoles: string[]) => {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const user = req.student || req.tutor;
+    
+    if (!user || !allowedRoles.includes(user.role)) {
+      return next(new HttpException(HttpStatus.FORBIDDEN, "Access denied"));
+    }
+
+    next();
+  };
+};

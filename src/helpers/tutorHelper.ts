@@ -1,8 +1,9 @@
 import prisma from "../utils/prisma";
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
-import { hash } from "../utils/bcrypt";
+import { compare, hash } from "../utils/bcrypt";
 import { Tutor } from "@prisma/client";
+
 import {
   tutorSchema,
   TutorRequestDto,
@@ -11,9 +12,12 @@ import {
 } from "../validators/tutorSchema";
 import { ErrorResponse } from "../utils/types";
 import cloudinary from "../utils/cloudinary";
+import { signToken } from "../utils/jsonwebtoken";
+import { generateOtp, sendOtpEmail } from "../utils/otpSender";
+import * as crypto from "crypto";
 export const createTutor = async (
   tutorData: Tutor,
-  picture?: { photoUrl: string; photoKey: string }
+  picture: { photoUrl: string; photoKey: string }
 ) => {
   try {
     const validateTutor = tutorSchema.safeParse(tutorData);
@@ -39,11 +43,12 @@ export const createTutor = async (
       data: {
         ...tutorData,
         password: hashedPassword,
-        photoUrl: picture?.photoUrl,
-        photoKey: picture?.photoKey,
+        photoUrl: picture.photoUrl,
+        photoKey: picture.photoKey,
       },
     });
-    return newTutor as Tutor;
+    const { password, ...restOfTutor } = newTutor;
+    return restOfTutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(
@@ -96,7 +101,8 @@ export const updateTutor = async (
       where: { id },
       data: tutorData,
     });
-    return updatedTutor as Tutor;
+    const { password, ...restofUpdatedTutor } = updatedTutor;
+    return restofUpdatedTutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(
@@ -112,6 +118,7 @@ export const getTutorByEmail = async (email: string) => {
     if (!tutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
+    ;
     return tutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
@@ -125,7 +132,10 @@ export const getTutorByEmail = async (email: string) => {
 export const getAllTutors = async () => {
   try {
     const allTutors = await prisma.tutor.findMany();
-    return allTutors as Tutor[];
+    const tutorWithoutPasswords = allTutors.map(
+      ({ password, ...restOfTutors }) => restOfTutors
+    );
+    return tutorWithoutPasswords as Tutor[];
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(
@@ -141,6 +151,7 @@ export const getTutorById = async (id: string) => {
     if (!tutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
+  
     return tutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
@@ -167,17 +178,92 @@ export const deleteTutor = async (id: string) => {
   }
 };
 
-export const resetPassword = async (email: string, password: string) => {
+export const requestResetPassword = async (email: string) => {
   try {
     const findTutor = await prisma.tutor.findUnique({ where: { email } });
     if (!findTutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
-    const hashedPassword = await hash(password);
+    const token = crypto.randomBytes(32).toString("hex");
+    const tokenExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes from now
     await prisma.tutor.update({
       where: { email },
-      data: { password: hashedPassword },
+      data: { token, tokenExpires },
     });
+    const resetLink = `http://localhost:4500/api/tutors/reset-password/${findTutor.id}/${token}`;
+    await sendOtpEmail(email, resetLink);
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Unkown error"
+    );
+  }
+};
+
+export const resetPassword = async (
+  id: string,
+  newPassword: string,
+  token: string
+) => {
+  try {
+    const tutor = await prisma.tutor.findUnique({ where: { id } });
+    if (!tutor) {
+      throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
+    }
+    if (tutor.token !== token) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "Invalid Token");
+    }
+    if (tutor.otpExpires && new Date() > tutor.otpExpires) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "link has expired");
+    }
+    const hashedPassword = await hash(newPassword);
+    if (!hashedPassword) {
+      throw new HttpException(
+        HttpStatus.INTERNAL_SERVER_ERROR,
+        "Error hashing password"
+      );
+    }
+    const updatedTutor = await prisma.tutor.update({
+      where: { id },
+      data: { password: hashedPassword, token: null, tokenExpires: null },
+    });
+    const { password, ...restOfUpdate } = updatedTutor;
+    return restOfUpdate as Tutor;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error reseting password"
+    );
+  }
+};
+
+export const verifyTutorOtp = async (id: string, otp: string) => {
+  try {
+    const tutor = await prisma.tutor.findUnique({ where: { id } });
+
+    if (!tutor) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "Tutor not found");
+    }
+
+    // Check if the OTP matches
+    if (tutor.otp !== otp) {
+      throw new HttpException(HttpStatus.UNAUTHORIZED, "Invalid OTP");
+    }
+
+    // Generate a JWT token if OTP is correct
+    const token = signToken({ id: tutor.id, role:'tutor' });
+
+    // Clear the OTP from the database after successful verification
+    await prisma.tutor.update({
+      where: {
+        id: tutor.id,
+      },
+      data: { otp: null, otpExpires: null },
+    });
+
+    return token;
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(

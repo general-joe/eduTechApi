@@ -7,6 +7,7 @@ import studentRoute from "./studentRoute";
 import answerRoute from "./answerRoute";
 
 import questionRouter from "./questionRouter";
+import tutorRouter from "./tutorRoute";
 
 
 const mainRouter = Router();
@@ -15,7 +16,7 @@ mainRouter.use("/students", studentRoute)
 mainRouter.use("/types", typesRoute);
 mainRouter.use("/classes", classesRouter);
 mainRouter.use("/subjects", subjectRoute);
-
+mainRouter.use("/tutors",tutorRouter)
 mainRouter.use("/answers", answerRoute)
 
 mainRouter.use("/questions",questionRouter)
