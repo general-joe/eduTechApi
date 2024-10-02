@@ -9,7 +9,7 @@ import {
   resetPassword,
   verifyTutorOtp,
   getTutorProfile,
-  logout
+  logout,
 } from "../controllers/tutorController";
 import upload from "../utils/multer";
 import { validatePayload } from "./../middleware/validate-payload";
@@ -17,11 +17,17 @@ import { authenticateJWT, authorizeRole } from "../utils/jsonwebtoken";
 import { Router } from "express";
 
 const tutorRouter = Router();
-tutorRouter.post("/save", upload.single("photo"), signUpTutor);
+tutorRouter.post(
+  "/save",
+  validatePayload("Tutor"),
+  upload.single("photo"),
+  signUpTutor
+);
 tutorRouter.get("/", getAllTutors);
 tutorRouter.get("/:id", getTutorById);
 tutorRouter.put(
   "/update/:id",
+  validatePayload("Tutor"),
   upload.single("photo"),
   authenticateJWT,
   authorizeRole(["tutor"]),
@@ -33,10 +39,14 @@ tutorRouter.delete(
   authorizeRole(["tutor"]),
   deleteTutor
 );
-tutorRouter.post("/login", tutorLogIn);
-tutorRouter.post("/request-reset-password", requestResetPassword);
+tutorRouter.post("/login", validatePayload("Tutor"), tutorLogIn);
+tutorRouter.post(
+  "/request-reset-password",
+  validatePayload("Tutor"),
+  requestResetPassword
+);
 tutorRouter.post("reset-password/:id/:token", resetPassword);
 tutorRouter.post("/verify/:id", verifyTutorOtp);
-tutorRouter.get("/profile",getTutorProfile)
-tutorRouter.post("/logout",logout);
+tutorRouter.get("/profile", getTutorProfile);
+tutorRouter.post("/logout", logout);
 export default tutorRouter;

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { authenticateJWT, authorizeRole } from "../utils/jsonwebtoken";
 import { validatePayload } from "../middleware/validate-payload";
 import {
   createQuestion,
@@ -13,14 +14,61 @@ import {
 } from "../controllers/questionController";
 const questionRouter = Router();
 
-questionRouter.post("/add", validatePayload("Question"), createQuestion);
-questionRouter.get("/", getAllQuestion);
-questionRouter.get("/:id", getQuestionById);
-questionRouter.put("/update/:id", validatePayload("Question"), updateQuestion);
-questionRouter.delete("/:id", deletequestion);
-questionRouter.put("/:id/right-answers/replace", replaceRightAnswers);
-questionRouter.put("/:id/right-answers/add", addRightAnswers);
-questionRouter.delete("/:id/right-answers/delete",deleteRightAnswers);
-questionRouter.get("/:id/right-answers", getRightAnswers);
+questionRouter.post(
+  "/add",
+  validatePayload("Question"),
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  createQuestion
+);
+questionRouter.get(
+  "/",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  getAllQuestion
+);
+questionRouter.get(
+  "/:id",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  getQuestionById
+);
+questionRouter.put(
+  "/update/:id",
+  validatePayload("Question"),
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  updateQuestion
+);
+questionRouter.delete(
+  "/:id",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  deletequestion
+);
+questionRouter.put(
+  "/:id/right-answers/replace",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  replaceRightAnswers
+);
+questionRouter.put(
+  "/:id/right-answers/add",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  addRightAnswers
+);
+questionRouter.delete(
+  "/:id/right-answers/delete",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  deleteRightAnswers
+);
+questionRouter.get(
+  "/:id/right-answers",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  getRightAnswers
+);
 
 export default questionRouter;
