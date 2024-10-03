@@ -3,7 +3,7 @@ import HttpException from '../utils/http-error';
 import { HttpStatus } from '../utils/http-status';
 import { studentSchema,studentData  } from '../validators/studentSchema';
 import * as bcrypt from "../utils/bcrypt"
-import { signToken } from "../utils/jsonwebtoken";
+import {  signToken } from "../utils/jsonwebtoken";
 
 export const createStudent = async (data: studentData) => {
     const validated = studentSchema.safeParse(data)
@@ -34,6 +34,7 @@ export const createStudent = async (data: studentData) => {
                 password: hashedPassword, 
                 photoUrl: data.photoUrl,
                 photokey: data.photokey, 
+               
 
             }
            })
@@ -185,7 +186,7 @@ export const verifyOtp = async (email: string, otp: string) => {
     }
   
     // Generate a JWT token if OTP is correct
-    const token = signToken({ id: student.id });
+    const token = signToken({ id: student.id,role:'student' });
   
     // Clear the OTP from the database after successful verification
     await prisma.student.update({

@@ -1,6 +1,9 @@
 -- CreateEnum
 CREATE TYPE "gender" AS ENUM ('male', 'female');
 
+-- CreateEnum
+CREATE TYPE "ROLE" AS ENUM ('TUTOR', 'STUDENT');
+
 -- CreateTable
 CREATE TABLE "types" (
     "id" TEXT NOT NULL,
@@ -78,11 +81,13 @@ CREATE TABLE "student" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
+    "role" "ROLE" NOT NULL,
 
     CONSTRAINT "student_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
+<<<<<<<< HEAD:prisma/migrations/20240930222820_init/migration.sql
 CREATE TABLE "grade" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
@@ -94,6 +99,28 @@ CREATE TABLE "grade" (
     "subjectId" TEXT NOT NULL,
 
     CONSTRAINT "grade_pkey" PRIMARY KEY ("id")
+========
+CREATE TABLE "Tutor" (
+    "id" TEXT NOT NULL,
+    "firstName" TEXT NOT NULL,
+    "lastName" TEXT NOT NULL,
+    "otherName" TEXT,
+    "gender" "gender" NOT NULL,
+    "email" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
+    "otp" TEXT,
+    "otpExpires" TIMESTAMP(3),
+    "photoUrl" TEXT NOT NULL,
+    "photoKey" TEXT NOT NULL,
+    "role" "ROLE" NOT NULL,
+    "token" TEXT,
+    "tokenExpires" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "del_flag" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "Tutor_pkey" PRIMARY KEY ("id")
+>>>>>>>> 0fe1967a9fa0ce80d5950b1f9ecd392038636dac:prisma/migrations/20240929221051_init/migration.sql
 );
 
 -- CreateTable
@@ -109,7 +136,11 @@ CREATE UNIQUE INDEX "student_email_key" ON "student"("email");
 CREATE UNIQUE INDEX "student_otp_key" ON "student"("otp");
 
 -- CreateIndex
+<<<<<<<< HEAD:prisma/migrations/20240930222820_init/migration.sql
 CREATE UNIQUE INDEX "grade_subjectId_key" ON "grade"("subjectId");
+========
+CREATE UNIQUE INDEX "Tutor_email_key" ON "Tutor"("email");
+>>>>>>>> 0fe1967a9fa0ce80d5950b1f9ecd392038636dac:prisma/migrations/20240929221051_init/migration.sql
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_answersTostudent_AB_unique" ON "_answersTostudent"("A", "B");

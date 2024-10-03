@@ -19,7 +19,7 @@ import {
     getAllStudent,
     verifyOtp
 } from "../helpers/studentHelper";
-import { setInvalidToken, studentPayload } from "../utils/jsonwebtoken";
+ import { setInvalidToken, UserPayload } from "../utils/jsonwebtoken";
 
 
 export const signUp = async (req: Request,res: Response,next: NextFunction) => {
@@ -73,7 +73,7 @@ export const getStudentProfile = async(req: Request, res: Response, next: NextFu
       
         const token = authHeader?.split(" ")[1];
         if (token) {
-          const decoded = jwtDecode(token) as studentPayload;
+          const decoded = jwtDecode(token) as UserPayload;
           const student = await getstudentById(decoded?.id);
       
           if (student) {
