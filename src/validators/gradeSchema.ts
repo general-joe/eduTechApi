@@ -23,6 +23,9 @@ export const GradeSchema = z.object({
     .trim()
     .min(1, { message: "Description is required" })
     .optional(),
+    subjectId: z
+    .string({ required_error: "Subject ID is required" }) 
+    .min(1, { message: "Subject ID is required" }),
 });
 
 export type GradeRequestDto = z.infer<typeof GradeSchema>;

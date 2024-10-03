@@ -1,0 +1,111 @@
+[
+  {
+    "modelName": "client",
+    "fields": [
+      "provider"
+    ]
+  },
+  {
+    "modelName": "db",
+    "fields": [
+      "provider",
+      "url"
+    ]
+  },
+  {
+    "modelName": "types",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "Classes",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "Question",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "classId",
+      "subjectId"
+    ]
+  },
+  {
+    "modelName": "subject",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "grade"
+    ]
+  },
+  {
+    "modelName": "answers",
+    "fields": [
+      "id",
+      "name",
+      "typeId",
+      "questionId",
+      "createdAt",
+      "updatedAt",
+      "rightAnswerForId"
+    ]
+  },
+  {
+    "modelName": "student",
+    "fields": [
+      "id",
+      "indexNumber",
+      "firstName",
+      "lastName",
+      "otherName",
+      "gender",
+      "email",
+      "password",
+      "photoUrl",
+      "photokey",
+      "otp",
+      "verified",
+      "classId",
+      "createdAt",
+      "updatedAt",
+      "del_flag"
+    ]
+  },
+  {
+    "modelName": "grade",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt",
+      "studentId",
+      "subjectId"
+    ]
+  },
+  {
+    "modelName": "gender",
+    "fields": [
+      "male",
+      "female"
+    ]
+  }
+]
