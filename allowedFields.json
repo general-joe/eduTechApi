@@ -89,18 +89,6 @@
     ]
   },
   {
-<<<<<<< HEAD
-    "modelName": "grade",
-    "fields": [
-      "id",
-      "name",
-      "description",
-      "del_flag",
-      "createdAt",
-      "updatedAt",
-      "studentId",
-      "subjectId"
-=======
     "modelName": "Tutor",
     "fields": [
       "id",
@@ -119,7 +107,19 @@
       "createdAt",
       "updatedAt",
       "del_flag"
->>>>>>> 0fe1967a9fa0ce80d5950b1f9ecd392038636dac
+    ]
+  },
+  {
+    "modelName": "grade",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt",
+      "studentId",
+      "subjectId"
     ]
   },
   {

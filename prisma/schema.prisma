@@ -86,6 +86,25 @@ model student {
   grade       grade[]
 }
 
+model Tutor {
+  id           String    @id @default(uuid())
+  firstName    String
+  lastName     String
+  otherName    String?
+  gender       gender
+  email        String    @unique
+  password     String
+  otp          String?
+  otpExpires   DateTime?
+  photoUrl     String
+  photoKey     String
+  token        String?
+  tokenExpires DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  del_flag     Boolean   @default(false)
+}
+
 model grade {
   id          String   @id @default(uuid())
   name        String
