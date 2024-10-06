@@ -1,6 +1,9 @@
 -- CreateEnum
 CREATE TYPE "gender" AS ENUM ('male', 'female');
 
+-- CreateEnum
+CREATE TYPE "ROLE" AS ENUM ('TUTOR', 'STUDENT');
+
 -- CreateTable
 CREATE TABLE "types" (
     "id" TEXT NOT NULL,
@@ -78,8 +81,32 @@ CREATE TABLE "student" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
+    "role" "ROLE" NOT NULL,
 
     CONSTRAINT "student_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Tutor" (
+    "id" TEXT NOT NULL,
+    "firstName" TEXT NOT NULL,
+    "lastName" TEXT NOT NULL,
+    "otherName" TEXT,
+    "gender" "gender" NOT NULL,
+    "email" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
+    "otp" TEXT,
+    "otpExpires" TIMESTAMP(3),
+    "photoUrl" TEXT NOT NULL,
+    "photoKey" TEXT NOT NULL,
+    "role" "ROLE" NOT NULL,
+    "token" TEXT,
+    "tokenExpires" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "del_flag" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "Tutor_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -93,6 +120,9 @@ CREATE UNIQUE INDEX "student_email_key" ON "student"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "student_otp_key" ON "student"("otp");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Tutor_email_key" ON "Tutor"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_answersTostudent_AB_unique" ON "_answersTostudent"("A", "B");
