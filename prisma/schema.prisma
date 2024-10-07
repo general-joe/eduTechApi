@@ -108,4 +108,3 @@ enum gender {
   male
   female
 }
-
