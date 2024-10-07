@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { jwtDecode } from "jwt-decode";
-
+import cloudinary from "../utils/cloudinary";
 
 import { HttpStatus } from "../utils/http-status";
 import HttpException from "../utils/http-error";
@@ -24,9 +24,22 @@ import {
 
 export const signUp = async (req: Request,res: Response,next: NextFunction) => {
     try {
-      const data  = req.body satisfies studentData;
-  
-      const student = await createStudent(data);
+    const data  = req.body satisfies studentData;
+    const photo = req.file ? req.file.path : undefined;
+    const picture = {
+      photoUrl: "",
+      photokey: "",
+    };
+    if (photo) {
+      const uploaded = await cloudinary.uploader.upload(photo, {
+        folder: "students/",
+      });
+      if (uploaded) {
+        picture.photoUrl = uploaded.secure_url;
+        picture.photokey = uploaded.public_id;
+      }
+    }
+      const student = await createStudent(data, picture);
       res.status(HttpStatus.CREATED).json({
         student
       });
@@ -135,10 +148,24 @@ export const getByIndex = async(req: Request, res: Response, next: NextFunction)
 
 export const editStudentData = async(req: Request, res: Response, next: NextFunction)=>{
   try{
+    const photo = req.file ? req.file.path : undefined;
+    const picture = {
+      photoUrl: "",
+      photokey: "",
+    };
+    if (photo) {
+      const uploaded = await cloudinary.uploader.upload(photo, {
+        folder: "students/",
+      });
+      if (uploaded) {
+        picture.photoUrl = uploaded.secure_url;
+        picture.photokey = uploaded.public_id;
+      }
+    }
       const { id } = req.params;
       const data = req.body;
-      await updateStudent(id, data);
-      res.status(HttpStatus.OK).json({ message: "Student updated successfully" });
+      const student = await updateStudent(id, data);
+      res.status(HttpStatus.OK).json({ message: "Student updated successfully", student });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
