@@ -4,8 +4,10 @@ import { HttpStatus } from '../utils/http-status';
 import { studentSchema,studentData  } from '../validators/studentSchema';
 import * as bcrypt from "../utils/bcrypt"
 import {  signToken } from "../utils/jsonwebtoken";
+import { student } from "@prisma/client";
+import cloudinary from "../utils/cloudinary";
 
-export const createStudent = async (data: studentData) => {
+export const createStudent = async (data: studentData, picture: {photoUrl: string, photokey: string}) => {
     const validated = studentSchema.safeParse(data)
     if(!validated.success){
         const errors = validated.error.issues.map(
@@ -25,20 +27,14 @@ export const createStudent = async (data: studentData) => {
             const hashedPassword = await bcrypt.hash(data.password)
             const student = await prisma.student.create({
             data: {
-                indexNumber: data.indexNumber,
-                firstName: data.firstName,
-                lastName: data.lastName,
-                gender: data.gender,
-                email: data.email,
-                classId: data.classId,
-                password: hashedPassword, 
-                photoUrl: data.photoUrl,
-                photokey: data.photokey, 
-               
-
+                ...data,
+                password: hashedPassword,
+                photoUrl: picture.photoUrl,
+                photokey: picture.photokey
             }
            })
-           return student
+           const {password, ...restudents} = student
+           return restudents
         }
 }}
 
@@ -138,7 +134,8 @@ export const getstudentByEmail = async(email: string)=>{
 }
 
   
-export const updateStudent = async(id: string, data: any)=>{
+export const updateStudent = async(id: string, data: Partial <student>,
+    picture?: { photoUrl: string; photoKey: string })=>{
     const student = await prisma.student.findUnique({
         where: {
             id
@@ -147,14 +144,33 @@ export const updateStudent = async(id: string, data: any)=>{
     if(!student){
         throw new HttpException(HttpStatus.NOT_FOUND, "student not found");
     }else{
-        const updatedStudent = await prisma.student.update({
-            where: {
-                id
-            },
-            data
-        })
-        return updatedStudent;
+        if(picture){
+           
+            if(student.photokey){
+                await cloudinary.uploader.destroy(student.photokey)
+            }
+            data.photoUrl = picture.photoUrl;
+            data.photokey = picture.photoKey;
+        }
+
+        if (data.password) {
+            const hashedPassword = await bcrypt.hash(data.password);
+            if (!hashedPassword) {
+              throw new HttpException(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Error hashing password"
+              );
+            }
+            data.password = hashedPassword;
+          }
+          const updatedStudent = await prisma.student.update({
+            where: { id },
+            data: data,
+          });
+          const { password, ...restudent } = updatedStudent
+        return restudent
     }
+
 
 }
 
