@@ -51,7 +51,8 @@
       "name",
       "description",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "grade"
     ]
   },
   {
@@ -106,6 +107,19 @@
       "createdAt",
       "updatedAt",
       "del_flag"
+    ]
+  },
+  {
+    "modelName": "grade",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt",
+      "studentId",
+      "subjectId"
     ]
   },
   {

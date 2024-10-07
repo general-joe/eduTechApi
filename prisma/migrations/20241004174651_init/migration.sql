@@ -1,9 +1,6 @@
 -- CreateEnum
 CREATE TYPE "gender" AS ENUM ('male', 'female');
 
--- CreateEnum
-CREATE TYPE "ROLE" AS ENUM ('TUTOR', 'STUDENT');
-
 -- CreateTable
 CREATE TABLE "types" (
     "id" TEXT NOT NULL,
@@ -81,7 +78,6 @@ CREATE TABLE "student" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
-    "role" "ROLE" NOT NULL,
 
     CONSTRAINT "student_pkey" PRIMARY KEY ("id")
 );
@@ -99,7 +95,6 @@ CREATE TABLE "Tutor" (
     "otpExpires" TIMESTAMP(3),
     "photoUrl" TEXT NOT NULL,
     "photoKey" TEXT NOT NULL,
-    "role" "ROLE" NOT NULL,
     "token" TEXT,
     "tokenExpires" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -107,6 +102,20 @@ CREATE TABLE "Tutor" (
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "Tutor_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "grade" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "del_flag" BOOLEAN NOT NULL DEFAULT false,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "studentId" TEXT,
+    "subjectId" TEXT NOT NULL,
+
+    CONSTRAINT "grade_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -123,6 +132,9 @@ CREATE UNIQUE INDEX "student_otp_key" ON "student"("otp");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Tutor_email_key" ON "Tutor"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "grade_subjectId_key" ON "grade"("subjectId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_answersTostudent_AB_unique" ON "_answersTostudent"("A", "B");
@@ -147,6 +159,12 @@ ALTER TABLE "answers" ADD CONSTRAINT "answers_rightAnswerForId_fkey" FOREIGN KEY
 
 -- AddForeignKey
 ALTER TABLE "student" ADD CONSTRAINT "student_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "grade" ADD CONSTRAINT "grade_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "student"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "grade" ADD CONSTRAINT "grade_subjectId_fkey" FOREIGN KEY ("subjectId") REFERENCES "subject"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_A_fkey" FOREIGN KEY ("A") REFERENCES "answers"("id") ON DELETE CASCADE ON UPDATE CASCADE;

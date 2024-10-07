@@ -5,9 +5,9 @@ import subjectRoute from "./subjectRoute";
 import studentRoute from "./studentRoute";
 
 import answerRoute from "./answerRoute";
-
+import gradeRouter from "./gradeRoute";
 import questionRouter from "./questionRouter";
-import tutorRouter from "./tutorRoute";
+import tutorRouter from "./tutorRoute"
 
 
 const mainRouter = Router();
@@ -20,6 +20,7 @@ mainRouter.use("/tutors",tutorRouter)
 mainRouter.use("/answers", answerRoute)
 
 mainRouter.use("/questions",questionRouter)
+mainRouter.use("/grades", gradeRouter )
 
 
 export default mainRouter;
