@@ -24,13 +24,13 @@ questionRouter.post(
 questionRouter.get(
   "/",
   authenticateJWT,
-  authorizeRole(["tutor"]),
+  authorizeRole(['tutor', 'student']),
   getAllQuestion
 );
 questionRouter.get(
   "/:id",
   authenticateJWT,
-  authorizeRole(["tutor"]),
+  authorizeRole(['tutor', 'student']),
   getQuestionById
 );
 questionRouter.put(
