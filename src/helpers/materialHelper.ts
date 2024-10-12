@@ -9,7 +9,7 @@ import cloudinary from "../utils/cloudinary";
 
 export const addMaterial = async (
   materialData: Material,
-  file: { fileUrl: string; fileKey: string }
+  file: { fileUrl: string; fileKey: string ,resourceType: string}
 ) => {
   try {
     const validateMaterial = MaterialSchema.safeParse(materialData);
@@ -29,7 +29,7 @@ export const addMaterial = async (
       );
     }
     const upload = await prisma.material.create({
-      data: { ...materialData, fileKey: file.fileKey, fileUrl: file.fileUrl },
+      data: { ...materialData, fileKey: file.fileKey, fileUrl: file.fileUrl, resourceType: file.resourceType,},
     });
     return upload as Material;
   } catch (error) {
@@ -78,7 +78,7 @@ export const deleteMaterial = async (id: string) => {
     }
     await prisma.material.delete({ where: { id } });
     await cloudinary.uploader.destroy((await material).fileKey, {
-      resource_type: "auto",
+      resource_type: material.resourceType,
     });
   } catch (error) {
     const err = error as ErrorResponse;
@@ -91,7 +91,7 @@ export const deleteMaterial = async (id: string) => {
 
 export const updateMaterial = async (id:string,
   materialData:Partial <Material>,
-  file?: { fileUrl: string; fileKey: string }
+  file?: { fileUrl: string; fileKey: string ,resourceType:string}
 ) => {
   try {
     const validateMaterial = UpdateMaterialSchema.safeParse(materialData);
@@ -129,6 +129,7 @@ export const updateMaterial = async (id:string,
         description: materialData.description ?? existingMaterial.description, // Keep existing description if null/undefined
         fileKey: file?.fileKey ?? existingMaterial.fileKey, // Update fileKey if new file provided, else keep existing
         fileUrl: file?.fileUrl ?? existingMaterial.fileUrl, // Update fileUrl if new file provided, else keep existing
+        resourceType: file?.resourceType?? existingMaterial.resourceType, // Update resourceType if new file provided, else keep existing
       },
     });
 

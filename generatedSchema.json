@@ -7005,7 +7005,7 @@
           "kind": "field",
           "name": {
             "kind": "name",
-            "value": "type",
+            "value": "fileUrl",
             "location": {
               "start": {
                 "offset": 2938,
@@ -7013,9 +7013,9 @@
                 "column": 3
               },
               "end": {
-                "offset": 2942,
+                "offset": 2945,
                 "line": 111,
-                "column": 7
+                "column": 10
               }
             }
           },
@@ -7023,7 +7023,7 @@
             "kind": "typeId",
             "name": {
               "kind": "name",
-              "value": "MaterialType",
+              "value": "String",
               "location": {
                 "start": {
                   "offset": 2950,
@@ -7031,9 +7031,9 @@
                   "column": 15
                 },
                 "end": {
-                  "offset": 2962,
+                  "offset": 2956,
                   "line": 111,
-                  "column": 27
+                  "column": 21
                 }
               }
             }
@@ -7047,60 +7047,8 @@
               "column": 3
             },
             "end": {
-              "offset": 2962,
+              "offset": 2956,
               "line": 111,
-              "column": 27
-            }
-          }
-        },
-        {
-          "kind": "field",
-          "name": {
-            "kind": "name",
-            "value": "fileUrl",
-            "location": {
-              "start": {
-                "offset": 2965,
-                "line": 112,
-                "column": 3
-              },
-              "end": {
-                "offset": 2972,
-                "line": 112,
-                "column": 10
-              }
-            }
-          },
-          "type": {
-            "kind": "typeId",
-            "name": {
-              "kind": "name",
-              "value": "String",
-              "location": {
-                "start": {
-                  "offset": 2977,
-                  "line": 112,
-                  "column": 15
-                },
-                "end": {
-                  "offset": 2983,
-                  "line": 112,
-                  "column": 21
-                }
-              }
-            }
-          },
-          "attributes": [],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 2965,
-              "line": 112,
-              "column": 3
-            },
-            "end": {
-              "offset": 2983,
-              "line": 112,
               "column": 21
             }
           }
@@ -7112,13 +7060,13 @@
             "value": "fileKey",
             "location": {
               "start": {
-                "offset": 2986,
-                "line": 113,
+                "offset": 2959,
+                "line": 112,
                 "column": 3
               },
               "end": {
-                "offset": 2993,
-                "line": 113,
+                "offset": 2966,
+                "line": 112,
                 "column": 10
               }
             }
@@ -7130,13 +7078,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 2998,
-                  "line": 113,
+                  "offset": 2971,
+                  "line": 112,
                   "column": 15
                 },
                 "end": {
-                  "offset": 3004,
-                  "line": 113,
+                  "offset": 2977,
+                  "line": 112,
                   "column": 21
                 }
               }
@@ -7146,13 +7094,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2986,
-              "line": 113,
+              "offset": 2959,
+              "line": 112,
               "column": 3
             },
             "end": {
-              "offset": 3004,
-              "line": 113,
+              "offset": 2977,
+              "line": 112,
               "column": 21
             }
           }
@@ -7164,13 +7112,13 @@
             "value": "tutorId",
             "location": {
               "start": {
-                "offset": 3007,
-                "line": 114,
+                "offset": 2980,
+                "line": 113,
                 "column": 3
               },
               "end": {
-                "offset": 3014,
-                "line": 114,
+                "offset": 2987,
+                "line": 113,
                 "column": 10
               }
             }
@@ -7182,13 +7130,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 3019,
-                  "line": 114,
+                  "offset": 2992,
+                  "line": 113,
                   "column": 15
                 },
                 "end": {
-                  "offset": 3025,
-                  "line": 114,
+                  "offset": 2998,
+                  "line": 113,
                   "column": 21
                 }
               }
@@ -7198,14 +7146,66 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3007,
+              "offset": 2980,
+              "line": 113,
+              "column": 3
+            },
+            "end": {
+              "offset": 2998,
+              "line": 113,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "resourceType",
+            "location": {
+              "start": {
+                "offset": 3001,
+                "line": 114,
+                "column": 3
+              },
+              "end": {
+                "offset": 3013,
+                "line": 114,
+                "column": 15
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 3014,
+                  "line": 114,
+                  "column": 16
+                },
+                "end": {
+                  "offset": 3020,
+                  "line": 114,
+                  "column": 22
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3001,
               "line": 114,
               "column": 3
             },
             "end": {
-              "offset": 3025,
+              "offset": 3024,
               "line": 114,
-              "column": 21
+              "column": 26
             }
           }
         },
@@ -7216,12 +7216,12 @@
             "value": "tutor",
             "location": {
               "start": {
-                "offset": 3028,
+                "offset": 3027,
                 "line": 115,
                 "column": 3
               },
               "end": {
-                "offset": 3033,
+                "offset": 3032,
                 "line": 115,
                 "column": 8
               }
@@ -7234,12 +7234,12 @@
               "value": "Tutor",
               "location": {
                 "start": {
-                  "offset": 3040,
+                  "offset": 3039,
                   "line": 115,
                   "column": 15
                 },
                 "end": {
-                  "offset": 3045,
+                  "offset": 3044,
                   "line": 115,
                   "column": 20
                 }
@@ -7256,12 +7256,12 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 3054,
+                    "offset": 3053,
                     "line": 115,
                     "column": 29
                   },
                   "end": {
-                    "offset": 3062,
+                    "offset": 3061,
                     "line": 115,
                     "column": 37
                   }
@@ -7275,12 +7275,12 @@
                     "value": "fields",
                     "location": {
                       "start": {
-                        "offset": 3063,
+                        "offset": 3062,
                         "line": 115,
                         "column": 38
                       },
                       "end": {
-                        "offset": 3069,
+                        "offset": 3068,
                         "line": 115,
                         "column": 44
                       }
@@ -7296,12 +7296,12 @@
                         ],
                         "location": {
                           "start": {
-                            "offset": 3072,
+                            "offset": 3071,
                             "line": 115,
                             "column": 47
                           },
                           "end": {
-                            "offset": 3079,
+                            "offset": 3078,
                             "line": 115,
                             "column": 54
                           }
@@ -7317,12 +7317,12 @@
                     "value": "references",
                     "location": {
                       "start": {
-                        "offset": 3082,
+                        "offset": 3081,
                         "line": 115,
                         "column": 57
                       },
                       "end": {
-                        "offset": 3092,
+                        "offset": 3091,
                         "line": 115,
                         "column": 67
                       }
@@ -7338,12 +7338,12 @@
                         ],
                         "location": {
                           "start": {
-                            "offset": 3095,
+                            "offset": 3094,
                             "line": 115,
                             "column": 70
                           },
                           "end": {
-                            "offset": 3097,
+                            "offset": 3096,
                             "line": 115,
                             "column": 72
                           }
@@ -7355,12 +7355,12 @@
               ],
               "location": {
                 "start": {
-                  "offset": 3053,
+                  "offset": 3052,
                   "line": 115,
                   "column": 28
                 },
                 "end": {
-                  "offset": 3099,
+                  "offset": 3098,
                   "line": 115,
                   "column": 74
                 }
@@ -7370,12 +7370,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3028,
+              "offset": 3027,
               "line": 115,
               "column": 3
             },
             "end": {
-              "offset": 3099,
+              "offset": 3098,
               "line": 115,
               "column": 74
             }
@@ -7388,12 +7388,12 @@
             "value": "createdAt",
             "location": {
               "start": {
-                "offset": 3102,
+                "offset": 3101,
                 "line": 116,
                 "column": 3
               },
               "end": {
-                "offset": 3111,
+                "offset": 3110,
                 "line": 116,
                 "column": 12
               }
@@ -7406,12 +7406,12 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 3114,
+                  "offset": 3113,
                   "line": 116,
                   "column": 15
                 },
                 "end": {
-                  "offset": 3122,
+                  "offset": 3121,
                   "line": 116,
                   "column": 23
                 }
@@ -7428,12 +7428,12 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 3128,
+                    "offset": 3127,
                     "line": 116,
                     "column": 29
                   },
                   "end": {
-                    "offset": 3135,
+                    "offset": 3134,
                     "line": 116,
                     "column": 36
                   }
@@ -7449,12 +7449,12 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 3136,
+                        "offset": 3135,
                         "line": 116,
                         "column": 37
                       },
                       "end": {
-                        "offset": 3139,
+                        "offset": 3138,
                         "line": 116,
                         "column": 40
                       }
@@ -7465,12 +7465,12 @@
               ],
               "location": {
                 "start": {
-                  "offset": 3127,
+                  "offset": 3126,
                   "line": 116,
                   "column": 28
                 },
                 "end": {
-                  "offset": 3142,
+                  "offset": 3141,
                   "line": 116,
                   "column": 43
                 }
@@ -7480,12 +7480,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3102,
+              "offset": 3101,
               "line": 116,
               "column": 3
             },
             "end": {
-              "offset": 3142,
+              "offset": 3141,
               "line": 116,
               "column": 43
             }
@@ -7498,12 +7498,12 @@
             "value": "updatedAt",
             "location": {
               "start": {
-                "offset": 3145,
+                "offset": 3144,
                 "line": 117,
                 "column": 3
               },
               "end": {
-                "offset": 3154,
+                "offset": 3153,
                 "line": 117,
                 "column": 12
               }
@@ -7516,12 +7516,12 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 3157,
+                  "offset": 3156,
                   "line": 117,
                   "column": 15
                 },
                 "end": {
-                  "offset": 3165,
+                  "offset": 3164,
                   "line": 117,
                   "column": 23
                 }
@@ -7538,12 +7538,12 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 3171,
+                    "offset": 3170,
                     "line": 117,
                     "column": 29
                   },
                   "end": {
-                    "offset": 3180,
+                    "offset": 3179,
                     "line": 117,
                     "column": 38
                   }
@@ -7552,12 +7552,12 @@
               "args": [],
               "location": {
                 "start": {
-                  "offset": 3170,
+                  "offset": 3169,
                   "line": 117,
                   "column": 28
                 },
                 "end": {
-                  "offset": 3180,
+                  "offset": 3179,
                   "line": 117,
                   "column": 38
                 }
@@ -7567,12 +7567,12 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3145,
+              "offset": 3144,
               "line": 117,
               "column": 3
             },
             "end": {
-              "offset": 3180,
+              "offset": 3179,
               "line": 117,
               "column": 38
             }
@@ -7586,140 +7586,8 @@
           "column": 1
         },
         "end": {
-          "offset": 3182,
+          "offset": 3181,
           "line": 118,
-          "column": 2
-        }
-      }
-    },
-    {
-      "kind": "enum",
-      "name": {
-        "kind": "name",
-        "value": "MaterialType",
-        "location": {
-          "start": {
-            "offset": 3189,
-            "line": 120,
-            "column": 6
-          },
-          "end": {
-            "offset": 3201,
-            "line": 120,
-            "column": 18
-          }
-        }
-      },
-      "members": [
-        {
-          "kind": "enumValue",
-          "name": {
-            "kind": "name",
-            "value": "PDF",
-            "location": {
-              "start": {
-                "offset": 3206,
-                "line": 121,
-                "column": 3
-              },
-              "end": {
-                "offset": 3209,
-                "line": 121,
-                "column": 6
-              }
-            }
-          },
-          "attributes": [],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 3206,
-              "line": 121,
-              "column": 3
-            },
-            "end": {
-              "offset": 3209,
-              "line": 121,
-              "column": 6
-            }
-          }
-        },
-        {
-          "kind": "enumValue",
-          "name": {
-            "kind": "name",
-            "value": "VIDEO",
-            "location": {
-              "start": {
-                "offset": 3212,
-                "line": 122,
-                "column": 3
-              },
-              "end": {
-                "offset": 3217,
-                "line": 122,
-                "column": 8
-              }
-            }
-          },
-          "attributes": [],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 3212,
-              "line": 122,
-              "column": 3
-            },
-            "end": {
-              "offset": 3217,
-              "line": 122,
-              "column": 8
-            }
-          }
-        },
-        {
-          "kind": "enumValue",
-          "name": {
-            "kind": "name",
-            "value": "AUDIO",
-            "location": {
-              "start": {
-                "offset": 3220,
-                "line": 123,
-                "column": 3
-              },
-              "end": {
-                "offset": 3225,
-                "line": 123,
-                "column": 8
-              }
-            }
-          },
-          "attributes": [],
-          "comment": null,
-          "location": {
-            "start": {
-              "offset": 3220,
-              "line": 123,
-              "column": 3
-            },
-            "end": {
-              "offset": 3225,
-              "line": 123,
-              "column": 8
-            }
-          }
-        }
-      ],
-      "location": {
-        "start": {
-          "offset": 3184,
-          "line": 120,
-          "column": 1
-        },
-        "end": {
-          "offset": 3227,
-          "line": 124,
           "column": 2
         }
       }
@@ -7731,13 +7599,13 @@
         "value": "gender",
         "location": {
           "start": {
-            "offset": 3234,
-            "line": 126,
+            "offset": 3191,
+            "line": 123,
             "column": 6
           },
           "end": {
-            "offset": 3240,
-            "line": 126,
+            "offset": 3197,
+            "line": 123,
             "column": 12
           }
         }
@@ -7750,13 +7618,13 @@
             "value": "male",
             "location": {
               "start": {
-                "offset": 3245,
-                "line": 127,
+                "offset": 3202,
+                "line": 124,
                 "column": 3
               },
               "end": {
-                "offset": 3249,
-                "line": 127,
+                "offset": 3206,
+                "line": 124,
                 "column": 7
               }
             }
@@ -7765,13 +7633,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3245,
-              "line": 127,
+              "offset": 3202,
+              "line": 124,
               "column": 3
             },
             "end": {
-              "offset": 3249,
-              "line": 127,
+              "offset": 3206,
+              "line": 124,
               "column": 7
             }
           }
@@ -7783,13 +7651,13 @@
             "value": "female",
             "location": {
               "start": {
-                "offset": 3252,
-                "line": 128,
+                "offset": 3209,
+                "line": 125,
                 "column": 3
               },
               "end": {
-                "offset": 3258,
-                "line": 128,
+                "offset": 3215,
+                "line": 125,
                 "column": 9
               }
             }
@@ -7798,13 +7666,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 3252,
-              "line": 128,
+              "offset": 3209,
+              "line": 125,
               "column": 3
             },
             "end": {
-              "offset": 3258,
-              "line": 128,
+              "offset": 3215,
+              "line": 125,
               "column": 9
             }
           }
@@ -7812,13 +7680,13 @@
       ],
       "location": {
         "start": {
-          "offset": 3229,
-          "line": 126,
+          "offset": 3186,
+          "line": 123,
           "column": 1
         },
         "end": {
-          "offset": 3260,
-          "line": 129,
+          "offset": 3217,
+          "line": 126,
           "column": 2
         }
       }

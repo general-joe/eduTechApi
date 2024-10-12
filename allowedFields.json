@@ -114,20 +114,12 @@
       "id",
       "title",
       "description",
-      "type",
       "fileUrl",
       "fileKey",
       "tutorId",
+      "resourceType",
       "createdAt",
       "updatedAt"
-    ]
-  },
-  {
-    "modelName": "MaterialType",
-    "fields": [
-      "PDF",
-      "VIDEO",
-      "AUDIO"
     ]
   },
   {

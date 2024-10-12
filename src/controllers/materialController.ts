@@ -24,6 +24,7 @@ export const addMaterialController = async (
     const file = {
       fileUrl: "",
       fileKey: "",
+      resourceType: "",
     };
     if (docs) {
       const uploaded = await cloudinary.uploader.upload(docs, {
@@ -33,6 +34,7 @@ export const addMaterialController = async (
       if (uploaded) {
         file.fileUrl = uploaded.secure_url;
         file.fileKey = uploaded.public_id;
+        file.resourceType = uploaded.resource_type;
       }else {
         throw new HttpException(HttpStatus.BAD_REQUEST, "No file uploaded");
       }
@@ -116,6 +118,7 @@ export const updateMaterialController = async (
       file = {
         fileUrl: uploaded.secure_url,
         fileKey: uploaded.public_id,
+        resourceType : uploaded.resource_type,
       };
     }
 
@@ -142,7 +145,7 @@ export const deleteMaterialController = async (
   try {
     const { id } = req.params;
     await deleteMaterial(id);
-    return res.status(HttpStatus.NO_CONTENT).send(); // 204 No Content
+    return res.status(HttpStatus.OK).json("successfully deleted"); // 204 No Content
   } catch (error) {
     const err = error as ErrorResponse;
     next(

@@ -1,9 +1,6 @@
 -- CreateEnum
 CREATE TYPE "gender" AS ENUM ('male', 'female');
 
--- CreateEnum
-CREATE TYPE "ROLE" AS ENUM ('TUTOR', 'STUDENT');
-
 -- CreateTable
 CREATE TABLE "types" (
     "id" TEXT NOT NULL,
@@ -81,7 +78,6 @@ CREATE TABLE "student" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
-    "role" "ROLE" NOT NULL,
 
     CONSTRAINT "student_pkey" PRIMARY KEY ("id")
 );
@@ -99,7 +95,6 @@ CREATE TABLE "Tutor" (
     "otpExpires" TIMESTAMP(3),
     "photoUrl" TEXT NOT NULL,
     "photoKey" TEXT NOT NULL,
-    "role" "ROLE" NOT NULL,
     "token" TEXT,
     "tokenExpires" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -107,6 +102,21 @@ CREATE TABLE "Tutor" (
     "del_flag" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "Tutor_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Material" (
+    "id" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "description" TEXT,
+    "fileUrl" TEXT NOT NULL,
+    "fileKey" TEXT NOT NULL,
+    "tutorId" TEXT NOT NULL,
+    "resourceType" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Material_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -147,6 +157,9 @@ ALTER TABLE "answers" ADD CONSTRAINT "answers_rightAnswerForId_fkey" FOREIGN KEY
 
 -- AddForeignKey
 ALTER TABLE "student" ADD CONSTRAINT "student_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Material" ADD CONSTRAINT "Material_tutorId_fkey" FOREIGN KEY ("tutorId") REFERENCES "Tutor"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_A_fkey" FOREIGN KEY ("A") REFERENCES "answers"("id") ON DELETE CASCADE ON UPDATE CASCADE;
