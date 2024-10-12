@@ -109,6 +109,28 @@
     ]
   },
   {
+    "modelName": "Material",
+    "fields": [
+      "id",
+      "title",
+      "description",
+      "type",
+      "fileUrl",
+      "fileKey",
+      "tutorId",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "MaterialType",
+    "fields": [
+      "PDF",
+      "VIDEO",
+      "AUDIO"
+    ]
+  },
+  {
     "modelName": "gender",
     "fields": [
       "male",

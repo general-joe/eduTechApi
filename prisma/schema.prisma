@@ -82,16 +82,15 @@ model student {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   del_flag    Boolean   @default(false)
- 
 }
 
 model Tutor {
-  id           String   @id @default(uuid())
+  id           String     @id @default(uuid())
   firstName    String
   lastName     String
   otherName    String?
   gender       gender
-  email        String   @unique
+  email        String     @unique
   password     String
   otp          String?
   otpExpires   DateTime?
@@ -99,13 +98,37 @@ model Tutor {
   photoKey     String
   token        String?
   tokenExpires DateTime?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  del_flag     Boolean  @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  del_flag     Boolean    @default(false)
+  Material     Material[]
 }
+
+model Material {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  type        MaterialType
+  fileUrl     String
+  fileKey     String
+  tutorId     String
+  tutor       Tutor        @relation(fields: [tutorId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+enum MaterialType {
+  PDF 
+  VIDEO 
+  AUDIO 
+  IMAGE 
+  EXCEL 
+  WORD 
+  PRESENTATION 
+}
+
 
 enum gender {
   male
   female
 }
-

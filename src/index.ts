@@ -22,9 +22,9 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/api", mainRouter);
 
 app.use((error: any, req: Request, res: Response, next: NextFunction) => {
-  console.log("error handler: ", error.status, next);
-  res.status(error.status).json({
-    status: error.status,
+  console.log("error handler: ", error.status || 500, next);
+  res.status(error.status || 500).json({
+    status: error.status || 500,
     error: error.message,
   });
 });

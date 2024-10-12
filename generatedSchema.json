@@ -5530,8 +5530,8 @@
           "column": 1
         },
         "end": {
-          "offset": 2332,
-          "line": 86,
+          "offset": 2330,
+          "line": 85,
           "column": 2
         }
       }
@@ -5543,13 +5543,13 @@
         "value": "Tutor",
         "location": {
           "start": {
-            "offset": 2340,
-            "line": 88,
+            "offset": 2338,
+            "line": 87,
             "column": 7
           },
           "end": {
-            "offset": 2345,
-            "line": 88,
+            "offset": 2343,
+            "line": 87,
             "column": 12
           }
         }
@@ -5562,13 +5562,13 @@
             "value": "id",
             "location": {
               "start": {
-                "offset": 2350,
-                "line": 89,
+                "offset": 2348,
+                "line": 88,
                 "column": 3
               },
               "end": {
-                "offset": 2352,
-                "line": 89,
+                "offset": 2350,
+                "line": 88,
                 "column": 5
               }
             }
@@ -5580,13 +5580,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 2363,
-                  "line": 89,
+                  "offset": 2361,
+                  "line": 88,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2369,
-                  "line": 89,
+                  "offset": 2367,
+                  "line": 88,
                   "column": 22
                 }
               }
@@ -5603,13 +5603,13 @@
                 "location": {
                   "start": {
                     "offset": 2373,
-                    "line": 89,
-                    "column": 26
+                    "line": 88,
+                    "column": 28
                   },
                   "end": {
                     "offset": 2376,
-                    "line": 89,
-                    "column": 29
+                    "line": 88,
+                    "column": 31
                   }
                 }
               },
@@ -5617,13 +5617,13 @@
               "location": {
                 "start": {
                   "offset": 2372,
-                  "line": 89,
-                  "column": 25
+                  "line": 88,
+                  "column": 27
                 },
                 "end": {
                   "offset": 2376,
-                  "line": 89,
-                  "column": 29
+                  "line": 88,
+                  "column": 31
                 }
               }
             },
@@ -5637,13 +5637,13 @@
                 "location": {
                   "start": {
                     "offset": 2377,
-                    "line": 89,
-                    "column": 30
+                    "line": 88,
+                    "column": 32
                   },
                   "end": {
                     "offset": 2384,
-                    "line": 89,
-                    "column": 37
+                    "line": 88,
+                    "column": 39
                   }
                 }
               },
@@ -5658,13 +5658,13 @@
                     "location": {
                       "start": {
                         "offset": 2385,
-                        "line": 89,
-                        "column": 38
+                        "line": 88,
+                        "column": 40
                       },
                       "end": {
                         "offset": 2389,
-                        "line": 89,
-                        "column": 42
+                        "line": 88,
+                        "column": 44
                       }
                     }
                   },
@@ -5674,13 +5674,13 @@
               "location": {
                 "start": {
                   "offset": 2376,
-                  "line": 89,
-                  "column": 29
+                  "line": 88,
+                  "column": 31
                 },
                 "end": {
                   "offset": 2392,
-                  "line": 89,
-                  "column": 45
+                  "line": 88,
+                  "column": 47
                 }
               }
             }
@@ -5688,14 +5688,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2350,
-              "line": 89,
+              "offset": 2348,
+              "line": 88,
               "column": 3
             },
             "end": {
               "offset": 2392,
-              "line": 89,
-              "column": 45
+              "line": 88,
+              "column": 47
             }
           }
         },
@@ -5707,12 +5707,12 @@
             "location": {
               "start": {
                 "offset": 2395,
-                "line": 90,
+                "line": 89,
                 "column": 3
               },
               "end": {
                 "offset": 2404,
-                "line": 90,
+                "line": 89,
                 "column": 12
               }
             }
@@ -5725,12 +5725,12 @@
               "location": {
                 "start": {
                   "offset": 2408,
-                  "line": 90,
+                  "line": 89,
                   "column": 16
                 },
                 "end": {
                   "offset": 2414,
-                  "line": 90,
+                  "line": 89,
                   "column": 22
                 }
               }
@@ -5741,12 +5741,12 @@
           "location": {
             "start": {
               "offset": 2395,
-              "line": 90,
+              "line": 89,
               "column": 3
             },
             "end": {
               "offset": 2414,
-              "line": 90,
+              "line": 89,
               "column": 22
             }
           }
@@ -5759,12 +5759,12 @@
             "location": {
               "start": {
                 "offset": 2417,
-                "line": 91,
+                "line": 90,
                 "column": 3
               },
               "end": {
                 "offset": 2425,
-                "line": 91,
+                "line": 90,
                 "column": 11
               }
             }
@@ -5777,12 +5777,12 @@
               "location": {
                 "start": {
                   "offset": 2430,
-                  "line": 91,
+                  "line": 90,
                   "column": 16
                 },
                 "end": {
                   "offset": 2436,
-                  "line": 91,
+                  "line": 90,
                   "column": 22
                 }
               }
@@ -5793,12 +5793,12 @@
           "location": {
             "start": {
               "offset": 2417,
-              "line": 91,
+              "line": 90,
               "column": 3
             },
             "end": {
               "offset": 2436,
-              "line": 91,
+              "line": 90,
               "column": 22
             }
           }
@@ -5811,12 +5811,12 @@
             "location": {
               "start": {
                 "offset": 2439,
-                "line": 92,
+                "line": 91,
                 "column": 3
               },
               "end": {
                 "offset": 2448,
-                "line": 92,
+                "line": 91,
                 "column": 12
               }
             }
@@ -5831,12 +5831,12 @@
                 "location": {
                   "start": {
                     "offset": 2452,
-                    "line": 92,
+                    "line": 91,
                     "column": 16
                   },
                   "end": {
                     "offset": 2458,
-                    "line": 92,
+                    "line": 91,
                     "column": 22
                   }
                 }
@@ -5848,12 +5848,12 @@
           "location": {
             "start": {
               "offset": 2439,
-              "line": 92,
+              "line": 91,
               "column": 3
             },
             "end": {
               "offset": 2459,
-              "line": 92,
+              "line": 91,
               "column": 23
             }
           }
@@ -5866,12 +5866,12 @@
             "location": {
               "start": {
                 "offset": 2462,
-                "line": 93,
+                "line": 92,
                 "column": 3
               },
               "end": {
                 "offset": 2468,
-                "line": 93,
+                "line": 92,
                 "column": 9
               }
             }
@@ -5884,12 +5884,12 @@
               "location": {
                 "start": {
                   "offset": 2475,
-                  "line": 93,
+                  "line": 92,
                   "column": 16
                 },
                 "end": {
                   "offset": 2481,
-                  "line": 93,
+                  "line": 92,
                   "column": 22
                 }
               }
@@ -5900,12 +5900,12 @@
           "location": {
             "start": {
               "offset": 2462,
-              "line": 93,
+              "line": 92,
               "column": 3
             },
             "end": {
               "offset": 2481,
-              "line": 93,
+              "line": 92,
               "column": 22
             }
           }
@@ -5918,12 +5918,12 @@
             "location": {
               "start": {
                 "offset": 2484,
-                "line": 94,
+                "line": 93,
                 "column": 3
               },
               "end": {
                 "offset": 2489,
-                "line": 94,
+                "line": 93,
                 "column": 8
               }
             }
@@ -5936,12 +5936,12 @@
               "location": {
                 "start": {
                   "offset": 2497,
-                  "line": 94,
+                  "line": 93,
                   "column": 16
                 },
                 "end": {
                   "offset": 2503,
-                  "line": 94,
+                  "line": 93,
                   "column": 22
                 }
               }
@@ -5957,28 +5957,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 2507,
-                    "line": 94,
-                    "column": 26
+                    "offset": 2509,
+                    "line": 93,
+                    "column": 28
                   },
                   "end": {
-                    "offset": 2513,
-                    "line": 94,
-                    "column": 32
+                    "offset": 2515,
+                    "line": 93,
+                    "column": 34
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 2506,
-                  "line": 94,
-                  "column": 25
+                  "offset": 2508,
+                  "line": 93,
+                  "column": 27
                 },
                 "end": {
-                  "offset": 2513,
-                  "line": 94,
-                  "column": 32
+                  "offset": 2515,
+                  "line": 93,
+                  "column": 34
                 }
               }
             }
@@ -5987,13 +5987,13 @@
           "location": {
             "start": {
               "offset": 2484,
-              "line": 94,
+              "line": 93,
               "column": 3
             },
             "end": {
-              "offset": 2513,
-              "line": 94,
-              "column": 32
+              "offset": 2515,
+              "line": 93,
+              "column": 34
             }
           }
         },
@@ -6004,13 +6004,13 @@
             "value": "password",
             "location": {
               "start": {
-                "offset": 2516,
-                "line": 95,
+                "offset": 2518,
+                "line": 94,
                 "column": 3
               },
               "end": {
-                "offset": 2524,
-                "line": 95,
+                "offset": 2526,
+                "line": 94,
                 "column": 11
               }
             }
@@ -6022,13 +6022,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 2529,
-                  "line": 95,
+                  "offset": 2531,
+                  "line": 94,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2535,
-                  "line": 95,
+                  "offset": 2537,
+                  "line": 94,
                   "column": 22
                 }
               }
@@ -6038,13 +6038,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2516,
-              "line": 95,
+              "offset": 2518,
+              "line": 94,
               "column": 3
             },
             "end": {
-              "offset": 2535,
-              "line": 95,
+              "offset": 2537,
+              "line": 94,
               "column": 22
             }
           }
@@ -6056,13 +6056,13 @@
             "value": "otp",
             "location": {
               "start": {
-                "offset": 2538,
-                "line": 96,
+                "offset": 2540,
+                "line": 95,
                 "column": 3
               },
               "end": {
-                "offset": 2541,
-                "line": 96,
+                "offset": 2543,
+                "line": 95,
                 "column": 6
               }
             }
@@ -6076,13 +6076,13 @@
                 "value": "String",
                 "location": {
                   "start": {
-                    "offset": 2551,
-                    "line": 96,
+                    "offset": 2553,
+                    "line": 95,
                     "column": 16
                   },
                   "end": {
-                    "offset": 2557,
-                    "line": 96,
+                    "offset": 2559,
+                    "line": 95,
                     "column": 22
                   }
                 }
@@ -6093,13 +6093,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2538,
-              "line": 96,
+              "offset": 2540,
+              "line": 95,
               "column": 3
             },
             "end": {
-              "offset": 2558,
-              "line": 96,
+              "offset": 2560,
+              "line": 95,
               "column": 23
             }
           }
@@ -6111,13 +6111,13 @@
             "value": "otpExpires",
             "location": {
               "start": {
-                "offset": 2561,
-                "line": 97,
+                "offset": 2563,
+                "line": 96,
                 "column": 3
               },
               "end": {
-                "offset": 2571,
-                "line": 97,
+                "offset": 2573,
+                "line": 96,
                 "column": 13
               }
             }
@@ -6131,13 +6131,13 @@
                 "value": "DateTime",
                 "location": {
                   "start": {
-                    "offset": 2574,
-                    "line": 97,
+                    "offset": 2576,
+                    "line": 96,
                     "column": 16
                   },
                   "end": {
-                    "offset": 2582,
-                    "line": 97,
+                    "offset": 2584,
+                    "line": 96,
                     "column": 24
                   }
                 }
@@ -6148,13 +6148,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2561,
-              "line": 97,
+              "offset": 2563,
+              "line": 96,
               "column": 3
             },
             "end": {
-              "offset": 2583,
-              "line": 97,
+              "offset": 2585,
+              "line": 96,
               "column": 25
             }
           }
@@ -6166,13 +6166,13 @@
             "value": "photoUrl",
             "location": {
               "start": {
-                "offset": 2586,
-                "line": 98,
+                "offset": 2588,
+                "line": 97,
                 "column": 3
               },
               "end": {
-                "offset": 2594,
-                "line": 98,
+                "offset": 2596,
+                "line": 97,
                 "column": 11
               }
             }
@@ -6184,13 +6184,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 2599,
-                  "line": 98,
+                  "offset": 2601,
+                  "line": 97,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2605,
-                  "line": 98,
+                  "offset": 2607,
+                  "line": 97,
                   "column": 22
                 }
               }
@@ -6200,13 +6200,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2586,
-              "line": 98,
+              "offset": 2588,
+              "line": 97,
               "column": 3
             },
             "end": {
-              "offset": 2605,
-              "line": 98,
+              "offset": 2607,
+              "line": 97,
               "column": 22
             }
           }
@@ -6218,13 +6218,13 @@
             "value": "photoKey",
             "location": {
               "start": {
-                "offset": 2608,
-                "line": 99,
+                "offset": 2610,
+                "line": 98,
                 "column": 3
               },
               "end": {
-                "offset": 2616,
-                "line": 99,
+                "offset": 2618,
+                "line": 98,
                 "column": 11
               }
             }
@@ -6236,13 +6236,13 @@
               "value": "String",
               "location": {
                 "start": {
-                  "offset": 2621,
-                  "line": 99,
+                  "offset": 2623,
+                  "line": 98,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2627,
-                  "line": 99,
+                  "offset": 2629,
+                  "line": 98,
                   "column": 22
                 }
               }
@@ -6252,13 +6252,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2608,
-              "line": 99,
+              "offset": 2610,
+              "line": 98,
               "column": 3
             },
             "end": {
-              "offset": 2627,
-              "line": 99,
+              "offset": 2629,
+              "line": 98,
               "column": 22
             }
           }
@@ -6270,13 +6270,13 @@
             "value": "token",
             "location": {
               "start": {
-                "offset": 2630,
-                "line": 100,
+                "offset": 2632,
+                "line": 99,
                 "column": 3
               },
               "end": {
-                "offset": 2635,
-                "line": 100,
+                "offset": 2637,
+                "line": 99,
                 "column": 8
               }
             }
@@ -6290,13 +6290,13 @@
                 "value": "String",
                 "location": {
                   "start": {
-                    "offset": 2643,
-                    "line": 100,
+                    "offset": 2645,
+                    "line": 99,
                     "column": 16
                   },
                   "end": {
-                    "offset": 2649,
-                    "line": 100,
+                    "offset": 2651,
+                    "line": 99,
                     "column": 22
                   }
                 }
@@ -6307,13 +6307,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2630,
-              "line": 100,
+              "offset": 2632,
+              "line": 99,
               "column": 3
             },
             "end": {
-              "offset": 2650,
-              "line": 100,
+              "offset": 2652,
+              "line": 99,
               "column": 23
             }
           }
@@ -6325,13 +6325,13 @@
             "value": "tokenExpires",
             "location": {
               "start": {
-                "offset": 2653,
-                "line": 101,
+                "offset": 2655,
+                "line": 100,
                 "column": 3
               },
               "end": {
-                "offset": 2665,
-                "line": 101,
+                "offset": 2667,
+                "line": 100,
                 "column": 15
               }
             }
@@ -6345,13 +6345,13 @@
                 "value": "DateTime",
                 "location": {
                   "start": {
-                    "offset": 2666,
-                    "line": 101,
+                    "offset": 2668,
+                    "line": 100,
                     "column": 16
                   },
                   "end": {
-                    "offset": 2674,
-                    "line": 101,
+                    "offset": 2676,
+                    "line": 100,
                     "column": 24
                   }
                 }
@@ -6362,13 +6362,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2653,
-              "line": 101,
+              "offset": 2655,
+              "line": 100,
               "column": 3
             },
             "end": {
-              "offset": 2675,
-              "line": 101,
+              "offset": 2677,
+              "line": 100,
               "column": 25
             }
           }
@@ -6380,13 +6380,13 @@
             "value": "createdAt",
             "location": {
               "start": {
-                "offset": 2678,
-                "line": 102,
+                "offset": 2680,
+                "line": 101,
                 "column": 3
               },
               "end": {
-                "offset": 2687,
-                "line": 102,
+                "offset": 2689,
+                "line": 101,
                 "column": 12
               }
             }
@@ -6398,13 +6398,13 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 2691,
-                  "line": 102,
+                  "offset": 2693,
+                  "line": 101,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2699,
-                  "line": 102,
+                  "offset": 2701,
+                  "line": 101,
                   "column": 24
                 }
               }
@@ -6420,14 +6420,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 2701,
-                    "line": 102,
-                    "column": 26
+                    "offset": 2705,
+                    "line": 101,
+                    "column": 28
                   },
                   "end": {
-                    "offset": 2708,
-                    "line": 102,
-                    "column": 33
+                    "offset": 2712,
+                    "line": 101,
+                    "column": 35
                   }
                 }
               },
@@ -6441,14 +6441,14 @@
                     ],
                     "location": {
                       "start": {
-                        "offset": 2709,
-                        "line": 102,
-                        "column": 34
+                        "offset": 2713,
+                        "line": 101,
+                        "column": 36
                       },
                       "end": {
-                        "offset": 2712,
-                        "line": 102,
-                        "column": 37
+                        "offset": 2716,
+                        "line": 101,
+                        "column": 39
                       }
                     }
                   },
@@ -6457,14 +6457,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 2700,
-                  "line": 102,
-                  "column": 25
+                  "offset": 2704,
+                  "line": 101,
+                  "column": 27
                 },
                 "end": {
-                  "offset": 2715,
-                  "line": 102,
-                  "column": 40
+                  "offset": 2719,
+                  "line": 101,
+                  "column": 42
                 }
               }
             }
@@ -6472,14 +6472,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2678,
-              "line": 102,
+              "offset": 2680,
+              "line": 101,
               "column": 3
             },
             "end": {
-              "offset": 2715,
-              "line": 102,
-              "column": 40
+              "offset": 2719,
+              "line": 101,
+              "column": 42
             }
           }
         },
@@ -6490,13 +6490,13 @@
             "value": "updatedAt",
             "location": {
               "start": {
-                "offset": 2718,
-                "line": 103,
+                "offset": 2722,
+                "line": 102,
                 "column": 3
               },
               "end": {
-                "offset": 2727,
-                "line": 103,
+                "offset": 2731,
+                "line": 102,
                 "column": 12
               }
             }
@@ -6508,13 +6508,13 @@
               "value": "DateTime",
               "location": {
                 "start": {
-                  "offset": 2731,
-                  "line": 103,
+                  "offset": 2735,
+                  "line": 102,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2739,
-                  "line": 103,
+                  "offset": 2743,
+                  "line": 102,
                   "column": 24
                 }
               }
@@ -6530,28 +6530,28 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 2741,
-                    "line": 103,
-                    "column": 26
+                    "offset": 2747,
+                    "line": 102,
+                    "column": 28
                   },
                   "end": {
-                    "offset": 2750,
-                    "line": 103,
-                    "column": 35
+                    "offset": 2756,
+                    "line": 102,
+                    "column": 37
                   }
                 }
               },
               "args": [],
               "location": {
                 "start": {
-                  "offset": 2740,
-                  "line": 103,
-                  "column": 25
+                  "offset": 2746,
+                  "line": 102,
+                  "column": 27
                 },
                 "end": {
-                  "offset": 2750,
-                  "line": 103,
-                  "column": 35
+                  "offset": 2756,
+                  "line": 102,
+                  "column": 37
                 }
               }
             }
@@ -6559,14 +6559,14 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2718,
-              "line": 103,
+              "offset": 2722,
+              "line": 102,
               "column": 3
             },
             "end": {
-              "offset": 2750,
-              "line": 103,
-              "column": 35
+              "offset": 2756,
+              "line": 102,
+              "column": 37
             }
           }
         },
@@ -6577,13 +6577,13 @@
             "value": "del_flag",
             "location": {
               "start": {
-                "offset": 2753,
-                "line": 104,
+                "offset": 2759,
+                "line": 103,
                 "column": 3
               },
               "end": {
-                "offset": 2761,
-                "line": 104,
+                "offset": 2767,
+                "line": 103,
                 "column": 11
               }
             }
@@ -6595,13 +6595,13 @@
               "value": "Boolean",
               "location": {
                 "start": {
-                  "offset": 2766,
-                  "line": 104,
+                  "offset": 2772,
+                  "line": 103,
                   "column": 16
                 },
                 "end": {
-                  "offset": 2773,
-                  "line": 104,
+                  "offset": 2779,
+                  "line": 103,
                   "column": 23
                 }
               }
@@ -6617,14 +6617,14 @@
                 ],
                 "location": {
                   "start": {
-                    "offset": 2776,
-                    "line": 104,
-                    "column": 26
+                    "offset": 2784,
+                    "line": 103,
+                    "column": 28
                   },
                   "end": {
-                    "offset": 2783,
-                    "line": 104,
-                    "column": 33
+                    "offset": 2791,
+                    "line": 103,
+                    "column": 35
                   }
                 }
               },
@@ -6636,14 +6636,14 @@
               ],
               "location": {
                 "start": {
-                  "offset": 2775,
-                  "line": 104,
-                  "column": 25
+                  "offset": 2783,
+                  "line": 103,
+                  "column": 27
                 },
                 "end": {
-                  "offset": 2790,
-                  "line": 104,
-                  "column": 40
+                  "offset": 2798,
+                  "line": 103,
+                  "column": 42
                 }
               }
             }
@@ -6651,27 +6651,1075 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2753,
+              "offset": 2759,
+              "line": 103,
+              "column": 3
+            },
+            "end": {
+              "offset": 2798,
+              "line": 103,
+              "column": 42
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "Material",
+            "location": {
+              "start": {
+                "offset": 2801,
+                "line": 104,
+                "column": 3
+              },
+              "end": {
+                "offset": 2809,
+                "line": 104,
+                "column": 11
+              }
+            }
+          },
+          "type": {
+            "kind": "list",
+            "type": {
+              "kind": "typeId",
+              "name": {
+                "kind": "name",
+                "value": "Material",
+                "location": {
+                  "start": {
+                    "offset": 2814,
+                    "line": 104,
+                    "column": 16
+                  },
+                  "end": {
+                    "offset": 2822,
+                    "line": 104,
+                    "column": 24
+                  }
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2801,
               "line": 104,
               "column": 3
             },
             "end": {
-              "offset": 2790,
+              "offset": 2824,
               "line": 104,
-              "column": 40
+              "column": 26
             }
           }
         }
       ],
       "location": {
         "start": {
-          "offset": 2334,
-          "line": 88,
+          "offset": 2332,
+          "line": 87,
           "column": 1
         },
         "end": {
-          "offset": 2792,
+          "offset": 2826,
           "line": 105,
+          "column": 2
+        }
+      }
+    },
+    {
+      "kind": "model",
+      "name": {
+        "kind": "name",
+        "value": "Material",
+        "location": {
+          "start": {
+            "offset": 2834,
+            "line": 107,
+            "column": 7
+          },
+          "end": {
+            "offset": 2842,
+            "line": 107,
+            "column": 15
+          }
+        }
+      },
+      "members": [
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "id",
+            "location": {
+              "start": {
+                "offset": 2847,
+                "line": 108,
+                "column": 3
+              },
+              "end": {
+                "offset": 2849,
+                "line": 108,
+                "column": 5
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 2859,
+                  "line": 108,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 2865,
+                  "line": 108,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "id"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 2873,
+                    "line": 108,
+                    "column": 29
+                  },
+                  "end": {
+                    "offset": 2876,
+                    "line": 108,
+                    "column": 32
+                  }
+                }
+              },
+              "args": [],
+              "location": {
+                "start": {
+                  "offset": 2872,
+                  "line": 108,
+                  "column": 28
+                },
+                "end": {
+                  "offset": 2876,
+                  "line": 108,
+                  "column": 32
+                }
+              }
+            },
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "default"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 2877,
+                    "line": 108,
+                    "column": 33
+                  },
+                  "end": {
+                    "offset": 2884,
+                    "line": 108,
+                    "column": 40
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "functionCall",
+                  "path": {
+                    "kind": "path",
+                    "value": [
+                      "uuid"
+                    ],
+                    "location": {
+                      "start": {
+                        "offset": 2885,
+                        "line": 108,
+                        "column": 41
+                      },
+                      "end": {
+                        "offset": 2889,
+                        "line": 108,
+                        "column": 45
+                      }
+                    }
+                  },
+                  "args": []
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 2876,
+                  "line": 108,
+                  "column": 32
+                },
+                "end": {
+                  "offset": 2892,
+                  "line": 108,
+                  "column": 48
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2847,
+              "line": 108,
+              "column": 3
+            },
+            "end": {
+              "offset": 2892,
+              "line": 108,
+              "column": 48
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "title",
+            "location": {
+              "start": {
+                "offset": 2895,
+                "line": 109,
+                "column": 3
+              },
+              "end": {
+                "offset": 2900,
+                "line": 109,
+                "column": 8
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 2907,
+                  "line": 109,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 2913,
+                  "line": 109,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2895,
+              "line": 109,
+              "column": 3
+            },
+            "end": {
+              "offset": 2913,
+              "line": 109,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "description",
+            "location": {
+              "start": {
+                "offset": 2916,
+                "line": 110,
+                "column": 3
+              },
+              "end": {
+                "offset": 2927,
+                "line": 110,
+                "column": 14
+              }
+            }
+          },
+          "type": {
+            "kind": "optional",
+            "type": {
+              "kind": "typeId",
+              "name": {
+                "kind": "name",
+                "value": "String",
+                "location": {
+                  "start": {
+                    "offset": 2928,
+                    "line": 110,
+                    "column": 15
+                  },
+                  "end": {
+                    "offset": 2934,
+                    "line": 110,
+                    "column": 21
+                  }
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2916,
+              "line": 110,
+              "column": 3
+            },
+            "end": {
+              "offset": 2935,
+              "line": 110,
+              "column": 22
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "type",
+            "location": {
+              "start": {
+                "offset": 2938,
+                "line": 111,
+                "column": 3
+              },
+              "end": {
+                "offset": 2942,
+                "line": 111,
+                "column": 7
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "MaterialType",
+              "location": {
+                "start": {
+                  "offset": 2950,
+                  "line": 111,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 2962,
+                  "line": 111,
+                  "column": 27
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2938,
+              "line": 111,
+              "column": 3
+            },
+            "end": {
+              "offset": 2962,
+              "line": 111,
+              "column": 27
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "fileUrl",
+            "location": {
+              "start": {
+                "offset": 2965,
+                "line": 112,
+                "column": 3
+              },
+              "end": {
+                "offset": 2972,
+                "line": 112,
+                "column": 10
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 2977,
+                  "line": 112,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 2983,
+                  "line": 112,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2965,
+              "line": 112,
+              "column": 3
+            },
+            "end": {
+              "offset": 2983,
+              "line": 112,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "fileKey",
+            "location": {
+              "start": {
+                "offset": 2986,
+                "line": 113,
+                "column": 3
+              },
+              "end": {
+                "offset": 2993,
+                "line": 113,
+                "column": 10
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 2998,
+                  "line": 113,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 3004,
+                  "line": 113,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 2986,
+              "line": 113,
+              "column": 3
+            },
+            "end": {
+              "offset": 3004,
+              "line": 113,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "tutorId",
+            "location": {
+              "start": {
+                "offset": 3007,
+                "line": 114,
+                "column": 3
+              },
+              "end": {
+                "offset": 3014,
+                "line": 114,
+                "column": 10
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "String",
+              "location": {
+                "start": {
+                  "offset": 3019,
+                  "line": 114,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 3025,
+                  "line": 114,
+                  "column": 21
+                }
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3007,
+              "line": 114,
+              "column": 3
+            },
+            "end": {
+              "offset": 3025,
+              "line": 114,
+              "column": 21
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "tutor",
+            "location": {
+              "start": {
+                "offset": 3028,
+                "line": 115,
+                "column": 3
+              },
+              "end": {
+                "offset": 3033,
+                "line": 115,
+                "column": 8
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "Tutor",
+              "location": {
+                "start": {
+                  "offset": 3040,
+                  "line": 115,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 3045,
+                  "line": 115,
+                  "column": 20
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "relation"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 3054,
+                    "line": 115,
+                    "column": 29
+                  },
+                  "end": {
+                    "offset": 3062,
+                    "line": 115,
+                    "column": 37
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "namedArgument",
+                  "name": {
+                    "kind": "name",
+                    "value": "fields",
+                    "location": {
+                      "start": {
+                        "offset": 3063,
+                        "line": 115,
+                        "column": 38
+                      },
+                      "end": {
+                        "offset": 3069,
+                        "line": 115,
+                        "column": 44
+                      }
+                    }
+                  },
+                  "expression": {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "path",
+                        "value": [
+                          "tutorId"
+                        ],
+                        "location": {
+                          "start": {
+                            "offset": 3072,
+                            "line": 115,
+                            "column": 47
+                          },
+                          "end": {
+                            "offset": 3079,
+                            "line": 115,
+                            "column": 54
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "namedArgument",
+                  "name": {
+                    "kind": "name",
+                    "value": "references",
+                    "location": {
+                      "start": {
+                        "offset": 3082,
+                        "line": 115,
+                        "column": 57
+                      },
+                      "end": {
+                        "offset": 3092,
+                        "line": 115,
+                        "column": 67
+                      }
+                    }
+                  },
+                  "expression": {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "path",
+                        "value": [
+                          "id"
+                        ],
+                        "location": {
+                          "start": {
+                            "offset": 3095,
+                            "line": 115,
+                            "column": 70
+                          },
+                          "end": {
+                            "offset": 3097,
+                            "line": 115,
+                            "column": 72
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 3053,
+                  "line": 115,
+                  "column": 28
+                },
+                "end": {
+                  "offset": 3099,
+                  "line": 115,
+                  "column": 74
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3028,
+              "line": 115,
+              "column": 3
+            },
+            "end": {
+              "offset": 3099,
+              "line": 115,
+              "column": 74
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "createdAt",
+            "location": {
+              "start": {
+                "offset": 3102,
+                "line": 116,
+                "column": 3
+              },
+              "end": {
+                "offset": 3111,
+                "line": 116,
+                "column": 12
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "DateTime",
+              "location": {
+                "start": {
+                  "offset": 3114,
+                  "line": 116,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 3122,
+                  "line": 116,
+                  "column": 23
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "default"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 3128,
+                    "line": 116,
+                    "column": 29
+                  },
+                  "end": {
+                    "offset": 3135,
+                    "line": 116,
+                    "column": 36
+                  }
+                }
+              },
+              "args": [
+                {
+                  "kind": "functionCall",
+                  "path": {
+                    "kind": "path",
+                    "value": [
+                      "now"
+                    ],
+                    "location": {
+                      "start": {
+                        "offset": 3136,
+                        "line": 116,
+                        "column": 37
+                      },
+                      "end": {
+                        "offset": 3139,
+                        "line": 116,
+                        "column": 40
+                      }
+                    }
+                  },
+                  "args": []
+                }
+              ],
+              "location": {
+                "start": {
+                  "offset": 3127,
+                  "line": 116,
+                  "column": 28
+                },
+                "end": {
+                  "offset": 3142,
+                  "line": 116,
+                  "column": 43
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3102,
+              "line": 116,
+              "column": 3
+            },
+            "end": {
+              "offset": 3142,
+              "line": 116,
+              "column": 43
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "name": {
+            "kind": "name",
+            "value": "updatedAt",
+            "location": {
+              "start": {
+                "offset": 3145,
+                "line": 117,
+                "column": 3
+              },
+              "end": {
+                "offset": 3154,
+                "line": 117,
+                "column": 12
+              }
+            }
+          },
+          "type": {
+            "kind": "typeId",
+            "name": {
+              "kind": "name",
+              "value": "DateTime",
+              "location": {
+                "start": {
+                  "offset": 3157,
+                  "line": 117,
+                  "column": 15
+                },
+                "end": {
+                  "offset": 3165,
+                  "line": 117,
+                  "column": 23
+                }
+              }
+            }
+          },
+          "attributes": [
+            {
+              "kind": "fieldAttribute",
+              "path": {
+                "kind": "path",
+                "value": [
+                  "updatedAt"
+                ],
+                "location": {
+                  "start": {
+                    "offset": 3171,
+                    "line": 117,
+                    "column": 29
+                  },
+                  "end": {
+                    "offset": 3180,
+                    "line": 117,
+                    "column": 38
+                  }
+                }
+              },
+              "args": [],
+              "location": {
+                "start": {
+                  "offset": 3170,
+                  "line": 117,
+                  "column": 28
+                },
+                "end": {
+                  "offset": 3180,
+                  "line": 117,
+                  "column": 38
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3145,
+              "line": 117,
+              "column": 3
+            },
+            "end": {
+              "offset": 3180,
+              "line": 117,
+              "column": 38
+            }
+          }
+        }
+      ],
+      "location": {
+        "start": {
+          "offset": 2828,
+          "line": 107,
+          "column": 1
+        },
+        "end": {
+          "offset": 3182,
+          "line": 118,
+          "column": 2
+        }
+      }
+    },
+    {
+      "kind": "enum",
+      "name": {
+        "kind": "name",
+        "value": "MaterialType",
+        "location": {
+          "start": {
+            "offset": 3189,
+            "line": 120,
+            "column": 6
+          },
+          "end": {
+            "offset": 3201,
+            "line": 120,
+            "column": 18
+          }
+        }
+      },
+      "members": [
+        {
+          "kind": "enumValue",
+          "name": {
+            "kind": "name",
+            "value": "PDF",
+            "location": {
+              "start": {
+                "offset": 3206,
+                "line": 121,
+                "column": 3
+              },
+              "end": {
+                "offset": 3209,
+                "line": 121,
+                "column": 6
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3206,
+              "line": 121,
+              "column": 3
+            },
+            "end": {
+              "offset": 3209,
+              "line": 121,
+              "column": 6
+            }
+          }
+        },
+        {
+          "kind": "enumValue",
+          "name": {
+            "kind": "name",
+            "value": "VIDEO",
+            "location": {
+              "start": {
+                "offset": 3212,
+                "line": 122,
+                "column": 3
+              },
+              "end": {
+                "offset": 3217,
+                "line": 122,
+                "column": 8
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3212,
+              "line": 122,
+              "column": 3
+            },
+            "end": {
+              "offset": 3217,
+              "line": 122,
+              "column": 8
+            }
+          }
+        },
+        {
+          "kind": "enumValue",
+          "name": {
+            "kind": "name",
+            "value": "AUDIO",
+            "location": {
+              "start": {
+                "offset": 3220,
+                "line": 123,
+                "column": 3
+              },
+              "end": {
+                "offset": 3225,
+                "line": 123,
+                "column": 8
+              }
+            }
+          },
+          "attributes": [],
+          "comment": null,
+          "location": {
+            "start": {
+              "offset": 3220,
+              "line": 123,
+              "column": 3
+            },
+            "end": {
+              "offset": 3225,
+              "line": 123,
+              "column": 8
+            }
+          }
+        }
+      ],
+      "location": {
+        "start": {
+          "offset": 3184,
+          "line": 120,
+          "column": 1
+        },
+        "end": {
+          "offset": 3227,
+          "line": 124,
           "column": 2
         }
       }
@@ -6683,13 +7731,13 @@
         "value": "gender",
         "location": {
           "start": {
-            "offset": 2799,
-            "line": 107,
+            "offset": 3234,
+            "line": 126,
             "column": 6
           },
           "end": {
-            "offset": 2805,
-            "line": 107,
+            "offset": 3240,
+            "line": 126,
             "column": 12
           }
         }
@@ -6702,13 +7750,13 @@
             "value": "male",
             "location": {
               "start": {
-                "offset": 2810,
-                "line": 108,
+                "offset": 3245,
+                "line": 127,
                 "column": 3
               },
               "end": {
-                "offset": 2814,
-                "line": 108,
+                "offset": 3249,
+                "line": 127,
                 "column": 7
               }
             }
@@ -6717,13 +7765,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2810,
-              "line": 108,
+              "offset": 3245,
+              "line": 127,
               "column": 3
             },
             "end": {
-              "offset": 2814,
-              "line": 108,
+              "offset": 3249,
+              "line": 127,
               "column": 7
             }
           }
@@ -6735,13 +7783,13 @@
             "value": "female",
             "location": {
               "start": {
-                "offset": 2817,
-                "line": 109,
+                "offset": 3252,
+                "line": 128,
                 "column": 3
               },
               "end": {
-                "offset": 2823,
-                "line": 109,
+                "offset": 3258,
+                "line": 128,
                 "column": 9
               }
             }
@@ -6750,13 +7798,13 @@
           "comment": null,
           "location": {
             "start": {
-              "offset": 2817,
-              "line": 109,
+              "offset": 3252,
+              "line": 128,
               "column": 3
             },
             "end": {
-              "offset": 2823,
-              "line": 109,
+              "offset": 3258,
+              "line": 128,
               "column": 9
             }
           }
@@ -6764,13 +7812,13 @@
       ],
       "location": {
         "start": {
-          "offset": 2794,
-          "line": 107,
+          "offset": 3229,
+          "line": 126,
           "column": 1
         },
         "end": {
-          "offset": 2825,
-          "line": 110,
+          "offset": 3260,
+          "line": 129,
           "column": 2
         }
       }
