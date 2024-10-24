@@ -13,11 +13,13 @@ export const saveAnswers = async(data:Answers )=>{
         }else{
             const check = await prisma.answers.findFirst({
                 where:{
-                    typeId: data.typeId
+                    name: data.name,
+                    typeId: data.typeId,
+                    questionId: data.questionId
                 }
             })
             if(check){
-                throw new HttpException(HttpStatus.UNPROCESSABLE_ENTITY, "Answer for this type already exists")
+                throw new HttpException(HttpStatus.UNPROCESSABLE_ENTITY, "Answer for this question already exists")
             }else{
                 const answer = await prisma.answers.create({
                     data: validate.data

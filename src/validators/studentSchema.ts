@@ -12,9 +12,8 @@ export const studentSchema = z.object({
     gender: gender,
     email: z.string({required_error: "Email is needed"}).trim().email({message: "Invalid email"}),
     classId: z.string({required_error: "Class ID needed"}).trim().min(1, "Class ID cannot be empty"),
-    password: z.string({required_error: "Password is needed"}).trim().min(1, "password cannot be empty"),
-    photoUrl: z.string({required_error: "Photo Url is needed"}).trim().min(1, "Photo url cannot be empty"),
-    photokey: z.string({required_error: "Photo key is need"}).trim().min(1, "Photo key cannot be empty")
+    password: z.string({required_error: "Password is needed"}).trim().min(1, "password cannot be empty")
+    
 })
 
 export type studentData = z.infer<typeof studentSchema>
