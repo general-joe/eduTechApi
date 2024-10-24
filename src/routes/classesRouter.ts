@@ -29,7 +29,7 @@ classesRouter.put(
   "/update/:id",
   validatePayload("Classes"),
   authenticateJWT,
-  authorizeRole(["tutor"]),
+  authorizeRole(['tutor', 'student']),
   updateClass
 );
 classesRouter.delete(

@@ -51,8 +51,7 @@
       "name",
       "description",
       "createdAt",
-      "updatedAt",
-      "grade"
+      "updatedAt"
     ]
   },
   {
@@ -110,16 +109,17 @@
     ]
   },
   {
-    "modelName": "grade",
+    "modelName": "Material",
     "fields": [
       "id",
-      "name",
+      "title",
       "description",
-      "del_flag",
+      "fileUrl",
+      "fileKey",
+      "tutorId",
+      "resourceType",
       "createdAt",
-      "updatedAt",
-      "studentId",
-      "subjectId"
+      "updatedAt"
     ]
   },
   {

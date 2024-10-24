@@ -6,11 +6,30 @@ import path from "path";
 const upload = multer({
   storage: multer.diskStorage({}),
   fileFilter: (req: Request, file: Express.Multer.File, cb: Function) => {
-    let ext = path.extname(file.originalname);
-    if (ext !== ".jpg" && ext !== ".jpeg" && ext !== ".png") {
+    // Allowable file extensions
+    const allowedExt = [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".pdf",
+      ".mp4",
+      ".mp3",
+      ".xls",
+      ".xlsx",
+      ".ppt",
+      ".pptx",
+      ".doc",
+      ".docx",
+    ];
+
+    const ext = path.extname(file.originalname).toLowerCase();
+
+    // Check if the file extension is allowed
+    if (!allowedExt.includes(ext)) {
       cb(new Error("File type is not supported"), false);
       return;
     }
+
     cb(null, true);
   },
 });

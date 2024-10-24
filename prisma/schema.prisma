@@ -47,7 +47,6 @@ model subject {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   Question    Question[]
-  grade       grade?
 }
 
 model answers {
@@ -83,16 +82,15 @@ model student {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   del_flag    Boolean   @default(false)
-  grade       grade[]
 }
 
 model Tutor {
-  id           String    @id @default(uuid())
+  id           String     @id @default(uuid())
   firstName    String
   lastName     String
   otherName    String?
   gender       gender
-  email        String    @unique
+  email        String     @unique
   password     String
   otp          String?
   otpExpires   DateTime?
@@ -100,23 +98,27 @@ model Tutor {
   photoKey     String
   token        String?
   tokenExpires DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  del_flag     Boolean   @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  del_flag     Boolean    @default(false)
+  Material     Material[]
 }
 
-model grade {
-  id          String   @id @default(uuid())
-  name        String
+model Material {
+  id          String       @id @default(uuid())
+  title       String
   description String?
-  del_flag    Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  student     student? @relation(fields: [studentId], references: [id])
-  studentId   String?
-  subjectId   String   @unique
-  subject     subject  @relation(fields: [subjectId], references: [id])
+  fileUrl     String
+  fileKey     String
+  tutorId     String
+  resourceType String    
+  tutor       Tutor        @relation(fields: [tutorId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
 }
+
+
+
 
 enum gender {
   male
