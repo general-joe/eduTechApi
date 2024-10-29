@@ -50,8 +50,6 @@ export const signUpTutor = async (
   }
 };
 
-
-
 export const getAllTutors = async (
   req: Request,
   res: Response,
@@ -70,8 +68,6 @@ export const getAllTutors = async (
     );
   }
 };
-
-
 
 export const getTutorByEmail = async (
   req: Request,
@@ -93,8 +89,6 @@ export const getTutorByEmail = async (
   }
 };
 
-
-
 export const getTutorById = async (
   req: Request,
   res: Response,
@@ -114,8 +108,6 @@ export const getTutorById = async (
     );
   }
 };
-
-
 
 export const updateTutor = async (
   req: Request,
@@ -152,9 +144,6 @@ export const updateTutor = async (
   }
 };
 
-
-
-
 export const deleteTutor = async (
   req: Request,
   res: Response,
@@ -175,9 +164,6 @@ export const deleteTutor = async (
   }
 };
 
-
-
-
 export const requestResetPassword = async (
   req: Request,
   res: Response,
@@ -188,8 +174,6 @@ export const requestResetPassword = async (
   const request = await tutorHelper.requestResetPassword(email);
   res.status(HttpStatus.OK).json({ message: "Check your email" });
 };
-
-
 
 export const resetPassword = async (
   req: Request,
@@ -234,10 +218,13 @@ export const tutorLogIn = async (
     await tutorHelper.updateTutor(tutor.id, { otp, otpExpires });
     await sendOtpEmail(email, otp);
 
-    res.status(HttpStatus.OK).json({
-      message:
-        "OTP sent to your email, It is valid for 15 minutes. Please verify to complete login.",
-    });
+    res
+      .status(HttpStatus.OK)
+      .json({
+        tutorId: tutor.id,
+        message:
+          "OTP sent to your email, It is valid for 15 minutes. Please verify to complete login.",
+      });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
@@ -272,13 +259,11 @@ export const verifyTutorOtp = async (
   }
 };
 
-
-
-
-
-
-
-export const getTutorProfile = async(req: Request, res: Response, next: NextFunction)=>{
+export const getTutorProfile = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   const authHeader = req.header("Authorization");
 
   const token = authHeader?.split(" ")[1];
@@ -296,13 +281,14 @@ export const getTutorProfile = async(req: Request, res: Response, next: NextFunc
   }
 };
 
-
-
-
-export const logout = async(req: Request, res: Response, next:NextFunction)=>{
+export const logout = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   try {
-     setInvalidToken();
-     res.status(HttpStatus.OK).json({ message: "Logout successful" });
+    setInvalidToken();
+    res.status(HttpStatus.OK).json({ message: "Logout successful" });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
@@ -313,4 +299,3 @@ export const logout = async(req: Request, res: Response, next:NextFunction)=>{
     );
   }
 };
-   
