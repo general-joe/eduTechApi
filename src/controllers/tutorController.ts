@@ -131,7 +131,7 @@ export const updateTutor = async (
         picture.photoKey = uploaded.public_id;
       }
     }
-    const tutor = await tutorHelper.updateTutor(id, tutorData);
+    const tutor = await tutorHelper.updateTutor(id, tutorData,picture);
     res.status(HttpStatus.OK).json({ "tutor updated successfully": tutor });
   } catch (error) {
     const err = error as ErrorResponse;
