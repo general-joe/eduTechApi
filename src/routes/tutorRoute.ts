@@ -47,6 +47,6 @@ tutorRouter.post(
 );
 tutorRouter.post("reset-password/:id/:token", resetPassword);
 tutorRouter.post("/verify/:id", verifyTutorOtp);
-tutorRouter.get("/profile", getTutorProfile);
+tutorRouter.get("/profile/:id", getTutorProfile);
 tutorRouter.post("/logout", logout);
 export default tutorRouter;
