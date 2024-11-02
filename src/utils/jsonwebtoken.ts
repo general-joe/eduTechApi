@@ -8,6 +8,7 @@ import { HttpStatus } from "./http-status";
 export interface UserPayload {
   id: string;
   role: 'student' | 'tutor';
+  
 }
 
 declare global {

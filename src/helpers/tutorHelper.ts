@@ -118,7 +118,6 @@ export const getTutorByEmail = async (email: string) => {
     if (!tutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
-    ;
     return tutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
@@ -151,7 +150,7 @@ export const getTutorById = async (id: string) => {
     if (!tutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
-  
+
     return tutor as Tutor;
   } catch (error) {
     const err = error as ErrorResponse;
@@ -253,7 +252,11 @@ export const verifyTutorOtp = async (id: string, otp: string) => {
     }
 
     // Generate a JWT token if OTP is correct
-    const token = signToken({ id: tutor.id, role:'tutor' });
+    const token = signToken({
+      id: tutor.id,
+      role: "tutor",
+     
+    });
 
     // Clear the OTP from the database after successful verification
     await prisma.tutor.update({
