@@ -245,8 +245,9 @@ export const VerifyOtp = async (
     next: NextFunction
   ) => {
     try {
-      const { email, otp } = req.body;
-      const token = await verifyOtp(email, otp);
+      const { id } = req.params;
+      const {otp} = req.body
+      const token = await verifyOtp(id, otp);
       res.status(200).json({ message: "OTP verified successfully", token });
     } catch (error) {
       next(error);

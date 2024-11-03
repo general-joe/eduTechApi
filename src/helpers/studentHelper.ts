@@ -189,8 +189,8 @@ export const deleteStudent = async(id: string)=>{
 }
 
 
-export const verifyOtp = async (email: string, otp: string) => {
-    const student = await prisma.student.findFirst({ where: { email } });
+export const verifyOtp = async (id: string, otp: string) => {
+    const student = await prisma.student.findFirst({ where: { id } });
   
     if (!student) {
       throw new HttpException(HttpStatus.UNAUTHORIZED, "Invalid OTP or Student not found");
