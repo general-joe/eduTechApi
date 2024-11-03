@@ -162,7 +162,7 @@ export const getByClassId = async(req: Request, res: Response, next: NextFunctio
 
 export const getByIndex = async(req: Request, res: Response, next: NextFunction)=>{
   try{
-      const { index } = req.params;
+      const { index } = req.body;
       const student = await getstudentByIndex(index);
       res.status(HttpStatus.OK).json({ student });
   } catch (error) {
