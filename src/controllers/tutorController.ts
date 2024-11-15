@@ -50,8 +50,6 @@ export const signUpTutor = async (
   }
 };
 
-
-
 export const getAllTutors = async (
   req: Request,
   res: Response,
@@ -70,8 +68,6 @@ export const getAllTutors = async (
     );
   }
 };
-
-
 
 export const getTutorByEmail = async (
   req: Request,
@@ -93,8 +89,6 @@ export const getTutorByEmail = async (
   }
 };
 
-
-
 export const getTutorById = async (
   req: Request,
   res: Response,
@@ -114,8 +108,6 @@ export const getTutorById = async (
     );
   }
 };
-
-
 
 export const updateTutor = async (
   req: Request,
@@ -139,7 +131,7 @@ export const updateTutor = async (
         picture.photoKey = uploaded.public_id;
       }
     }
-    const tutor = await tutorHelper.updateTutor(id, tutorData);
+    const tutor = await tutorHelper.updateTutor(id, tutorData, picture);
     res.status(HttpStatus.OK).json({ "tutor updated successfully": tutor });
   } catch (error) {
     const err = error as ErrorResponse;
@@ -151,9 +143,6 @@ export const updateTutor = async (
     );
   }
 };
-
-
-
 
 export const deleteTutor = async (
   req: Request,
@@ -175,9 +164,6 @@ export const deleteTutor = async (
   }
 };
 
-
-
-
 export const requestResetPassword = async (
   req: Request,
   res: Response,
@@ -188,8 +174,6 @@ export const requestResetPassword = async (
   const request = await tutorHelper.requestResetPassword(email);
   res.status(HttpStatus.OK).json({ message: "Check your email" });
 };
-
-
 
 export const resetPassword = async (
   req: Request,
@@ -220,23 +204,48 @@ export const tutorLogIn = async (
 ) => {
   try {
     const { email, password } = req.body;
+    const authHeader = req.header("Authorization");
+    const token = authHeader?.split(" ")[1];
+
+    if (token) {
+      try {
+        const decoded = jwtDecode<UserPayload & { exp: number }>(token);
+
+        const currentTime = Date.now() / 1000;
+        if (decoded.exp && decoded.exp > currentTime) {
+          const tutor = await tutorHelper.getTutorById(decoded.id);
+          if (tutor) {
+            return res.status(HttpStatus.OK).json({
+              message: "success logging in",
+              tutorId: tutor.id,
+              token,
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Invalid or expired token: ", err);
+      }
+    }
 
     const tutor = await tutorHelper.getTutorByEmail(email);
     if (!tutor) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Tutor not found");
     }
+
     const isMatch = await compare(password, tutor.password);
     if (!isMatch) {
       throw new HttpException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
     }
+
     const otp = generateOtp();
     const otpExpires = new Date(Date.now() + 15 * 60 * 1000);
     await tutorHelper.updateTutor(tutor.id, { otp, otpExpires });
     await sendOtpEmail(email, otp);
 
     res.status(HttpStatus.OK).json({
+      tutorId: tutor.id,
       message:
-        "OTP sent to your email, It is valid for 15 minutes. Please verify to complete login.",
+        "OTP sent to your email, valid for 15 minutes. Please verify to complete login.",
     });
   } catch (error) {
     const err = error as ErrorResponse;
@@ -272,37 +281,57 @@ export const verifyTutorOtp = async (
   }
 };
 
-
-
-
-
-
-
-export const getTutorProfile = async(req: Request, res: Response, next: NextFunction)=>{
-  const authHeader = req.header("Authorization");
-
-  const token = authHeader?.split(" ")[1];
-  if (token) {
-    const decoded = jwtDecode(token) as UserPayload;
-    const tutor = await tutorHelper.getTutorById(decoded?.id);
-
-    if (tutor) {
-      res.status(HttpStatus.OK).json({ tutor });
-    } else {
-      res.status(HttpStatus.NOT_FOUND).json({ message: "Tutor not found" });
-    }
-  } else {
-    res.status(HttpStatus.FORBIDDEN).json({ message: "No token found" });
-  }
-};
-
-
-
-
-export const logout = async(req: Request, res: Response, next:NextFunction)=>{
+export const getTutorProfile = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   try {
-     setInvalidToken();
-     res.status(HttpStatus.OK).json({ message: "Logout successful" });
+    // Check for Authorization header
+    const authHeader = req.header("Authorization");
+    if (!authHeader) {
+      return res
+        .status(HttpStatus.FORBIDDEN)
+        .json({ message: "No token provided" });
+    }
+
+    // Extract token
+    const token = authHeader.split(" ")[1];
+    if (!token) {
+      return res
+        .status(HttpStatus.FORBIDDEN)
+        .json({ message: "Invalid token format" });
+    }
+
+    // Decode and validate token
+    let decoded: UserPayload & { exp: number }; // Updated type to include exp
+    try {
+      decoded = jwtDecode<UserPayload & { exp: number }>(token); // Include exp in the decoded type
+    } catch (error) {
+      return res
+        .status(HttpStatus.UNAUTHORIZED)
+        .json({ message: "Invalid token" });
+    }
+
+    // Check token expiration
+    const currentTime = Date.now() / 1000;
+    if (decoded.exp < currentTime) {
+      // Changed to check if token is expired
+      return res
+        .status(HttpStatus.UNAUTHORIZED)
+        .json({ message: "Token expired" });
+    }
+
+    // Retrieve tutor from DB
+    const tutor = await tutorHelper.getTutorById(decoded.id);
+    if (!tutor) {
+      return res
+        .status(HttpStatus.NOT_FOUND)
+        .json({ message: "Tutor not found" });
+    }
+
+    // Respond with tutor profile
+    res.status(HttpStatus.OK).json({ tutor });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
@@ -313,4 +342,22 @@ export const logout = async(req: Request, res: Response, next:NextFunction)=>{
     );
   }
 };
-   
+
+export const logout = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    setInvalidToken();
+    res.status(HttpStatus.OK).json({ message: "Logout successful" });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};

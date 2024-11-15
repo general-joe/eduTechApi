@@ -1,3 +1,4 @@
+import { authenticateJWT } from './../utils/jsonwebtoken';
 import { NextFunction, Request, Response } from "express";
 import { jwtDecode } from "jwt-decode";
 import cloudinary from "../utils/cloudinary";
@@ -82,21 +83,50 @@ export const signUp = async (req: Request,res: Response,next: NextFunction) => {
 };
 
 export const getStudentProfile = async(req: Request, res: Response, next: NextFunction)=>{
-        const authHeader = req.header("Authorization");
-      
-        const token = authHeader?.split(" ")[1];
-        if (token) {
-          const decoded = jwtDecode(token) as UserPayload;
-          const student = await getstudentById(decoded?.id);
-      
-          if (student) {
-            res.status(HttpStatus.OK).json({ student });
-          } else {
-            res.status(HttpStatus.NOT_FOUND).json({ message: "Student not found" });
-          }
-        } else {
-          res.status(HttpStatus.FORBIDDEN).json({ message: "No token found" });
+  try{
+    const authHeader = req.header("Authorization")
+    if(!authHeader){
+      return res.status(HttpStatus.FORBIDDEN).json({message: "Token not provided"})
+    }else{
+      const token = authHeader.split(" ")[1]
+      if(!token){
+        return res.status(HttpStatus.FORBIDDEN).json({message: "Invalid token"})
+      }else{
+        let decoded: UserPayload & {exp: number}
+        try{
+          decoded = jwtDecode<UserPayload & {exp: number}>(token)
+
+        }catch(error){
+          return res.status(HttpStatus.UNAUTHORIZED).json({message: "INvalid token"})
         }
+        const currentTime = Date.now()/1000
+        if(decoded.exp < currentTime){
+          return res.status(HttpStatus.UNAUTHORIZED).json({message: "Token expired"})
+
+        }else{
+          const student = await getstudentById(decoded.id);
+          if(!student){
+            return res.status(HttpStatus.NOT_FOUND).json({message: "Student not found"})
+          }else{
+            return res.status(HttpStatus.OK).json(student);
+          }
+        }
+      }
+     
+    }
+
+  }catch(error){
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status ||HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    )
+
+  }
+    
+        
 };
 
 export const getStudents = async(req: Request, res: Response, next: NextFunction)=>{
@@ -132,7 +162,7 @@ export const getByClassId = async(req: Request, res: Response, next: NextFunctio
 
 export const getByIndex = async(req: Request, res: Response, next: NextFunction)=>{
   try{
-      const { index } = req.params;
+      const { index } = req.body;
       const student = await getstudentByIndex(index);
       res.status(HttpStatus.OK).json({ student });
   } catch (error) {
@@ -215,8 +245,9 @@ export const VerifyOtp = async (
     next: NextFunction
   ) => {
     try {
-      const { email, otp } = req.body;
-      const token = await verifyOtp(email, otp);
+      const { id } = req.params;
+      const {otp} = req.body
+      const token = await verifyOtp(id, otp);
       res.status(200).json({ message: "OTP verified successfully", token });
     } catch (error) {
       next(error);

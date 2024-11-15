@@ -6,10 +6,11 @@ import upload from '../utils/multer';
 const studentRoute = Router();
 
 studentRoute.post('/add', upload.single("photo"),validatePayload('student'),student.signUp)
+studentRoute.get('/', student.getStudents)
 studentRoute.post('/login', student.logIn)
-studentRoute.post('/verifyOtp',student.VerifyOtp)
+studentRoute.post('/verifyOtp/:id',student.VerifyOtp)
 studentRoute.patch('/update/:id', validatePayload('student'), upload.single("photo"),student.editStudentData)
-studentRoute.post('logout', student.logout)
+studentRoute.post('/logout', student.logout)
 studentRoute.get('/:id', student.getStudentProfile)
 studentRoute.post('/forgotPassword', student.forgotPassword)
 studentRoute.post('/resetPassword', student.resetPassword)
