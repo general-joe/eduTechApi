@@ -33,7 +33,7 @@
     ]
   },
   {
-    "modelName": "Question",
+    "modelName": "QuestionSet",
     "fields": [
       "id",
       "name",
@@ -41,7 +41,20 @@
       "createdAt",
       "updatedAt",
       "classId",
-      "subjectId"
+      "status",
+      "activeTime"
+    ]
+  },
+  {
+    "modelName": "Question",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "subjectId",
+      "questionSetId"
     ]
   },
   {
@@ -64,6 +77,19 @@
       "createdAt",
       "updatedAt",
       "rightAnswerForId"
+    ]
+  },
+  {
+    "modelName": "StudentAnswer",
+    "fields": [
+      "id",
+      "studentId",
+      "questionId",
+      "questionSetId",
+      "selectedAnswerId",
+      "isCorrect",
+      "createdAt",
+      "updatedAt"
     ]
   },
   {
@@ -127,6 +153,14 @@
     "fields": [
       "male",
       "female"
+    ]
+  },
+  {
+    "modelName": "STATUS",
+    "fields": [
+      "ACTIVE",
+      "PENDING",
+      "SUBMITTED"
     ]
   }
 ]
