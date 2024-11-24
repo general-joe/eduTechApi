@@ -17,27 +17,46 @@ model types {
 }
 
 model Classes {
-  id          String     @id @default(uuid())
+  id          String   @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  Question    Question[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
   student     student[]
+  QuestionSet QuestionSet[]
+}
+
+model QuestionSet {
+  id            String          @id @default(uuid())
+  name          String
+  description   String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  questions     Question[]      @relation("questionSetQuestions")
+  classId       String
+  class         Classes         @relation(fields: [classId], references: [id])
+  status        STATUS
+  activeTime    DateTime
+  StudentAnswer StudentAnswer[]
 }
 
 model Question {
-  id          String    @id @default(uuid())
+  id          String   @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  classId     String
-  subjectId   String
-  class       Classes   @relation(fields: [classId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subjectId String
+
   subject     subject   @relation(fields: [subjectId], references: [id])
   answers     answers[]
   rightAnswer answers[] @relation("RightAnswer")
+
+  questionSetId String?
+  questionSet   QuestionSet?    @relation("questionSetQuestions", fields: [questionSetId], references: [id])
+  StudentAnswer StudentAnswer[]
 }
 
 model subject {
@@ -50,38 +69,55 @@ model subject {
 }
 
 model answers {
-  id               String    @id @default(uuid())
+  id               String          @id @default(uuid())
   name             String
-  type             types     @relation(fields: [typeId], references: [id])
+  type             types           @relation(fields: [typeId], references: [id])
   typeId           String
-  question         Question  @relation(fields: [questionId], references: [id])
+  question         Question        @relation(fields: [questionId], references: [id])
   questionId       String
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
   student          student[]
-  rightAnswerFor   Question? @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
+  rightAnswerFor   Question?       @relation("RightAnswer", fields: [rightAnswerForId], references: [id])
   rightAnswerForId String?
+  StudentAnswer    StudentAnswer[]
+}
+
+model StudentAnswer {
+  id               String      @id @default(uuid())
+  student          student     @relation(fields: [studentId], references: [id])
+  studentId        String
+  question         Question    @relation(fields: [questionId], references: [id])
+  questionId       String
+  questionSet      QuestionSet @relation(fields: [questionSetId], references: [id])
+  questionSetId    String
+  selectedAnswerId String? // ID of the answer selected by the student
+  isCorrect        Boolean // Tracks if the selected answer is correct
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  selectedAnswer   answers?    @relation(fields: [selectedAnswerId], references: [id]) // Change here
 }
 
 model student {
-  id          String    @id @default(uuid())
-  indexNumber String
-  firstName   String
-  lastName    String
-  otherName   String?
-  gender      gender
-  email       String    @unique
-  password    String
-  photoUrl    String
-  photokey    String
-  otp         String?   @unique
-  verified    Boolean   @default(false)
-  class       Classes   @relation(fields: [classId], references: [id])
-  classId     String
-  answer      answers[]
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  del_flag    Boolean   @default(false)
+  id            String          @id @default(uuid())
+  indexNumber   String
+  firstName     String
+  lastName      String
+  otherName     String?
+  gender        gender
+  email         String          @unique
+  password      String
+  photoUrl      String
+  photokey      String
+  otp           String?         @unique
+  verified      Boolean         @default(false)
+  class         Classes         @relation(fields: [classId], references: [id])
+  classId       String
+  answer        answers[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  del_flag      Boolean         @default(false)
+  StudentAnswer StudentAnswer[]
 }
 
 model Tutor {
@@ -105,22 +141,25 @@ model Tutor {
 }
 
 model Material {
-  id          String       @id @default(uuid())
-  title       String
-  description String?
-  fileUrl     String
-  fileKey     String
-  tutorId     String
-  resourceType String    
-  tutor       Tutor        @relation(fields: [tutorId], references: [id])
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  fileUrl      String
+  fileKey      String
+  tutorId      String
+  resourceType String
+  tutor        Tutor    @relation(fields: [tutorId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
-
-
-
 
 enum gender {
   male
   female
+}
+
+enum STATUS {
+  ACTIVE
+  PENDING
+  SUBMITTED
 }
