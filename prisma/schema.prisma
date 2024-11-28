@@ -66,6 +66,8 @@ model subject {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   Question    Question[]
+
+  grade grade[]
 }
 
 model answers {
@@ -118,6 +120,8 @@ model student {
   updatedAt     DateTime        @updatedAt
   del_flag      Boolean         @default(false)
   StudentAnswer StudentAnswer[]
+
+  grade grade[]
 }
 
 model Tutor {
@@ -151,6 +155,19 @@ model Material {
   tutor        Tutor    @relation(fields: [tutorId], references: [id])
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model grade {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  del_flag    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  student     student? @relation(fields: [studentId], references: [id])
+  studentId   String?
+  subjectId   String   @unique
+  subject     subject  @relation(fields: [subjectId], references: [id])
 }
 
 enum gender {

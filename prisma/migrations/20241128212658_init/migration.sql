@@ -151,6 +151,20 @@ CREATE TABLE "Material" (
 );
 
 -- CreateTable
+CREATE TABLE "grade" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "del_flag" BOOLEAN NOT NULL DEFAULT false,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "studentId" TEXT,
+    "subjectId" TEXT NOT NULL,
+
+    CONSTRAINT "grade_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "_answersTostudent" (
     "A" TEXT NOT NULL,
     "B" TEXT NOT NULL
@@ -164,6 +178,9 @@ CREATE UNIQUE INDEX "student_otp_key" ON "student"("otp");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Tutor_email_key" ON "Tutor"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "grade_subjectId_key" ON "grade"("subjectId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_answersTostudent_AB_unique" ON "_answersTostudent"("A", "B");
@@ -206,6 +223,12 @@ ALTER TABLE "student" ADD CONSTRAINT "student_classId_fkey" FOREIGN KEY ("classI
 
 -- AddForeignKey
 ALTER TABLE "Material" ADD CONSTRAINT "Material_tutorId_fkey" FOREIGN KEY ("tutorId") REFERENCES "Tutor"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "grade" ADD CONSTRAINT "grade_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "student"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "grade" ADD CONSTRAINT "grade_subjectId_fkey" FOREIGN KEY ("subjectId") REFERENCES "subject"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_A_fkey" FOREIGN KEY ("A") REFERENCES "answers"("id") ON DELETE CASCADE ON UPDATE CASCADE;
