@@ -39,6 +39,11 @@ model QuestionSet {
   status        STATUS
   activeTime    DateTime
   StudentAnswer StudentAnswer[]
+  tutorId       String
+  subjectId     String
+  subject       subject         @relation(fields: [subjectId], references: [id])
+
+  tutor Tutor @relation(fields: [tutorId], references: [id])
 }
 
 model Question {
@@ -60,12 +65,13 @@ model Question {
 }
 
 model subject {
-  id          String     @id @default(uuid())
+  id          String        @id @default(uuid())
   name        String
   description String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
   Question    Question[]
+  questionset QuestionSet[]
 }
 
 model answers {
@@ -121,12 +127,12 @@ model student {
 }
 
 model Tutor {
-  id           String     @id @default(uuid())
+  id           String        @id @default(uuid())
   firstName    String
   lastName     String
   otherName    String?
   gender       gender
-  email        String     @unique
+  email        String        @unique
   password     String
   otp          String?
   otpExpires   DateTime?
@@ -134,10 +140,11 @@ model Tutor {
   photoKey     String
   token        String?
   tokenExpires DateTime?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  del_flag     Boolean    @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  del_flag     Boolean       @default(false)
   Material     Material[]
+  questionSet  QuestionSet[]
 }
 
 model Material {
