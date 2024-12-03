@@ -67,7 +67,8 @@
       "name",
       "description",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "grade"
     ]
   },
   {
