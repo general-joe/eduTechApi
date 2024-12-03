@@ -42,7 +42,7 @@ export const createQuestion = async (questionData: Question) => {
 export const getAllQuestion = async () => {
   try {
     const Allquestion = await prisma.question.findMany({
-      include: {  subject: true },
+      include: { subject: true },
     });
     return Allquestion as Question[];
   } catch (error) {
@@ -58,7 +58,7 @@ export const getQuestionById = async (questionId: string) => {
   try {
     const findquestion = await prisma.question.findUnique({
       where: { id: questionId },
-      include: {  subject: true },
+      include: { subject: true },
     });
     if (!findquestion) {
       throw new Error(`question with ID ${questionId} does not exist.`);
@@ -221,6 +221,21 @@ export const getRightAnswers = async (id: string) => {
       include: { rightAnswer: true },
     });
     return question;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error adding Right  answers"
+    );
+  }
+};
+
+export const getAllQuestionByQuestionSetId = async (questionSetId: string) => {
+  try {
+    const allQuestions = await prisma.question.findMany({
+      where: { questionSetId },
+    });
+    return allQuestions as Question[];
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(

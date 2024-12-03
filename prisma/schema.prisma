@@ -43,7 +43,8 @@ model QuestionSet {
   subjectId     String
   subject       subject         @relation(fields: [subjectId], references: [id])
 
-  tutor Tutor @relation(fields: [tutorId], references: [id])
+  tutor    Tutor    @relation(fields: [tutorId], references: [id])
+  duration DateTime
 }
 
 model Question {
@@ -158,6 +159,7 @@ model Material {
   tutor        Tutor    @relation(fields: [tutorId], references: [id])
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  fileType     String?
 }
 
 enum gender {
