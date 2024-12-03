@@ -12,7 +12,11 @@ export const QuestionSetSchema = z.object({
     .refine((status) => ["ACTIVE", "PENDING", "SUBMITTED"].includes(status), {
       message: "Invalid status value.",
     }),
-  activeTime: z.coerce.date(), // Will cast the string to a Date if valid
+  activeTime: z.coerce.date(),
+  duration: z.coerce.date(),
+  subjectId: z.string().uuid("Invalid subject ID UUID format."),
+  tutorId:z.string().uuid("Invalid Tutor id UUID")
+   // Will cast the string to a Date if valid
 });
 
 // Schema for updating an existing QuestionSet

@@ -11,6 +11,9 @@ export const saveStudentAnswer = async (
     // Check if the selected answer is the correct one
     const answerData = await Promise.all(
       answers.map(async (answer) => {
+        const existingAnswer = await prisma.studentAnswer.findFirst({
+          where: { studentId, questionSetId, questionId: answer.questionId },
+        });
         const isCorrect =
           (await prisma.answers.findFirst({
             where: {
@@ -23,6 +26,16 @@ export const saveStudentAnswer = async (
               },
             },
           })) !== null;
+
+        if (existingAnswer) {
+          return prisma.studentAnswer.update({
+            where: { id: existingAnswer.id },
+            data: {
+              selectedAnswerId: answer.selectedAnswerId,
+              isCorrect,
+            },
+          });
+        }
 
         return {
           studentId,
