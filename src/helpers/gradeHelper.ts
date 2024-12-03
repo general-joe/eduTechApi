@@ -1,3 +1,4 @@
+import { student } from '@prisma/client';
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
@@ -8,6 +9,7 @@ import {
   UpdateGradeRequestDto,
   UpdateGradeSchema,
 } from "../validators/gradeSchema";
+import { getStudentScoreForQuestionSet } from "./studentsAnswerHelper";
 
 export const makeGrade = async (data: GradeRequestDto) => {
   try {
@@ -175,3 +177,28 @@ export const deleteGrade = async (id: string) => {
     );
   }
 };
+
+
+export const assignGradetoStudentSubject = async(studentId: string, questionSetId: string, gradeId: string)=>{
+  try{
+    const getScore = await getStudentScoreForQuestionSet(studentId, questionSetId)
+    if(!getScore){
+      throw new HttpException(HttpStatus.NOT_FOUND, "Student or question not found");
+    }else{
+      
+      const Score = getScore.score
+      if(Score > 80 && Score <= 100 ){
+      //assign Grade to Subject
+              
+  }
+  
+}
+
+  }catch(error){
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error in assigning grade"
+    );
+  }
+}

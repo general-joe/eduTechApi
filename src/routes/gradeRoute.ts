@@ -27,5 +27,6 @@ gradeRoute.delete(
   authorizeRole(["tutor"]),
   grades.deleteGradeById
 );
+gradeRoute.post('/assignGrade', authenticateJWT, grades.createStudentSubjectGrade)
 
 export default gradeRoute;
