@@ -8,6 +8,7 @@ import {
   UpdateGradeRequestDto,
   UpdateGradeSchema,
 } from "../validators/gradeSchema";
+import { getStudentScoreForQuestionSet } from "./studentsAnswerHelper";
 
 export const makeGrade = async (data: GradeRequestDto) => {
   try {
@@ -175,3 +176,10 @@ export const deleteGrade = async (id: string) => {
     );
   }
 };
+
+
+export const assignGrade = async (studentId:string, questionSetId:string) => {
+  const fetchGrade = await getStudentScoreForQuestionSet( studentId, questionSetId )
+  if(fetchGrade.score)
+  
+}
