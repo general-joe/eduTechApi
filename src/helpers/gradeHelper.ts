@@ -178,8 +178,8 @@ export const deleteGrade = async (id: string) => {
 };
 
 
-export const assignGrade = async (studentId:string, questionSetId:string) => {
-  const fetchGrade = await getStudentScoreForQuestionSet( studentId, questionSetId )
-  if(fetchGrade.score)
+// export const assignGrade = async (studentId:string, questionSetId:string) => {
+//   const fetchGrade = await getStudentScoreForQuestionSet( studentId, questionSetId )
+//   if(fetchGrade.score)
   
-}
+// }
