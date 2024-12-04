@@ -28,4 +28,6 @@ gradeRoute.delete(
   grades.deleteGradeById
 );
 
+gradeRoute.post("/create/:id", grades.createStudentSubjectGrade);
+
 export default gradeRoute;

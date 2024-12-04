@@ -177,9 +177,129 @@ export const deleteGrade = async (id: string) => {
   }
 };
 
+  export const assignGradetoStudentSubject = async (
+    studentId: string,
+    questionSetId: string,
+    subjectId: string
+  ) => {
+    try {
+      const getScore = await getStudentScoreForQuestionSet(
+        studentId,
+        questionSetId
+      );
+      if (!getScore) {
+        throw new HttpException(
+          HttpStatus.NOT_FOUND,
+          "Student or question not found"
+        );
+      } else {
+        const Score = getScore.score;
+        if (Score >= 80 && Score <= 100) {
+          //assign grade to subject and student based on student score
+          const grade = await prisma.grade.create({
+            data: {
+              name: "A",
+              description: "Excellent",
+              subject: {
+                connect: {
+                  id: subjectId,
+                },
+              },
+              student: {
+                connect: {
+                  id: studentId,
+                },
+              },
+            },
+          });
+          return grade.name;
+        } else if (Score >= 70 && Score <= 79) {
+          const grade = await prisma.grade.create({
+            data: {
+              name: "B",
+              description: "Good",
+              subject: {
+                connect: {
+                  id: subjectId,
+                },
+              },
+              student: {
+                connect: {
+                  id: studentId,
+                },
+              },
+            },
+          });
+          return grade.name;
+        } else if (Score >= 60 && Score <= 69) {
+          const grade = await prisma.grade.create({
+            data: {
+              name: "C",
+              description: "Satisfactory",
+              subject: {
+                connect: {
+                  id: subjectId,
+                },
+              },
+              student: {
+                connect: {
+                  id: studentId,
+                },
+              },
+            },
+          });
+          return grade.name;
+        } else if (Score >= 50 && Score <= 59) {
+          const grade = await prisma.grade.create({
+            data: {
+              name: "D",
+              description: "Below Average",
+              subject: {
+                connect: {
+                  id: subjectId,
+                },
+              },
+              student: {
+                connect: {
+                  id: studentId,
+                },
+              },
+            },
+          });
+          return grade.name;
+        } else if (Score < 50) {
+          const grade = await prisma.grade.create({
+            data: {
+              name: "F",
+              description: "Failed",
+              subject: {
+                connect: {
+                  id: subjectId,
+                },
+              },
+              student: {
+                connect: {
+                  id: studentId,
+                },
+              },
+            },
+          });
+          return grade.name;
+        } else {
+          throw new HttpException(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "Invalid score"
+          );
+        }
+      }
+    } catch (error) {
+      const err = error as ErrorResponse;
+      throw new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message || "Error in assigning grade"
+      );
+    }
+  };
 
-// export const assignGrade = async (studentId:string, questionSetId:string) => {
-//   const fetchGrade = await getStudentScoreForQuestionSet( studentId, questionSetId )
-//   if(fetchGrade.score)
+
   
-// }
