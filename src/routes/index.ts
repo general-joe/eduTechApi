@@ -11,6 +11,7 @@ import tutorRouter from "./tutorRoute";
 import materialRoute from "./materialRoute";
 import questionSetRouter from "./questionSetRouter";
  import studentAnswerRouter from "./studentAnswerRouter";
+import gradeRoute from "./gradeRoute";
 
 const mainRouter = Router();
 
@@ -23,6 +24,7 @@ mainRouter.use("/answers", answerRoute);
 mainRouter.use("/materials", materialRoute);
 mainRouter.use("/students-answer", studentAnswerRouter);
 mainRouter.use("/question-sets",questionSetRouter);
+mainRouter.use("/grades", gradeRoute)
 
 mainRouter.use("/questions", questionRouter);
 

@@ -122,13 +122,13 @@ export const createStudentSubjectGrade = async(
   res: Response,
   next: NextFunction
 ) => {
-  const { studentId, questionSetId, gradeId } = req.params;
+  const { studentId, questionSetId, subjectId } = req.params;
 
   try {
     const assignedGrade = await assignGradetoStudentSubject(
       studentId,
       questionSetId,
-      gradeId
+      subjectId
     );
     res
       .status(200)

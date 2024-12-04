@@ -1,4 +1,3 @@
-import { student } from '@prisma/client';
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
@@ -68,12 +67,7 @@ export const makeGrade = async (data: GradeRequestDto) => {
 
 export const getGrades = async () => {
   try {
-    const grades = await prisma.grade.findMany({
-      include: {
-        student: true,
-        subject: true,
-      },
-    });
+    const grades = await prisma.grade.findMany()
 
     return grades;
   } catch (error) {
@@ -88,11 +82,7 @@ export const getGrades = async () => {
 export const getGradeById = async (id: string) => {
   try {
     const checkForIdExist = await prisma.grade.findUnique({
-      where: { id },
-      include: {
-        subject: true,
-        student: true,
-      },
+      where: { id }
     });
     if (!checkForIdExist) {
       throw new Error(`Grade with ID ${id} does not exist.`);
@@ -111,7 +101,6 @@ export const getGradeById = async (id: string) => {
 };
 
 export const updateGrade = async (id: string, data: UpdateGradeRequestDto) => {
-  // const validate = BankSchema.parse(data);
   try {
     const validate = UpdateGradeSchema.safeParse(data);
 
@@ -179,7 +168,7 @@ export const deleteGrade = async (id: string) => {
 };
 
 
-export const assignGradetoStudentSubject = async(studentId: string, questionSetId: string, gradeId: string)=>{
+export const assignGradetoStudentSubject = async(studentId: string, questionSetId: string, subjectId: string)=>{
   try{
     const getScore = await getStudentScoreForQuestionSet(studentId, questionSetId)
     if(!getScore){
@@ -187,10 +176,104 @@ export const assignGradetoStudentSubject = async(studentId: string, questionSetI
     }else{
       
       const Score = getScore.score
-      if(Score > 80 && Score <= 100 ){
-      //assign Grade to Subject
-              
-  }
+      if(Score >= 80 && Score <= 100 ){
+      //assign grade to subject and student based on student score
+      const grade = await prisma.grade.create({
+        data: {
+          name: 'A',
+          description: 'Excellent',
+          subject: {
+            connect: {
+              id: subjectId,
+            },
+          },
+          student: {
+            connect: {
+              id: studentId,
+            },
+          },
+        },
+      });
+      return grade.name
+
+    }else if(Score >=70 && Score <=79){
+      const grade = await prisma.grade.create({
+        data: {
+          name: 'B',
+          description: 'Good',
+          subject: {
+            connect: {
+              id: subjectId,
+            },
+          },
+          student: {
+            connect: {
+              id: studentId,
+            },
+          },
+        },
+      });
+      return grade.name
+
+    }else if(Score >= 60 && Score <= 69){
+
+      const grade = await prisma.grade.create({
+        data: {
+          name: 'C',
+          description: 'Satisfactory',
+          subject: {
+            connect: {
+              id: subjectId,
+            },
+          },
+          student: {
+            connect: {
+              id: studentId,
+            },
+          },
+        },
+      })
+      return grade.name
+
+    }else if(Score >=50 && Score <= 59){
+      const grade = await prisma.grade.create({
+        data: {
+          name: 'D',
+          description: 'Below Average',
+          subject: {
+            connect: {
+              id: subjectId,
+            },
+          },
+          student: {
+            connect: {
+              id: studentId,
+            },
+          },
+        },
+      });
+      return grade.name
+    }else if (Score < 50){
+      const grade = await prisma.grade.create({
+        data: {
+          name: 'F',
+          description: 'Failed',
+          subject: {
+            connect: {
+              id: subjectId,
+            },
+          },
+          student: {
+            connect: {
+              id: studentId,
+            },
+          },
+        },
+      });
+      return grade.name
+    }else{
+      throw new HttpException(HttpStatus.INTERNAL_SERVER_ERROR, "Invalid score");
+    }
   
 }
 
@@ -202,3 +285,4 @@ export const assignGradetoStudentSubject = async(studentId: string, questionSetI
     );
   }
 }
+
