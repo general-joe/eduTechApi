@@ -5,6 +5,7 @@ import {
   getGradeById,
   updateGrade,
   deleteGrade,
+  assignGradetoStudentSubject
 } from "../helpers/gradeHelper";
 import { HttpStatus } from "../utils/http-status";
 import HttpException from "../utils/http-error";
@@ -105,6 +106,33 @@ export const deleteGradeById = async (
     res
       .status(HttpStatus.CREATED)
       .json({ message: "Grade deleted successfully" });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const createStudentSubjectGrade = async(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { studentId, questionSetId, subjectId } = req.params;
+
+  try {
+    const assignedGrade = await assignGradetoStudentSubject(
+      studentId,
+      questionSetId,
+      subjectId
+    );
+    res
+      .status(200)
+      .json({ message: "Grade assigned", data: assignedGrade });
   } catch (error) {
     const err = error as ErrorResponse;
     next(

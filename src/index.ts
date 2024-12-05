@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
 import mainRouter from "./routes";
+import swaggerUi from "swagger-ui-express"
+import * as swaggerDocs from './swagger.json'
 dotenv.config();
 
 const app: Express = express();
@@ -18,6 +20,8 @@ app.use(
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
 });
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs))
 
 app.use("/api", mainRouter);
 
