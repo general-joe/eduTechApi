@@ -1,6 +1,9 @@
 -- CreateEnum
 CREATE TYPE "gender" AS ENUM ('male', 'female');
 
+-- CreateEnum
+CREATE TYPE "STATUS" AS ENUM ('ACTIVE', 'PENDING', 'SUBMITTED');
+
 -- CreateTable
 CREATE TABLE "types" (
     "id" TEXT NOT NULL,
@@ -24,14 +27,31 @@ CREATE TABLE "Classes" (
 );
 
 -- CreateTable
-CREATE TABLE "Question" (
+CREATE TABLE "QuestionSet" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "description" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "classId" TEXT NOT NULL,
+    "status" "STATUS" NOT NULL,
+    "activeTime" TIMESTAMP(3) NOT NULL,
+    "tutorId" TEXT NOT NULL,
     "subjectId" TEXT NOT NULL,
+    "duration" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "QuestionSet_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Question" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "subjectId" TEXT NOT NULL,
+    "questionSetId" TEXT,
 
     CONSTRAINT "Question_pkey" PRIMARY KEY ("id")
 );
@@ -58,6 +78,20 @@ CREATE TABLE "answers" (
     "rightAnswerForId" TEXT,
 
     CONSTRAINT "answers_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "StudentAnswer" (
+    "id" TEXT NOT NULL,
+    "studentId" TEXT NOT NULL,
+    "questionId" TEXT NOT NULL,
+    "questionSetId" TEXT NOT NULL,
+    "selectedAnswerId" TEXT,
+    "isCorrect" BOOLEAN NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "StudentAnswer_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -115,6 +149,7 @@ CREATE TABLE "Material" (
     "resourceType" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "fileType" TEXT,
 
     CONSTRAINT "Material_pkey" PRIMARY KEY ("id")
 );
@@ -141,10 +176,19 @@ CREATE UNIQUE INDEX "_answersTostudent_AB_unique" ON "_answersTostudent"("A", "B
 CREATE INDEX "_answersTostudent_B_index" ON "_answersTostudent"("B");
 
 -- AddForeignKey
-ALTER TABLE "Question" ADD CONSTRAINT "Question_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "QuestionSet" ADD CONSTRAINT "QuestionSet_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QuestionSet" ADD CONSTRAINT "QuestionSet_subjectId_fkey" FOREIGN KEY ("subjectId") REFERENCES "subject"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QuestionSet" ADD CONSTRAINT "QuestionSet_tutorId_fkey" FOREIGN KEY ("tutorId") REFERENCES "Tutor"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Question" ADD CONSTRAINT "Question_subjectId_fkey" FOREIGN KEY ("subjectId") REFERENCES "subject"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Question" ADD CONSTRAINT "Question_questionSetId_fkey" FOREIGN KEY ("questionSetId") REFERENCES "QuestionSet"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "answers" ADD CONSTRAINT "answers_typeId_fkey" FOREIGN KEY ("typeId") REFERENCES "types"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -154,6 +198,18 @@ ALTER TABLE "answers" ADD CONSTRAINT "answers_questionId_fkey" FOREIGN KEY ("que
 
 -- AddForeignKey
 ALTER TABLE "answers" ADD CONSTRAINT "answers_rightAnswerForId_fkey" FOREIGN KEY ("rightAnswerForId") REFERENCES "Question"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StudentAnswer" ADD CONSTRAINT "StudentAnswer_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "student"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StudentAnswer" ADD CONSTRAINT "StudentAnswer_questionId_fkey" FOREIGN KEY ("questionId") REFERENCES "Question"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StudentAnswer" ADD CONSTRAINT "StudentAnswer_questionSetId_fkey" FOREIGN KEY ("questionSetId") REFERENCES "QuestionSet"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StudentAnswer" ADD CONSTRAINT "StudentAnswer_selectedAnswerId_fkey" FOREIGN KEY ("selectedAnswerId") REFERENCES "answers"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "student" ADD CONSTRAINT "student_classId_fkey" FOREIGN KEY ("classId") REFERENCES "Classes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

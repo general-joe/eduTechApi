@@ -24,13 +24,13 @@ questionRouter.post(
 questionRouter.get(
   "/",
   authenticateJWT,
-  authorizeRole(['tutor', 'student']),
+  authorizeRole(["tutor", "student"]),
   getAllQuestion
 );
 questionRouter.get(
   "/:id",
   authenticateJWT,
-  authorizeRole(['tutor', 'student']),
+  authorizeRole(["tutor", "student"]),
   getQuestionById
 );
 questionRouter.put(
@@ -71,4 +71,5 @@ questionRouter.get(
   getRightAnswers
 );
 
+questionRouter.get("/questions-by-questionset/:questionsetid");
 export default questionRouter;
