@@ -12,7 +12,7 @@ export const saveStudentAnswer = async (
   const { studentId, questionSetId, answers } = req.body;
 
   try {
-    const result = await saveStudentAnswer(studentId, questionSetId, answers);
+    const result = await studentAnswerHelper.saveStudentAnswer(studentId, questionSetId, answers);
     res
       .status(HttpStatus.OK)
       .json({ message: "Answers saved successfully", data: result });

@@ -15,6 +15,9 @@ export const createQuestionSet = async (questionSetData: {
   classId: string;
   status: "ACTIVE" | "PENDING" | "SUBMITTED";
   activeTime: Date;
+  duration:Date;
+  tutorId:string;
+  subjectId:string;
 }) => {
   try {
     // Validate the input data

@@ -212,3 +212,19 @@ export const getRightAnswers = async (
     );
   }
 };
+
+export const getAllQuestionByQuestionSetId =async(req:Request,res:Response,next:NextFunction)=>{
+  try{
+    const {questionSetId} = req.params;
+    const questionSet = await questionHelper.getAllQuestionByQuestionSetId(questionSetId);
+    res.status(HttpStatus.OK).json(questionSet);
+  }catch(error){
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+}

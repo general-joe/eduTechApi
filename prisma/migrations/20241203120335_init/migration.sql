@@ -235,3 +235,4 @@ ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_A_fkey" FOREIG
 
 -- AddForeignKey
 ALTER TABLE "_answersTostudent" ADD CONSTRAINT "_answersTostudent_B_fkey" FOREIGN KEY ("B") REFERENCES "student"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+

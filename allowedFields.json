@@ -42,7 +42,10 @@
       "updatedAt",
       "classId",
       "status",
-      "activeTime"
+      "activeTime",
+      "tutorId",
+      "subjectId",
+      "duration"
     ]
   },
   {
@@ -146,7 +149,21 @@
       "tutorId",
       "resourceType",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "fileType"
+    ]
+  },
+  {
+    "modelName": "grade",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt",
+      "studentId",
+      "subjectId"
     ]
   },
   {

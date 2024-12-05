@@ -9,7 +9,7 @@ gradeRoute.post(
   "/create",
   validatePayload("grade"),
   authenticateJWT,
-  authorizeRole(["tutor"]),
+authorizeRole(["tutor"]),
   grades.saveGrade
 );
 gradeRoute.get("/", authenticateJWT, grades.getAllGrades);
@@ -27,10 +27,6 @@ gradeRoute.delete(
   authorizeRole(["tutor"]),
   grades.deleteGradeById
 );
-gradeRoute.post(
-  "/assignGrade/:studentId/:questionSetId/:subjectId",
-  authenticateJWT,
-  grades.createStudentSubjectGrade
-);
+gradeRoute.post('/assignGrade/:studentId/:questionSetId/:subjectId', authenticateJWT, grades.createStudentSubjectGrade)
 
 export default gradeRoute;
