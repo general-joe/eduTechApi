@@ -167,6 +167,19 @@
     ]
   },
   {
+    "modelName": "grade",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt",
+      "studentId",
+      "subjectId"
+    ]
+  },
+  {
     "modelName": "gender",
     "fields": [
       "male",
