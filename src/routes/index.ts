@@ -28,5 +28,6 @@ mainRouter.use("/question-sets",questionSetRouter);
 mainRouter.use("/grades", gradeRoute)
 mainRouter.use("/results/",resultsRouter)
 mainRouter.use("/questions", questionRouter);
+mainRouter.use("/grads", gradeRoute);
 
 export default mainRouter;
