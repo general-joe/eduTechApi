@@ -4,7 +4,7 @@ import { HttpStatus } from "../utils/http-status";
 import { ErrorResponse } from "../utils/types";
 
 import * as questionHelper from "../helpers/questionHelper";
-import { Question } from "@prisma/client";
+import { Question, QuestionType } from "@prisma/client";
 import {
   UpdateQuestionRequestDto,
   QuestionRequestDto,
@@ -247,6 +247,47 @@ export const saveQuestionAndOptions = async (
     res
       .status(HttpStatus.CREATED)
       .json({ message: "saved successfully", saveQuestionsWithAnswers });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const getQuestionsByTypeAndSubjectId = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { questionType, subjectId } = req.query;
+
+  // Validate query parameters
+  if (!questionType || !subjectId) {
+    return res
+      .status(400)
+      .json({ message: "Both questionType and subjectId are required" });
+  }
+
+  // Attempt to parse questionType to an enum
+  const parsedQuestionType =
+    QuestionType[questionType as keyof typeof QuestionType];
+  if (!parsedQuestionType) {
+    return res.status(400).json({ message: "Invalid questionType provided" });
+  }
+
+  try {
+    // Call the helper function
+    const questions = await questionHelper.getQuestionByTypeAndSubjectid(
+      parsedQuestionType,
+      subjectId as string
+    );
+
+    // Return questions if found
+    res.status(200).json(questions);
   } catch (error) {
     const err = error as ErrorResponse;
     next(

@@ -198,9 +198,6 @@ model Score {
   updatedAt     DateTime    @updatedAt
 }
 
-model Categoy {
-  id String @id @default(uuid())
-}
 
 enum gender {
   male

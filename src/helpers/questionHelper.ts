@@ -5,7 +5,7 @@ import {
   questionSchema,
   UpdateQuestionSchema,
 } from "../validators/questionSchema";
-import { Question,answers } from "@prisma/client";
+import { Question,answers ,QuestionType} from "@prisma/client";
 import { ErrorResponse } from "../utils/types";
 export const createQuestion = async (questionData: Question) => {
   try {
@@ -300,31 +300,31 @@ export const saveQuestionAndOptions = async(data:{question:Question,options: ans
 }
 
 
-// export const getQuestionByClassidAndSubjecid = async (classid: string, subjecid: string)=>{
-//   if(!classid || !subjecid){
-//     throw new HttpException(HttpStatus.NOT_FOUND, 'Question not found');
-//   }
+export const getQuestionByTypeAndSubjectid = async (questionType: QuestionType, subjectId: string) => {
+  if (!questionType || !subjectId) {
+    throw new HttpException(HttpStatus.NOT_FOUND, 'Question not found');
+  }
 
-//   try {
-//     const questions = await prisma.question.findMany({
-//       where: {
-//         classId:classid,
-//         subjectId:subjecid
-        
-//       },
-//       include:{
-//         answers:true
-//       }
-//     }
-      
-//     )
-//     if(questions){
-//       return questions
-//     }
-//   } catch (error:unknown) {
-//     throw new HttpException(HttpStatus.INTERNAL_SERVER_ERROR, (error as Error).message||'Error querying questions');
-//   }
-  
-// }
+  try {
+    const questions = await prisma.question.findMany({
+      where: {
+        type: questionType,
+        subjectId,
+      },
+      include: {
+        answers: true, // Include related answers
+      },
+    });
+
+    if (questions.length === 0) {
+      throw new HttpException(HttpStatus.NOT_FOUND, 'No questions found');
+    }
+
+    return questions;
+  } catch (error: unknown) {
+    throw new HttpException(HttpStatus.INTERNAL_SERVER_ERROR, (error as Error).message || 'Error querying questions');
+  }
+};
+
 
 

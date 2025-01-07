@@ -57,8 +57,7 @@
       "createdAt",
       "updatedAt",
       "subjectId",
-      "questionSetId",
-      "typesId"
+      "type"
     ]
   },
   {
@@ -91,9 +90,9 @@
       "studentId",
       "questionId",
       "questionSetId",
-      "selectedAnswerId",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "answerId"
     ]
   },
   {
@@ -167,9 +166,23 @@
     ]
   },
   {
-    "modelName": "Categoy",
+    "modelName": "QuestionSetQuestion",
     "fields": [
-      "id"
+      "id",
+      "questionId",
+      "questionSetId",
+      "Unnamed Field"
+    ]
+  },
+  {
+    "modelName": "Score",
+    "fields": [
+      "id",
+      "studentId",
+      "questionSetId",
+      "score",
+      "createdAt",
+      "updatedAt"
     ]
   },
   {
@@ -184,7 +197,15 @@
     "fields": [
       "ACTIVE",
       "PENDING",
-      "SUBMITTED"
+      "SUBMITTED",
+      "INACTIVE"
+    ]
+  },
+  {
+    "modelName": "QuestionType",
+    "fields": [
+      "MCQ",
+      "FILL_IN"
     ]
   }
 ]

@@ -12,6 +12,7 @@ import {
   // deleteRightAnswers,
   // getRightAnswers,
   saveQuestionAndOptions,
+  getQuestionsByTypeAndSubjectId,
 } from "../controllers/questionController";
 import { getAllQuestionByQuestionSetId } from "../helpers/questionHelper";
 const questionRouter = Router();
@@ -84,5 +85,12 @@ questionRouter.get(
   authenticateJWT,
   authorizeRole(["tutor"]),
   getAllQuestionByQuestionSetId
+);
+
+questionRouter.get(
+  "/type-subject",
+  authenticateJWT,
+  authorizeRole(["tutor", "student"]),
+  getQuestionsByTypeAndSubjectId
 );
 export default questionRouter;

@@ -7,6 +7,8 @@ const schemaPath = "./prisma/schema.prisma";
 
 const schema = readFileSync(schemaPath, "utf-8");
 const parsedSchema = parsePrismaSchema(schema);
+console.log(JSON.stringify(parsedSchema, null, 2));
+
 
 interface Location {
   start: {
@@ -69,36 +71,30 @@ interface ExtractedModel {
 }
 const extractModels = (data: Declarations): ExtractedModel[] => {
   writeFileSync("./generatedSchema.json", JSON.stringify(data, null, 2));
+  
   return data.declarations.map((model) => {
-    if (model.name) {
-      const modelName = model.name.value;
-      const fields = model.members
-        .filter((member) => {
-          if (member.type && member.type.kind && member.type.kind === "list") {
-            return false;
-          }
-          if (
-            member.attributes &&
-            member.attributes.some((attr) =>
-              attr.path.value.includes("relation")
-            )
-          ) {
-            return false;
-          }
-          // if (member.attributes && member.attributes.length > 0) return false;
-          return true;
-        })
-        .map((member) => member.name.value);
-      return {
-        modelName,
-        fields,
-      };
-    } else {
-      return {
-        modelName: "",
-        fields: [],
-      };
-    }
+    const modelName = model.name?.value || "Unnamed Model"; // Default if name is missing
+    const fields = model.members
+      .filter((member) => {
+        if (member.type && member.type.kind && member.type.kind === "list") {
+          return false;
+        }
+        if (
+          member.attributes &&
+          member.attributes.some((attr) =>
+            attr.path.value.includes("relation")
+          )
+        ) {
+          return false;
+        }
+        return true;
+      })
+      .map((member) => member.name?.value || "Unnamed Field"); // Default if field name is missing
+    
+    return {
+      modelName,
+      fields,
+    };
   });
 };
 
