@@ -38,7 +38,9 @@ export const signUpTutor = async (
     }
 
     const tutor = await tutorHelper.createTutor(tutorData, picture);
-    res.status(HttpStatus.OK).json({ "tutor created successfully": tutor });
+    res
+      .status(HttpStatus.OK)
+      .json({ message: "tutor created successfully", user: tutor });
   } catch (error) {
     const err = error as ErrorResponse;
     next(
@@ -132,7 +134,9 @@ export const updateTutor = async (
       }
     }
     const tutor = await tutorHelper.updateTutor(id, tutorData, picture);
-    res.status(HttpStatus.OK).json({ "tutor updated successfully": tutor });
+    res
+      .status(HttpStatus.OK)
+      .json({ messge: "tutor updated successfully", user: tutor });
   } catch (error) {
     const err = error as ErrorResponse;
     next(

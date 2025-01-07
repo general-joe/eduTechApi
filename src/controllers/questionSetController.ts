@@ -37,14 +37,35 @@ export const createQuestionSet = async (
   }
 };
 
-export const getAllQuestionSets = async (
+export const getAllQuestionSet = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const allQuestionSets = await questionSetHelper.getAllQuestionSet();
+    res.status(HttpStatus.OK).json(allQuestionSets);
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const getAllQuestionSetsForClass = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   try {
     const classId = req.params.classId;
-    const allQuestionSets = await questionSetHelper.getAllQuestionSets(classId);
+    const allQuestionSets = await questionSetHelper.getAllQuestionSetsForClass(
+      classId
+    );
     res.status(HttpStatus.OK).json(allQuestionSets);
   } catch (error) {
     const err = error as ErrorResponse;
@@ -176,6 +197,59 @@ export const removeQuestionsFromQuestionSet = async (
     res
       .status(HttpStatus.OK)
       .json({ message: "Successfully removed questions", updatedQuestionSet });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const activateQuestionSet = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { id } = req.params;
+  const { activeTime, duration } = req.body as {
+    activeTime: Date;
+    duration: Date;
+  };
+  console.log(activeTime, duration);
+  if (!activeTime || !duration) {
+    throw new HttpException(
+      HttpStatus.BAD_REQUEST,
+      "Active time is required and duration is required"
+    );
+  }
+  try {
+    const ActivateQuestionSet = await questionSetHelper.activateQuestionSet(
+      id,
+      { activeTime, duration }
+    );
+    res.status(HttpStatus.OK).json(ActivateQuestionSet);
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const questionSetStatus = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const questionSetStatus = await questionSetHelper.questionSetStatus();
+    res.status(HttpStatus.OK).json(questionSetStatus);
   } catch (error) {
     const err = error as ErrorResponse;
     next(

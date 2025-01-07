@@ -57,7 +57,8 @@
       "createdAt",
       "updatedAt",
       "subjectId",
-      "questionSetId"
+      "questionSetId",
+      "typesId"
     ]
   },
   {
@@ -80,7 +81,7 @@
       "questionId",
       "createdAt",
       "updatedAt",
-      "rightAnswerForId"
+      "isCorrect"
     ]
   },
   {
@@ -91,7 +92,6 @@
       "questionId",
       "questionSetId",
       "selectedAnswerId",
-      "isCorrect",
       "createdAt",
       "updatedAt"
     ]
@@ -164,6 +164,12 @@
       "updatedAt",
       "studentId",
       "subjectId"
+    ]
+  },
+  {
+    "modelName": "Categoy",
+    "fields": [
+      "id"
     ]
   },
   {

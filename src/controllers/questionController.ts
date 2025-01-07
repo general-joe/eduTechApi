@@ -113,112 +113,118 @@ export const deletequestion = async (
   }
 };
 
-export const addRightAnswers = async (
+// export const addRightAnswers = async (
+//   req: Request,
+//   res: Response,
+//   next: NextFunction
+// ) => {
+//   const { id } = req.params;
+//   const { rightAnswerId } = req.body;
+//   try {
+//     const attachAnswer = await questionHelper.addRightAnswers(
+//       rightAnswerId,
+//       id
+//     );
+//     res
+//       .status(HttpStatus.OK)
+//       .json({ message: "successfully added answer", attachAnswer });
+//   } catch (error) {
+//     const err = error as ErrorResponse;
+//     next(
+//       new HttpException(
+//         err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+//         err.message
+//       )
+//     );
+//   }
+// };
+
+// export const deleteRightAnswers = async (
+//   req: Request,
+//   res: Response,
+//   next: NextFunction
+// ) => {
+//   const { id } = req.params;
+//   const { rightAnswerId } = req.body;
+//   try {
+//     const deleteAnswer = await questionHelper.deleteRightAnswers(
+//       rightAnswerId,
+//       id
+//     );
+//     res
+//       .status(HttpStatus.OK)
+//       .json({ message: "Successfully deleted answer", deleteAnswer });
+//   } catch (error) {
+//     const err = error as ErrorResponse;
+//     next(
+//       new HttpException(
+//         err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+//         err.message
+//       )
+//     );
+//   }
+// };
+
+// export const replaceRightAnswers = async (
+//   req: Request,
+//   res: Response,
+//   next: NextFunction
+// ) => {
+//   const { id } = req.params;
+//   const { rightAnswerId } = req.body;
+//   try {
+//     const replaceAnswers = await questionHelper.replaceRightAnswers(
+//       rightAnswerId,
+//       id
+//     );
+//     res
+//       .status(HttpStatus.OK)
+//       .json({ message: "successfully replaced", replaceAnswers });
+//   } catch (error) {
+//     const err = error as ErrorResponse;
+//     next(
+//       new HttpException(
+//         err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+//         err.message
+//       )
+//     );
+//   }
+// };
+
+// export const getRightAnswers = async (
+//   req: Request,
+//   res: Response,
+//   next: NextFunction
+// ) => {
+//   try {
+//     const { id } = req.params;
+//     const question = await questionHelper.getRightAnswers(id);
+//     res
+//       .status(HttpStatus.OK)
+//       .json({ Question: question?.name, RightAnswers: question?.rightAnswer });
+//   } catch (error) {
+//     const err = error as ErrorResponse;
+//     next(
+//       new HttpException(
+//         err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+//         err.message
+//       )
+//     );
+//   }
+// };
+
+export const getAllQuestionByQuestionSetId = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
-  const { id } = req.params;
-  const { rightAnswerId } = req.body;
   try {
-    const attachAnswer = await questionHelper.addRightAnswers(
-      rightAnswerId,
-      id
+    const { questionSetId } = req.params;
+    const questionSet = await questionHelper.getAllQuestionByQuestionSetId(
+      questionSetId
     );
-    res
-      .status(HttpStatus.OK)
-      .json({ message: "successfully added answer", attachAnswer });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
-  }
-};
-
-export const deleteRightAnswers = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const { id } = req.params;
-  const { rightAnswerId } = req.body;
-  try {
-    const deleteAnswer = await questionHelper.deleteRightAnswers(
-      rightAnswerId,
-      id
-    );
-    res
-      .status(HttpStatus.OK)
-      .json({ message: "Successfully deleted answer", deleteAnswer });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
-  }
-};
-
-export const replaceRightAnswers = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  const { id } = req.params;
-  const { rightAnswerId } = req.body;
-  try {
-    const replaceAnswers = await questionHelper.replaceRightAnswers(
-      rightAnswerId,
-      id
-    );
-    res
-      .status(HttpStatus.OK)
-      .json({ message: "successfully replaced", replaceAnswers });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
-  }
-};
-
-export const getRightAnswers = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const { id } = req.params;
-    const question = await questionHelper.getRightAnswers(id);
-    res
-      .status(HttpStatus.OK)
-      .json({ Question: question?.name, RightAnswers: question?.rightAnswer });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
-  }
-};
-
-export const getAllQuestionByQuestionSetId =async(req:Request,res:Response,next:NextFunction)=>{
-  try{
-    const {questionSetId} = req.params;
-    const questionSet = await questionHelper.getAllQuestionByQuestionSetId(questionSetId);
     res.status(HttpStatus.OK).json(questionSet);
-  }catch(error){
+  } catch (error) {
     const err = error as ErrorResponse;
     next(
       new HttpException(
@@ -227,4 +233,27 @@ export const getAllQuestionByQuestionSetId =async(req:Request,res:Response,next:
       )
     );
   }
-}
+};
+
+export const saveQuestionAndOptions = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const data = req.body;
+    const saveQuestionsWithAnswers =
+      await questionHelper.saveQuestionAndOptions(data);
+    res
+      .status(HttpStatus.CREATED)
+      .json({ message: "saved successfully", saveQuestionsWithAnswers });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};

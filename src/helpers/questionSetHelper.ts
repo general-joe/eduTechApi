@@ -55,7 +55,7 @@ export const createQuestionSet = async (questionSetData: {
 };
 
 // Get all QuestionSets for a given class
-export const getAllQuestionSets = async (classId: string) => {
+export const getAllQuestionSetsForClass = async (classId: string) => {
   try {
     const questionSets = await prisma.questionSet.findMany({
       where: { classId },
@@ -79,15 +79,29 @@ export const getQuestionSetById = async (questionSetId: string) => {
     const questionSet = await prisma.questionSet.findUnique({
       where: { id: questionSetId },
       include: {
-        questions: true, // Include related questions
-        class: true, // Include related class info
-        StudentAnswer: true, // Include student answers
+        questions: {
+          include: {
+            question: {
+              include: {
+                answers: true,
+                StudentAnswer:true
+              },
+            },
+          },
+        },
       },
     });
+
     if (!questionSet) {
       throw new Error(`QuestionSet with ID ${questionSetId} does not exist.`);
     }
-    return questionSet as QuestionSet;
+    const { questions, ...data } = questionSet;
+    return {
+      questions: questions.map((data) => ({
+        ...data.question,
+      })),
+      ...data,
+    } as QuestionSet;
   } catch (error) {
     const err = error as ErrorResponse;
     throw new HttpException(
@@ -96,7 +110,6 @@ export const getQuestionSetById = async (questionSetId: string) => {
     );
   }
 };
-
 // Update a QuestionSet
 export const updateQuestionSet = async (
   questionSetId: string,
@@ -220,3 +233,74 @@ export const removeQuestionsFromQuestionSet = async (
     );
   }
 };
+
+
+export const activateQuestionSet = async (questionSetId: string, data: {
+  activeTime: Date;
+  duration: Date;
+}) => {
+  try {
+    const findQuestionSet = await prisma.questionSet.findUnique({
+      where: { id: questionSetId },
+    });
+    if(!findQuestionSet){
+      throw new Error(`QuestionSet with ID ${questionSetId} does not exist.`);
+    }
+
+    const updatedQuestionSet = await prisma.questionSet.update({
+      where: { id: questionSetId },
+      data: { ...data, status: "PENDING" },
+    });
+    return updatedQuestionSet as QuestionSet;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error updating QuestionSet"
+    );
+  }
+}
+
+
+export const getAllQuestionSet=async()=>{
+  try {
+    const allQuestionSet=await prisma.questionSet.findMany();
+    return allQuestionSet;
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error fetching all QuestionSet"
+    );
+  }
+}
+
+
+export const questionSetStatus=async()=>{
+  try {
+    const pendingQuestionSets = await prisma.questionSet.findMany({
+      where: {
+        status: 'PENDING',
+      },
+      take: 5, // Limit to 5 results
+    });
+    const submittedQuestionSets = await prisma.questionSet.findMany({
+      where: {
+        status: 'SUBMITTED',
+      },
+      take: 5, // Limit to 5 results
+    });
+
+    // Return both sets as an object with arrays
+    return {
+      pending: pendingQuestionSets,
+      submitted: submittedQuestionSets,
+    };
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Error fetching all QuestionSet"
+    );
+  }
+}

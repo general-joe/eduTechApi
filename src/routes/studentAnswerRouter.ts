@@ -11,7 +11,7 @@ const studentAnswerRouter = Router();
 studentAnswerRouter.use(authenticateJWT);
 studentAnswerRouter.post(
   "/answers",
-  authorizeRole(["tutor"]),
+  authorizeRole(["student"]),
   saveStudentAnswer
 );
 studentAnswerRouter.get(
@@ -27,5 +27,8 @@ studentAnswerRouter.get(
   authorizeRole(["tutor"]),
   getStudentsWhoAttemptedQuestionSet
 );
+
+
+
 
 export default studentAnswerRouter;
