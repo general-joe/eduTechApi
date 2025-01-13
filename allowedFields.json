@@ -57,7 +57,7 @@
       "createdAt",
       "updatedAt",
       "subjectId",
-      "questionSetId"
+      "type"
     ]
   },
   {
@@ -80,7 +80,7 @@
       "questionId",
       "createdAt",
       "updatedAt",
-      "rightAnswerForId"
+      "isCorrect"
     ]
   },
   {
@@ -90,10 +90,9 @@
       "studentId",
       "questionId",
       "questionSetId",
-      "selectedAnswerId",
-      "isCorrect",
       "createdAt",
-      "updatedAt"
+      "updatedAt",
+      "answerId"
     ]
   },
   {
@@ -167,16 +166,23 @@
     ]
   },
   {
-    "modelName": "grade",
+    "modelName": "QuestionSetQuestion",
     "fields": [
       "id",
-      "name",
-      "description",
-      "del_flag",
-      "createdAt",
-      "updatedAt",
+      "questionId",
+      "questionSetId",
+      "Unnamed Field"
+    ]
+  },
+  {
+    "modelName": "Score",
+    "fields": [
+      "id",
       "studentId",
-      "subjectId"
+      "questionSetId",
+      "score",
+      "createdAt",
+      "updatedAt"
     ]
   },
   {
@@ -191,7 +197,15 @@
     "fields": [
       "ACTIVE",
       "PENDING",
-      "SUBMITTED"
+      "SUBMITTED",
+      "INACTIVE"
+    ]
+  },
+  {
+    "modelName": "QuestionType",
+    "fields": [
+      "MCQ",
+      "FILL_IN"
     ]
   }
 ]

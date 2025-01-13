@@ -9,10 +9,9 @@ export const saveStudentAnswer = async (
   res: Response,
   next: NextFunction
 ) => {
-  const { studentId, questionSetId, answers } = req.body;
-
+  const answer = req.body;
   try {
-    const result = await studentAnswerHelper.saveStudentAnswer(studentId, questionSetId, answers);
+    const result = await studentAnswerHelper.saveStudentAnswer(answer);
     res
       .status(HttpStatus.OK)
       .json({ message: "Answers saved successfully", data: result });
@@ -85,7 +84,6 @@ export const getStudentsWhoAttemptedQuestionSet = async (
   next: NextFunction
 ) => {
   const { questionSetId } = req.params;
-
   try {
     const students =
       await studentAnswerHelper.getStudentsWhoAttemptedQuestionSet(
@@ -94,6 +92,92 @@ export const getStudentsWhoAttemptedQuestionSet = async (
     res
       .status(200)
       .json({ message: "Students retrieved successfully", data: students });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const computeResultsController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { questionSetId } = req.params;
+  try {
+    const computedResults = await studentAnswerHelper.computeResults(
+      questionSetId
+    );
+    res.status(HttpStatus.CREATED).json({ computedResults });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+export const getResults = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { questionSetId } = req.params;
+  try {
+    const results = await studentAnswerHelper.getResultsByQuestionSetId(
+      questionSetId
+    );
+    res.status(HttpStatus.CREATED).json({ results });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+//TODO: backend team should implement this method
+export const DeleteResults = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { resultsId } = req.params;
+  try {
+    const results = await studentAnswerHelper.deleteResults(resultsId);
+    res.status(HttpStatus.CREATED).json({ results });
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
+  }
+};
+
+// function to for student to view their results
+export const getResultsByStudentIdController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const { studentId } = req.params;
+  try {
+    const results = await studentAnswerHelper.getResultsByStudentId(studentId);
+    res.status(HttpStatus.CREATED).json({ results });
   } catch (error) {
     const err = error as ErrorResponse;
     next(

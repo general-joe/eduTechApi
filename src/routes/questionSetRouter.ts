@@ -5,10 +5,13 @@ import {
   createQuestionSet,
   updateQuestionSet,
   deleteQuestionSet,
-  getAllQuestionSets,
+  getAllQuestionSet,
   getQuestionSetById,
   addQuestionsToQuestionSet,
   removeQuestionsFromQuestionSet,
+  questionSetStatus,
+  activateQuestionSet,
+  getAllQuestionSetsForClass,
 } from "../controllers/questionSetController"; // You would implement these functions in questionSetController
 
 const questionSetRouter = Router();
@@ -27,7 +30,7 @@ questionSetRouter.get(
   "/",
   authenticateJWT,
   authorizeRole(["tutor", "student"]), // Assuming both tutor and student can view the question sets
-  getAllQuestionSets
+  getAllQuestionSet
 );
 
 // Get a single QuestionSet by ID
@@ -68,5 +71,25 @@ questionSetRouter.put(
   authorizeRole(["tutor"]),
   removeQuestionsFromQuestionSet
 );
+questionSetRouter.put(
+  "/activate/:id",
+  validatePayload("QuestionSet"), // Assuming the validation schema name is UpdateQuestionSetRequestDto
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  activateQuestionSet
+);
 
+questionSetRouter.get(
+  "/:id",
+  authenticateJWT,
+  authorizeRole(["tutor", "student"]),
+  getAllQuestionSetsForClass
+);
+
+questionSetRouter.get(
+  "/status",
+  authenticateJWT,
+  authorizeRole(["tutor"]),
+  questionSetStatus
+);
 export default questionSetRouter;

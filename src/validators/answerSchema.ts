@@ -6,7 +6,8 @@ export const answerSchema = z.object({
     .min(1, {message: "Type id can't be empty"}),
     questionId: z.string({required_error: "Question id needed"})
     .trim()
-    .min(1,{message: "Question id can't be empty"})
+    .min(1,{message: "Question id can't be empty"}),
+    isCorrect: z.boolean()
 })
 
 
